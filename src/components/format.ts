@@ -9,9 +9,9 @@ export const fmtSeconds = (ms: number): string => `${(ms / 1000).toFixed(1)} s`;
 export const fmtMB = (bytes: number): string => `${(bytes / 1_000_000).toFixed(2)} MB`;
 
 export const FOOTNOTE_STATUS_LABEL: Record<DeletedRisk["footnote_status"], string> = {
-  still_in_footnotes: "Still in Footnotes",
-  resolved_or_recharacterized: "Resolved",
-  absent_everywhere: "Absent Everywhere",
+  still_in_footnotes: "Still in the footnotes",
+  resolved_or_recharacterized: "Resolved or reworded",
+  absent_everywhere: "Gone from the filing entirely",
 };
 
 /** "Footnote ghosts": deleted from Item 1A, still alive in the financial notes. */
@@ -30,5 +30,9 @@ export function shortCompany(name: string, ticker: string): string {
     .replace(/^the\s+/i, "")
     .replace(/[,.]?\s+(company|corporation|corp\.?|inc\.?|incorporated|co\.?|ltd\.?|plc|holdings?)$/i, "")
     .trim();
-  return cleaned || ticker;
+  const out = cleaned || ticker;
+  // EDGAR names arrive in capitals ("BOEING CO"); headlines read better in title case.
+  return out === out.toUpperCase() && /[A-Z]{3,}/.test(out)
+    ? out.toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase())
+    : out;
 }

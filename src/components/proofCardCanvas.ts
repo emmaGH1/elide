@@ -7,13 +7,13 @@ const H = 675;
 const SCALE = 2;
 
 const C = {
-  paper: "#FAF8F4",
-  ink: "#141413",
-  redline: "#B91C1C",
-  amber: "#B45309",
-  rule: "#D6D1C7",
-  archival: "#0F3D8C",
-  muted: "#5B5852",
+  paper: "#FFFFFF",
+  ink: "#0A1020",
+  redline: "#1E3CC8",
+  amber: "#1E3CC8",
+  rule: "#DCE1EC",
+  archival: "#1E3CC8",
+  muted: "#4A5468",
 };
 
 function cssFontVar(name: string, fallback: string): string {
@@ -52,8 +52,8 @@ export async function renderProofCard(payload: AuditPayload): Promise<Blob> {
   if (typeof document !== "undefined" && document.fonts?.ready) {
     await document.fonts.ready;
   }
-  const serif = cssFontVar("--font-newsreader", "Georgia, serif");
-  const mono = cssFontVar("--font-ibm-plex-mono", "ui-monospace, monospace");
+  const serif = cssFontVar("--font-spectral", "Georgia, serif");
+  const mono = cssFontVar("--font-mona", "system-ui, sans-serif");
 
   const canvas = document.createElement("canvas");
   canvas.width = W * SCALE;

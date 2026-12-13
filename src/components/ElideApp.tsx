@@ -2,15 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { AuditPayload } from "@/lib/types";
-import ArchivalFooter from "./ArchivalFooter";
 import AuditReport from "./AuditReport";
-import Masthead from "./Masthead";
-import TickerRibbon from "./TickerRibbon";
-import { fmtInt } from "./format";
+import SiteFooter from "./SiteFooter";
+import Story from "./Story";
+import WordField from "./WordField";
 
 const YEARS = 5;
 const EXPECTED_MS = 55_000;
-const SNAPSHOT_BADGE = "VERIFIED DEC 13 LIVE RUN · BOEING (BA) · 422,877 TOKENS · 0% TRIMMED";
+const PRESETS = ["BA", "NVDA", "TSLA", "SMCI", "META"];
+const HERO_FIELD = { seed: 11, dome: 48, vx: 0.62, rx: 0.15 };
+const heroFieldHeight = (w: number) => (w < 900 ? 220 : Math.round(Math.max(820, window.innerHeight) * 0.36));
 
 type Phase = "idle" | "running" | "done" | "error";
 
@@ -41,7 +42,7 @@ function isPayload(x: unknown): x is AuditPayload {
   return !!x && typeof x === "object" && "audit" in x && "receipt" in x && "responseId" in x;
 }
 
-export default function ElideApp({ snapshot }: { snapshot: AuditPayload }) {
+export default function ElideApp() {
   const [ticker, setTicker] = useState("BA");
   const [focus, setFocus] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
@@ -51,7 +52,12 @@ export default function ElideApp({ snapshot }: { snapshot: AuditPayload }) {
   const [elapsed, setElapsed] = useState(0);
   const startRef = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
-  const reportRef = useRef<HTMLDivElement | null>(null);
+  const reportRef = useRef<HTMLElement | null>(null);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const endRef = useRef<HTMLElement | null>(null);
+  const tagRef = useRef<HTMLDivElement | null>(null);
+  const tickerRef = useRef<HTMLInputElement | null>(null);
+  const [navTone, setNavTone] = useState<"clear" | "light" | "blue">("clear");
 
   // live elapsed clock while a run is in flight
   useEffect(() => {
@@ -196,157 +202,188 @@ export default function ElideApp({ snapshot }: { snapshot: AuditPayload }) {
     }
   }, [ticker, focus, fail, pushLog]);
 
-  // bring the live report into view once it lands
+
+  // bring the results into view when a run starts and when it lands
   useEffect(() => {
-    if (phase === "done" && reportRef.current) {
+    if (phase !== "idle" && reportRef.current) {
       reportRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }, [phase]);
 
+  // nav: clear over the hero, white over the page, cobalt over the closing section
+  useEffect(() => {
+    const onScroll = () => {
+      const heroH = heroRef.current?.offsetHeight ?? 0;
+      const endTop = endRef.current?.getBoundingClientRect().top ?? Infinity;
+      const navH = window.innerWidth < 900 ? 64 : 72;
+      setNavTone(endTop <= navH ? "blue" : window.scrollY > heroH - navH ? "light" : "clear");
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const startOver = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.setTimeout(() => tickerRef.current?.focus({ preventScroll: true }), 400);
+  }, []);
+
   const running = phase === "running";
   const progress = phase === "done" ? 1 : Math.min(0.94, elapsed / EXPECTED_MS);
   const lastLog = log[log.length - 1];
+  const secs = Math.floor(elapsed / 1000);
 
   return (
-    <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-paper">
-      <Masthead />
-      <TickerRibbon current={ticker} disabled={running} onPick={(t) => setTicker(t)} />
-
-      <main
-        data-elide="app-ready"
-        className="mx-auto w-full min-w-0 max-w-7xl flex-1 px-4 sm:px-6"
-      >
-        {/* Lead: question + audit form */}
-        <section className="grid min-w-0 grid-cols-1 gap-5 border-b border-ink py-5 lg:grid-cols-12 lg:gap-10 lg:py-10">
-          <div className="min-w-0 lg:col-span-7">
-            <p className="kicker text-redline">Silent 10-K deletions</p>
-            <h2 className="mt-2 break-words font-serif text-[1.75rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl">
-              Which risk warnings did they stop printing, and are they still in the footnotes?
-            </h2>
-            <p className="mt-3 hidden max-w-2xl font-serif text-lg leading-snug text-ink/75 sm:block">
-              Elide sends five complete annual reports to SubQ Savant in a single request. Every page,
-              every footnote, 0% trimmed. It finds Item 1A warnings that disappeared and checks
-              whether the exposure still sits in the financial notes.
-            </p>
+    <div data-elide="app-ready">
+      <nav className={`nav ${navTone === "clear" ? "on-blue" : navTone === "blue" ? "blue on-blue" : "light"}`} aria-label="Main">
+        <div className="wrap">
+          <a className="mark" href="#top">
+            <i aria-hidden="true" />
+            Elide
+          </a>
+          <div className="nav-links">
+            <a href="#cut">What gets cut</a>
+            <a href="#still">What stays</a>
+            <a href="#how">How it reads</a>
           </div>
+          <button type="button" className="nav-cta" onClick={startOver}>
+            Audit a company
+          </button>
+        </div>
+      </nav>
 
-          <form
-            className="min-w-0 border border-ink p-4 lg:col-span-5 lg:self-end lg:p-5"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void runAudit();
-            }}
-          >
-            <div className="flex min-w-0 gap-3">
-              <label className="flex w-28 shrink-0 flex-col">
-                <span className="kicker text-ink/60">Ticker</span>
+      <header className="hero on-blue" id="top" ref={heroRef}>
+        <div className="wrap hero-copy">
+          <h1>
+            Find the risks a company’s 10-K <span className="filing">stopped mentioning.</span>
+          </h1>
+          <div className="hero-side">
+            <p>
+              Elide reads a company’s last <strong>five annual reports, every page,</strong> in one SubQ Savant call.
+              Then it checks whether the money behind each deleted warning is still in the footnotes.
+            </p>
+            <form
+              className="run-form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void runAudit();
+              }}
+            >
+              <label htmlFor="ticker">US stock ticker</label>
+              <div className="run-row">
                 <input
+                  id="ticker"
+                  ref={tickerRef}
                   data-elide="ticker-input"
                   value={ticker}
                   onChange={(e) => setTicker(e.target.value.toUpperCase().replace(/[^A-Z0-9.-]/g, "").slice(0, 10))}
                   autoCapitalize="characters"
                   autoComplete="off"
                   spellCheck={false}
-                  inputMode="text"
-                  aria-label="Stock ticker"
-                  className="mt-1 w-full min-w-0 border-b-2 border-ink bg-transparent py-1 font-mono text-2xl font-semibold uppercase tracking-wider text-ink focus:outline-none"
+                  placeholder="NVDA"
                 />
-              </label>
-              <label className="flex min-w-0 flex-1 flex-col">
-                <span className="kicker text-ink/60">Focus</span>
+                <button data-elide="run-audit" type="submit" className="run-btn" disabled={running}>
+                  {running ? `Reading… ${secs}s` : "Run the audit"}
+                </button>
+              </div>
+              <div className="focus-row">
+                <label htmlFor="focus">Topic</label>
                 <input
+                  id="focus"
                   data-elide="focus-input"
                   value={focus}
                   onChange={(e) => setFocus(e.target.value)}
-                  placeholder="Optional focus (e.g. FAA, debt, litigation)"
+                  placeholder="Optional, e.g. FAA, debt, litigation"
                   autoComplete="off"
-                  aria-label="Optional focus"
-                  className="mt-1 w-full min-w-0 border-b border-rule bg-transparent py-2 text-sm text-ink placeholder:text-ink/40 focus:border-ink focus:outline-none"
                 />
-              </label>
-            </div>
-            <button
-              data-elide="run-audit"
-              type="submit"
-              disabled={running}
-              className="mt-4 w-full bg-ink px-4 py-3 font-mono text-sm font-semibold uppercase tracking-[0.14em] text-paper transition-colors duration-150 hover:bg-redline disabled:cursor-wait disabled:opacity-70"
-            >
-              {running ? `Auditing… ${(elapsed / 1000).toFixed(0)}s` : "Run Live Audit"}
-            </button>
-            <p className="mt-2 font-mono text-[0.66rem] uppercase tracking-wide text-ink/50">
-              {YEARS} untrimmed 10-Ks · 1 Savant call · ~40–60 s
-            </p>
-          </form>
-        </section>
+              </div>
+              <div className="try">
+                Or try
+                {PRESETS.map((p) => (
+                  <button key={p} type="button" aria-pressed={ticker === p} disabled={running} onClick={() => setTicker(p)}>
+                    {p}
+                  </button>
+                ))}
+              </div>
+            </form>
+          </div>
+        </div>
+        <WordField
+          className="field"
+          options={HERO_FIELD}
+          height={heroFieldHeight}
+          onPaint={(c, _w, h) => {
+            const tag = tagRef.current;
+            const hero = heroRef.current;
+            if (!tag || !hero) return;
+            tag.style.left = `${c.vx + c.rx * 0.55}px`;
+            tag.style.top = `${hero.clientHeight - h + c.vy - c.ry * 1.9}px`;
+            tag.classList.add("in");
+          }}
+        />
+        <div className="field-tag" ref={tagRef} aria-hidden="true">
+          Boeing, FY2025. One sentence is missing here:
+          <span className="filing">“…concentrated among certain customers…”</span>
+        </div>
+      </header>
 
-        {/* Live progress wire */}
-        {running && (
-          <section aria-live="polite" className="border-b border-rule py-5">
-            <div className="flex items-baseline justify-between gap-3">
-              <p className="kicker text-ink/60">On the wire · {ticker}</p>
-              <p className="font-mono text-sm tabular-nums">{(elapsed / 1000).toFixed(1)} s</p>
-            </div>
-            <div className="relative mt-2 h-[3px] w-full overflow-hidden bg-rule">
-              <div
-                className="absolute inset-y-0 left-0 bg-ink transition-[width] duration-300 ease-out"
-                style={{ width: `${progress * 100}%` }}
-              />
-              <div className="progress-scan absolute inset-y-0 left-0 w-1/4 bg-redline/60" />
-            </div>
-            {lastLog && (
-              <p className="mt-3 break-words font-serif text-lg leading-snug">{lastLog.message}</p>
+      {phase !== "idle" && (
+        <section className="results" ref={reportRef} aria-label="Audit">
+          <div className="wrap">
+            {running && (
+              <div aria-live="polite">
+                <div className="progress-head">
+                  <h2>
+                    Reading every page of {ticker}’s last five <span className="filing">annual reports.</span>
+                  </h2>
+                  <p className="clock">
+                    {(elapsed / 1000).toFixed(1)}
+                    <small>s</small>
+                  </p>
+                </div>
+                <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
+                  <i style={{ width: `${progress * 100}%` }} />
+                </div>
+                {lastLog && <p className="now">{lastLog.message}</p>}
+                <ol className="log">
+                  {log.map((l, i) => (
+                    <li key={i}>
+                      <time>{(l.t / 1000).toFixed(1)}s</time>
+                      <span>{l.message}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             )}
-            <ol className="mt-3 space-y-1 font-mono text-[0.7rem] text-ink/60">
-              {log.map((l, i) => (
-                <li key={i} className="flex min-w-0 gap-2">
-                  <span className="shrink-0 tabular-nums">[{(l.t / 1000).toFixed(1).padStart(4, "0")}s]</span>
-                  <span className="min-w-0 break-words">{l.message}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
 
-        {/* Fail-closed error: no result may coexist with it */}
-        {phase === "error" && error && (
-          <section
-            data-elide="audit-error"
-            role="alert"
-            className="my-6 border-l-4 border-redline bg-[#FBEFEF] px-4 py-4"
-          >
-            <p className="kicker text-redline">Audit stopped · nothing rendered</p>
-            <p className="mt-1 break-words font-serif text-lg leading-snug">{error}</p>
-            <button
-              type="button"
-              onClick={() => void runAudit()}
-              className="mt-3 border border-ink px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider hover:bg-ink hover:text-paper"
-            >
-              Try again
-            </button>
-          </section>
-        )}
+            {phase === "error" && error && (
+              <div data-elide="audit-error" role="alert" className="alert">
+                <h2>The audit stopped. Nothing was shown.</h2>
+                <p>{error}</p>
+                <p>Elide never fills a gap with a cached or partial answer.</p>
+                <button type="button" className="btn-ghost" onClick={() => void runAudit()}>
+                  Try again
+                </button>
+              </div>
+            )}
 
-        {/* Verified snapshot: first paint only, before any run */}
-        {phase === "idle" && (
-          <section data-elide="verified-preview" className="py-6 lg:py-10">
-            <AuditReport payload={snapshot} isLiveSnapshot badge={SNAPSHOT_BADGE} />
-          </section>
-        )}
+            {phase === "done" && result && !error && (
+              <div data-elide="audit-result">
+                <AuditReport payload={result} />
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
-        {/* Live result: only after an SSE "result" event */}
-        {phase === "done" && result && !error && (
-          <section data-elide="audit-result" ref={reportRef} className="scroll-mt-4 py-6 lg:py-10">
-            <AuditReport
-              payload={result}
-              badge={`LIVE RUN · ${result.companyName.toUpperCase()} (${result.ticker}) · ${fmtInt(
-                result.usage.input_tokens,
-              )} TOKENS · ${result.trimmedPct}% TRIMMED`}
-            />
-          </section>
-        )}
-      </main>
-
-      <ArchivalFooter />
+      <Story />
+      <div ref={(el) => { endRef.current = el?.firstElementChild as HTMLElement | null; }}>
+        <SiteFooter onStart={startOver} />
+      </div>
     </div>
   );
 }

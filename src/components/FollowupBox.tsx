@@ -4,17 +4,12 @@ import { useState } from "react";
 import type { FollowupResponse } from "@/lib/types";
 import { fmtInt, fmtSeconds } from "./format";
 
-interface FollowupBoxProps {
-  responseId: string;
-  ticker: string;
-}
-
 const SUGGESTIONS = [
   "Which deleted risk still carries the largest dollar exposure in the footnotes?",
   "Quote the footnote that contradicts the removal of the first deleted risk.",
 ];
 
-export default function FollowupBox({ responseId, ticker }: FollowupBoxProps) {
+export default function FollowupBox({ responseId, ticker }: { responseId: string; ticker: string }) {
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -37,17 +32,15 @@ export default function FollowupBox({ responseId, ticker }: FollowupBoxProps) {
         data && typeof data === "object" && typeof (data as { error?: unknown }).error === "string"
           ? (data as { error: string }).error
           : null;
-      if (!res.ok || errMsg || !data) {
-        throw new Error(errMsg ?? `Follow-up failed (HTTP ${res.status}).`);
-      }
+      if (!res.ok || errMsg || !data) throw new Error(errMsg ?? `The follow-up failed (HTTP ${res.status}).`);
       setAnswer(data as FollowupResponse);
     } catch (e) {
       setError(
         e instanceof TypeError
-          ? "Couldn't reach the follow-up service. Check your connection and try again."
+          ? "Couldn’t reach the follow-up service. Check your connection and try again."
           : e instanceof Error
             ? e.message
-            : "Follow-up failed.",
+            : "The follow-up failed.",
       );
     } finally {
       setLoading(false);
@@ -59,71 +52,55 @@ export default function FollowupBox({ responseId, ticker }: FollowupBoxProps) {
   const cachedPct = inTok > 0 ? Math.round((cached / inTok) * 100) : 0;
 
   return (
-    <div className="border-t border-ink pt-4">
-      <p className="kicker text-ink/60">Cached follow-up</p>
-      <h3 className="mt-1 font-serif text-xl font-semibold leading-tight">
-        Ask the same five filings again, without re-sending them.
-      </h3>
+    <section className="panel ask" aria-label="Ask a follow-up">
+      <h3>Ask the same filings again</h3>
+      <p>Savant keeps all five filings cached, so a follow-up doesn’t resend them.</p>
       <form
-        className="mt-3 flex flex-col gap-2"
         onSubmit={(e) => {
           e.preventDefault();
           void ask(question);
         }}
       >
-        <label htmlFor="followup-q" className="sr-only">
-          Follow-up question
-        </label>
+        <label htmlFor="followup-q">Your question</label>
         <textarea
           id="followup-q"
-          rows={3}
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
-          placeholder="e.g. Which footnote still carries the 737 MAX exposure?"
-          className="w-full min-w-0 resize-y border border-rule bg-paper px-3 py-2 font-sans text-sm text-ink placeholder:text-ink/40 focus:border-ink focus:outline-none"
+          placeholder="Which footnote still carries the 737 MAX exposure?"
         />
-        <div className="flex flex-wrap gap-1.5">
+        <div className="suggest">
           {SUGGESTIONS.map((s) => (
             <button
               key={s}
               type="button"
+              disabled={loading}
               onClick={() => {
                 setQuestion(s);
                 void ask(s);
               }}
-              disabled={loading}
-              className="min-w-0 border border-rule px-2 py-1 text-left text-xs text-ink/75 transition-colors hover:border-ink hover:text-ink disabled:opacity-50"
             >
               {s}
             </button>
           ))}
         </div>
-        <button
-          type="submit"
-          disabled={loading || !question.trim()}
-          className="self-start border border-ink px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-colors duration-150 hover:bg-ink hover:text-paper disabled:opacity-50"
-        >
+        <button type="submit" className="btn-solid" disabled={loading || !question.trim()}>
           {loading ? "Savant is re-reading…" : "Ask Savant"}
         </button>
       </form>
-
       {error && (
-        <p role="alert" className="mt-3 border-l-2 border-redline pl-3 text-sm text-redline">
+        <p role="alert" className="err">
           {error}
         </p>
       )}
-
       {answer && (
-        <div className="mt-4">
-          <p className="whitespace-pre-wrap break-words font-serif text-[1.02rem] leading-relaxed">
-            {answer.answer}
-          </p>
-          <p className="mt-3 border-t border-dotted border-ink/30 pt-2 font-mono text-[0.7rem] text-ink/60 break-words">
-            cached_tokens {fmtInt(cached)} / {fmtInt(inTok)} input ({cachedPct}%) · out{" "}
-            {fmtInt(answer.usage.output_tokens)} · {fmtSeconds(answer.latencyMs)}
+        <div aria-live="polite">
+          <p className="answer">{answer.answer}</p>
+          <p className="answer-meta">
+            {fmtInt(cached)} of {fmtInt(inTok)} input tokens served from cache ({cachedPct}%), answered in{" "}
+            {fmtSeconds(answer.latencyMs)}.
           </p>
         </div>
       )}
-    </div>
+    </section>
   );
 }

@@ -1,47 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
+import { Mona_Sans, Spectral } from "next/font/google";
 import "./globals.css";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
+// Mona Sans speaks for Elide: sharp, institutional, built for interfaces.
+const mona = Mona_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-mono",
+  variable: "--font-mona",
+  display: "swap",
+});
+
+// Spectral marks words that come from a filing: a refined Times-lineage text face, the way 10-Ks are set.
+const spectral = Spectral({
+  subsets: ["latin"],
+  weight: ["300", "400"],
+  style: ["normal", "italic"],
+  variable: "--font-spectral",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Elide: the risks they quietly stopped reporting",
+  title: "Elide: the risks a 10-K stopped mentioning",
   description:
-    "Enter any US ticker. Elide loads five complete, untrimmed SEC 10-K filings into one SubQ Savant call and finds the risk warnings that were silently deleted, then checks whether they still live in the financial footnotes.",
+    "Enter any US ticker. Elide reads five complete, untrimmed 10-K filings in one SubQ Savant call, finds the risk warnings a company quietly deleted, and checks whether the money behind them is still in the footnotes.",
   icons: { icon: "/favicon.svg" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FAF8F4",
+  themeColor: "#1E3CC8",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${newsreader.variable} ${inter.variable} ${plexMono.variable}`}
-    >
-      <body className="bg-paper font-sans text-ink">{children}</body>
+    <html lang="en" className={`${mona.variable} ${spectral.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
