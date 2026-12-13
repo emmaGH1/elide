@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E3CC8">
+<title>Elide: the risks a 10-K stopped mentioning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<!--
+  Quality line: reads like an analyst's evidence file. Every claim is one click from the SEC filing, calm enough to trust with millions.
+  Fonts: Mona Sans speaks for Elide (sharp, institutional, built for interfaces).
+         Spectral marks words that come from a filing (a refined Times-lineage text face, the way 10-Ks are set).
+  Highlight idea: a change of typeface means "this is the filing talking"; a dashed outline means "this was removed".
+  Contrast: --text on --bg 18.96, --muted on --bg 7.61, --muted on --surface 6.86, --accent on --bg 8.28, --on-accent on --accent 8.28, --on-accent-muted on --accent 5.57.
+-->
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --surface:#F1F3F8;
+    --ground:#E8ECF6;
+    --text:#0A1020;
+    --muted:#4A5468;
+    --line:#DCE1EC;
+    --accent:#1E3CC8;
+    --accent-deep:#172FA3;
+    --on-accent:#FFFFFF;
+    --on-accent-muted:#C9D3F5;
+    --sans:"Mona Sans",system-ui,sans-serif;
+    --serif:"Spectral",Georgia,serif;
+    --grain-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12  0 0 0 0 .2  0 0 0 0 .55  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --dots:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='1.5' cy='1.5' r='1' fill='%231E3CC8' fill-opacity='.16'/%3E%3C/svg%3E");
+    --r-s:8px; --r-m:12px;
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+  body{overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:var(--on-accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .src-quote{font-family:var(--serif);font-weight:300}
+  h1,h2{text-wrap:balance} p{text-wrap:pretty}
+
+  /* nav */
+  nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 48px;color:var(--on-accent);transition:background .25s,color .25s,box-shadow .25s}
+  nav.onblue{background:var(--accent);box-shadow:0 1px 0 rgba(255,255,255,.18)}
+  nav.scrolled{background:var(--bg);color:var(--text);box-shadow:0 1px 0 var(--line)}
+  .mark{font-weight:600;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+  .mark i{width:20px;height:12px;border:1.5px dashed currentColor;border-radius:3px;display:block}
+  .links{display:flex;gap:32px;font-size:15px;font-weight:500}
+  .links a{opacity:.82;transition:opacity .2s}.links a:hover{opacity:1}
+  .navcta{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:500;
+          background:var(--on-accent);color:var(--accent);transition:background .2s,color .2s}
+  nav.scrolled .navcta{background:var(--accent);color:var(--on-accent)}
+  .navcta:hover{background:var(--on-accent-muted)} nav.scrolled .navcta:hover{background:var(--accent-deep)}
+
+  /* hero */
+  .hero{position:relative;height:100vh;min-height:800px;overflow:hidden;background:var(--accent);color:var(--on-accent)}
+  .hero::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.16;mix-blend-mode:overlay;pointer-events:none;z-index:1}
+  .copy{position:relative;z-index:3;max-width:1440px;margin:0 auto;padding:19vh 48px 0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
+  h1{font-weight:500;font-size:clamp(48px,5.2vw,80px);line-height:1.02;letter-spacing:-.035em}
+  h1 .src-quote{font-style:italic;letter-spacing:-.02em}
+  .side p{font-size:18px;line-height:1.5;color:var(--on-accent-muted);max-width:42ch}
+  .side p strong{color:var(--on-accent);font-weight:500}
+  .run{margin-top:32px}
+  .run label{display:block;font-size:14px;font-weight:500;color:var(--on-accent-muted);margin-bottom:8px}
+  .row{display:flex;align-items:center;height:60px;padding:0 6px 0 20px;border-radius:999px;background:var(--on-accent);color:var(--text)}
+  .row:focus-within{box-shadow:0 0 0 3px var(--on-accent-muted)}
+  .row input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 20px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+  .row input::placeholder{color:#6B7385}
+  .row button{height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:500 15px var(--sans);cursor:pointer;transition:background .2s}
+  .row button:hover{background:var(--accent-deep)}
+  .try{margin-top:12px;font-size:14px;color:var(--on-accent-muted)}
+  .try button{background:none;border:0;color:var(--on-accent);font:500 14px var(--sans);cursor:pointer;padding:12px 6px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
+  .try button:hover,.try button[aria-pressed=true]{text-decoration-color:var(--on-accent)}
+
+  .field{position:absolute;left:0;right:0;bottom:0;width:100%;z-index:2;display:block}
+  .tag{position:absolute;z-index:4;pointer-events:none;background:var(--bg);color:var(--text);border-radius:var(--r-s);padding:10px 14px;font-size:14px;line-height:1.35;box-shadow:0 1px 0 var(--line),0 10px 24px -14px rgba(10,16,32,.45);max-width:260px}
+  .tag .src-quote{display:block;font-size:15px;font-style:italic;color:var(--muted)}
+
+  /* chapters */
+  .wrap{max-width:1440px;margin:0 auto;padding:0 48px}
+  h2{font-weight:500;font-size:clamp(40px,4.2vw,64px);line-height:1.05;letter-spacing:-.03em;max-width:18ch}
+  h2 .src-quote{font-style:italic}
+  .lede{margin-top:24px;font-size:19px;line-height:1.5;color:var(--muted);max-width:56ch}
+
+  .cut,.still,.how{position:relative;isolation:isolate}
+  .cut::before,.still::before,.how::before{content:"";position:absolute;inset:0;background-image:var(--grain-dark);opacity:.07;pointer-events:none;z-index:-1}
+  .still::after{content:"";position:absolute;inset:0;background-image:var(--dots);pointer-events:none;z-index:-1;
+     -webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+  .ascii{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 55%,transparent 40%,#000 78%);mask-image:radial-gradient(ellipse 62% 58% at 50% 55%,transparent 40%,#000 78%)}
+  .pin>*:not(.ascii){position:relative}
+  .cut{height:260vh;background:var(--bg)}
+  .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 48px 0}
+  .pin .where{font-size:16px;color:var(--muted);margin-bottom:24px}
+  .years{display:flex;gap:4px;margin-bottom:48px}
+  .years span{font-size:15px;font-weight:500;padding:10px 16px;border-radius:999px;color:var(--muted);transition:background .3s,color .3s}
+  .years span.on{background:var(--surface);color:var(--text)}
+  .years span.gone{color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .quote{position:relative;max-width:21em;font-family:var(--serif);font-weight:300;font-size:clamp(32px,3.4vw,52px);line-height:1.2;letter-spacing:-.01em;
+         padding:28px 40px;border-radius:var(--r-m);outline:1.5px dashed transparent;transition:outline-color .4s}
+  .quote .w{transition:color .35s}
+  .quote .w.x{color:transparent}
+  .cut.done .quote{outline-color:var(--accent)}
+  .status{margin-top:40px;position:relative;height:28px;width:min(640px,100%);font-size:19px}
+  .status span{position:absolute;inset:0;transition:opacity .35s,transform .35s;color:var(--muted)}
+  .status .b{opacity:0;transform:translateY(8px);color:var(--text)}
+  .cut.done .status .a{opacity:0;transform:translateY(-8px)}
+  .cut.done .status .b{opacity:1;transform:none}
+
+  .still{background:var(--surface);padding:160px 0 128px}
+  .still .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:end}
+  .ledger{margin-top:96px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0;background:var(--bg);border-radius:var(--r-m);overflow:hidden}
+  .ledger div{padding:32px}
+  .ledger div+div{box-shadow:inset 1px 0 0 var(--line)}
+  .ledger strong{display:block;font-weight:500;font-size:clamp(44px,4.4vw,68px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+  .ledger div:first-child strong{color:var(--accent)}
+  .ledger span{display:block;margin-top:16px;font-size:16px;line-height:1.45;color:var(--muted);max-width:30ch}
+  .ledger a{display:inline-block;margin-top:16px;font-size:14px;font-weight:500;color:var(--accent);text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+  .ledger a:hover{color:var(--accent-deep)}
+
+  .how{background:var(--bg);padding:160px 0 128px}
+  .filings{margin-top:80px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .f{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4;padding:24px;border-radius:var(--r-m);background:var(--surface);transition:background .2s,transform .25s}
+  .f:hover{background:var(--ground);transform:translateY(-4px)}
+  .f .fy{font-size:15px;font-weight:500}
+  .f .lines{display:grid;gap:7px;margin-top:20px}
+  .f .lines i{display:block;height:2px;border-radius:2px;background:#C8CFDE}
+  .f .lines i.k{background:var(--accent)}
+  .f .lines i.gap{height:6px;background:none;outline:1.5px dashed var(--accent);outline-offset:-1px}
+  .f .tok{font-size:32px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .f .tok small{display:block;margin-top:4px;font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted)}
+  .f.latest .fy{color:var(--accent)}
+  .receipt{margin-top:64px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .receipt th,.receipt td{text-align:left;padding:18px 0;border-bottom:1px solid var(--line);font-size:17px}
+  .receipt th{font-weight:400;color:var(--muted);width:40%}
+  .receipt td{font-weight:500}
+  .receipt td.r{text-align:right}
+  .receipt s{color:var(--muted);font-weight:400}
+
+  .end{position:relative;background:var(--accent);color:var(--on-accent);padding:160px 0 0;overflow:hidden}
+  .end .wrap.cta{padding-bottom:112px;box-shadow:0 1px 0 rgba(255,255,255,.18)}
+  .end::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.16;mix-blend-mode:overlay;pointer-events:none}
+  .end .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;padding-bottom:128px}
+  .end h2{max-width:16ch}
+  footer{position:relative;z-index:2;max-width:1440px;margin:0 auto;padding:72px 48px 32px;display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:48px}
+  footer .brand .mark{color:var(--on-accent)}
+  footer .brand p{margin-top:20px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:19px;line-height:1.4;color:var(--on-accent-muted);max-width:28ch}
+  footer h3{font-size:15px;font-weight:500;color:var(--on-accent);margin-bottom:16px}
+  footer ul{list-style:none;display:grid;gap:4px}
+  footer li a{display:inline-block;padding:6px 0;font-size:15px;color:var(--on-accent-muted);transition:color .2s}
+  footer li a:hover{color:var(--on-accent)}
+  .legal{position:relative;z-index:2;max-width:1440px;margin:0 auto;padding:0 48px 24px;display:flex;justify-content:space-between;font-size:14px;color:var(--on-accent-muted)}
+  .footfield{position:relative;z-index:1;display:block;width:100%;margin-top:8px}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  @media (max-width:900px){
+    nav{padding:0 16px}.links{display:none}
+    .copy,.still .grid,.end .wrap{grid-template-columns:1fr}footer{grid-template-columns:1fr 1fr}.copy{padding:120px 16px 0}
+    .wrap{padding:0 16px}.ledger{grid-template-columns:1fr}.ledger div+div{box-shadow:inset 0 1px 0 var(--line)}
+    .filings{grid-template-columns:repeat(2,1fr)}.tag{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main">
+  <a class="mark" href="#top"><i aria-hidden="true"></i>Elide</a>
+  <div class="links"><a href="#cut">What gets cut</a><a href="#still">What stays</a><a href="#how">How it reads</a></div>
+  <a class="navcta" href="#end">Audit a company</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="copy">
+    <h1>Find the risks a company’s 10-K <span class="src-quote">stopped mentioning.</span></h1>
+    <div class="side">
+      <p>Elide reads a company’s last <strong>five annual reports, every page,</strong> in one SubQ Savant call. Then it checks whether the money behind each deleted warning is still sitting in the footnotes.</p>
+      <form class="run" onsubmit="event.preventDefault()">
+        <label for="t1">US stock ticker</label>
+        <div class="row"><input id="t1" value="BA" maxlength="6" spellcheck="false" autocomplete="off"><button type="submit">Run the audit</button></div>
+      </form>
+      <div class="try">Or try <button aria-pressed="true">BA</button><button aria-pressed="false">NVDA</button><button aria-pressed="false">TSLA</button><button aria-pressed="false">SMCI</button><button aria-pressed="false">META</button></div>
+    </div>
+  </div>
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <div class="tag" id="tag">Boeing, FY2025. One sentence is missing here:<span class="src-quote">“…concentrated among certain customers…”</span></div>
+</header>
+
+<section class="cut" id="cut">
+  <div class="pin">
+    <canvas class="ascii" id="ascii" aria-hidden="true"></canvas>
+    <p class="where">Boeing’s 10-K, Item 1A, risk factors</p>
+    <div class="years" id="years"><span>FY2021</span><span>FY2022</span><span>FY2023</span><span>FY2024</span><span>FY2025</span></div>
+    <p class="quote" id="quote">“A significant portion of our customer financing portfolio, which is comprised of financing receivables and operating lease equipment, is concentrated among certain customers and in distinct geographic regions.”</p>
+    <div class="status"><span class="a">Printed in every annual report from 2021 to 2024.</span><span class="b">In the report filed 30 January 2026, it is gone.</span></div>
+  </div>
+</section>
+
+<section class="still" id="still">
+  <div class="wrap">
+    <div class="grid">
+      <h2>The warning left the front. The money stayed in <span class="src-quote">Note 11.</span></h2>
+      <p class="lede">A missing paragraph is only half a finding. Elide reads the financial notes of the same filing and checks whether the exposure behind the warning is still on the books.</p>
+    </div>
+    <div class="ledger">
+      <div><strong data-count="15229">$15,229M</strong><span>in aircraft financing commitments, still listed in Item 7</span>
+        <a href="https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm" target="_blank" rel="noopener">Open the FY2025 10-K</a></div>
+      <div><strong data-count="11904">$11,904M</strong><span>of that committed to customers rated below investment grade</span></div>
+      <div><strong data-count="241">$241M</strong><span>of operating lease equipment, $170M of it in 777s</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="still-grid" style="display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:end">
+      <h2>You can’t search for a sentence that <span class="src-quote">isn’t there.</span></h2>
+      <p class="lede">Search tools fetch the pages that look relevant, and a deleted warning has no page to fetch. So Elide skips search and hands SubQ Savant all five filings, front to back, in a single request.</p>
+    </div>
+    <div class="filings">
+      <a class="f" href="https://www.sec.gov/Archives/edgar/data/12927/000001292722000010/ba-20211231.htm" target="_blank" rel="noopener"><div><div class="fy">FY2021</div><div class="lines"><i></i><i></i><i class="k"></i><i></i><i></i><i></i></div></div><div class="tok">107,807<small>tokens read</small></div></a>
+      <a class="f" href="https://www.sec.gov/Archives/edgar/data/12927/000001292723000007/ba-20221231.htm" target="_blank" rel="noopener"><div><div class="fy">FY2022</div><div class="lines"><i></i><i></i><i class="k"></i><i></i><i></i><i></i></div></div><div class="tok">96,751<small>tokens read</small></div></a>
+      <a class="f" href="https://www.sec.gov/Archives/edgar/data/12927/000001292724000010/ba-20231231.htm" target="_blank" rel="noopener"><div><div class="fy">FY2023</div><div class="lines"><i></i><i></i><i class="k"></i><i></i><i></i><i></i></div></div><div class="tok">95,077<small>tokens read</small></div></a>
+      <a class="f" href="https://www.sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm" target="_blank" rel="noopener"><div><div class="fy">FY2024</div><div class="lines"><i></i><i></i><i class="k"></i><i></i><i></i><i></i></div></div><div class="tok">103,629<small>tokens read</small></div></a>
+      <a class="f latest" href="https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm" target="_blank" rel="noopener"><div><div class="fy">FY2025</div><div class="lines"><i></i><i></i><i class="gap"></i><i></i><i></i><i></i></div></div><div class="tok">104,784<small>tokens read</small></div></a>
+    </div>
+    <table class="receipt">
+      <tr><th>Tokens in one call</th><td class="r">423,050</td></tr>
+      <tr><th>Share of any filing trimmed</th><td class="r">0%</td></tr>
+      <tr><th>Ticker to cited findings</th><td class="r">52 seconds</td></tr>
+      <tr><th>Cost of the call</th><td class="r">$0.04 on Savant &nbsp;<s>$0.88 to $1.30 on dense models</s></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="end" id="end">
+  <div class="wrap cta">
+    <h2>Pick a company. Read everything it filed.</h2>
+    <form class="run" onsubmit="event.preventDefault()">
+      <label for="t2">US stock ticker</label>
+      <div class="row"><input id="t2" placeholder="NVDA" maxlength="6" spellcheck="false" autocomplete="off"><button type="submit">Run the audit</button></div>
+    </form>
+  </div>
+  <footer>
+    <div class="brand"><a class="mark" href="#top"><i aria-hidden="true"></i>Elide</a><p>Reads every page, so nothing a company stops saying goes unread.</p></div>
+    <div><h3>Elide</h3><ul><li><a href="#top">Run an audit</a></li><li><a href="#cut">What gets cut</a></li><li><a href="#still">What stays</a></li><li><a href="#how">How it reads</a></li></ul></div>
+    <div><h3>Sources</h3><ul><li><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm" target="_blank" rel="noopener">Boeing FY2025 10-K</a></li><li><a href="https://docs.subq.ai" target="_blank" rel="noopener">SubQ Savant docs</a></li></ul></div>
+    <div><h3>The run</h3><ul><li><a href="#how">423,050 tokens, one call</a></li><li><a href="#how">0% of any filing trimmed</a></li><li><a href="#how">$0.04 per audit</a></li></ul></div>
+  </footer>
+  <div class="legal"><span>Not investment advice. Read the filing.</span><span>Built on SubQ Savant 1.4</span></div>
+  <canvas class="footfield" id="footfield" aria-hidden="true"></canvas>
+</section>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav = document.getElementById('nav'), hero = document.getElementById('top'), end = document.getElementById('end');
+function onNav(){ const er = end.getBoundingClientRect(); nav.classList.toggle('scrolled', scrollY > hero.offsetHeight - 72 && er.top > 72); nav.classList.toggle('onblue', er.top <= 72); }
+addEventListener('scroll', onNav, {passive:true}); onNav();
+
+/* the field: rows of filing text running to the horizon, with a clearing where one sentence was */
+const CORPUS = ("Our business financial condition operating results and cash flows can be impacted by a number of factors " +
+ "We depend heavily on commercial airlines and are subject to unique risks in the commercial aviation industry " +
+ "We derive a significant portion of our revenues from the U.S. government " +
+ "We enter into fixed-price contracts which could subject us to losses if we have cost overruns " +
+ "Our acquisition of Spirit AeroSystems subjects us to various risks and uncertainties " +
+ "Some of our workforces are represented by labor unions which may lead to work stoppages " +
+ "We are subject to substantial regulation by the Federal Aviation Administration " +
+ "Note 11 Customer Financing financing receivables operating lease equipment " +
+ "Note 15 Commitments and Contingencies Note 18 Postretirement Plans deferred production costs " +
+ "Item 7 Liquidity and Capital Resources Item 8 Financial Statements backlog deliveries 737 767 777 787 ").split(' ').filter(Boolean);
+const cv = document.getElementById('field'), tag = document.getElementById('tag');
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function paintField(cv, W, H, o){
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px';
+  const c = cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H); seed = o.seed;
+  const cx = W * .5, dome = o.dome, hz = x => dome * Math.pow((x - cx) / (W / 2), 2);
+  c.save(); c.beginPath(); c.moveTo(0, hz(0)); for (let x = 0; x <= W; x += 8) c.lineTo(x, hz(x)); c.lineTo(W,H); c.lineTo(0,H); c.closePath(); c.clip();
+  c.fillStyle = '#E8ECF6'; c.fillRect(0,0,W,H);
+  const vx = W * o.vx, vy = H * .44, rx = W * o.rx, ry = H * .16;
+  let y = 1, wi = 0;
+  while (y < H + 30){
+    const t = Math.min(1, y / H), fs = 2 + 14 * Math.pow(t, 1.3);
+    c.font = `300 ${fs}px Spectral, Georgia, serif`;
+    const base = .14 + .78 * Math.pow(t, .55);
+    let x = -rnd() * 160;
+    while (x < W + 20){
+      const word = CORPUS[wi++ % CORPUS.length], w = c.measureText(word).width;
+      const yy = y + hz(x + w/2) * (1 - t * .85);
+      const d = Math.pow((x + w/2 - vx) / rx, 2) + Math.pow((yy - vy) / ry, 2);
+      let a = base;
+      if (d < 1) a = 0; else if (d < 1.7){ const k = (d - 1) / .7; if (rnd() > k * k) a = 0; else a *= k; }
+      if (a > 0){ c.fillStyle = `rgba(30,60,200,${a.toFixed(3)})`; c.fillText(word, x, yy); }
+      x += w + fs * .42;
+    }
+    y += fs * 1.2;
+  }
+  for (let i = 0, n = W * H / 60; i < n; i++){ c.fillStyle = `rgba(30,60,200,${(.03 + rnd() * .06).toFixed(3)})`; c.fillRect(rnd()*W, rnd()*H, 1, 1); }
+  const fx = vx - rx * .1, fy = vy + ry * .7, s = 5 + 14 * Math.pow(fy / H, 1.3);
+  c.fillStyle = 'rgba(10,16,32,.18)'; c.beginPath(); c.ellipse(fx + s*1.6, fy + s*.05, s*1.9, s*.16, -.08, 0, Math.PI*2); c.fill();
+  c.fillStyle = '#0A1020';
+  c.beginPath(); c.arc(fx, fy - s*2.15, s*.22, 0, Math.PI*2); c.fill();
+  c.beginPath(); c.moveTo(fx - s*.27, fy - s*1.85); c.lineTo(fx + s*.27, fy - s*1.85); c.lineTo(fx + s*.34, fy - s*.75); c.lineTo(fx - s*.34, fy - s*.75); c.closePath(); c.fill();
+  c.fillRect(fx - s*.2, fy - s*.8, s*.15, s*.8); c.fillRect(fx + s*.05, fy - s*.8, s*.15, s*.8);
+  c.restore();
+  return {vx, vy, rx, ry};
+}
+function drawField(){
+  const W = hero.clientWidth, Hh = hero.clientHeight, H = Math.round(Hh * .36);
+  const {vx, vy, rx, ry} = paintField(cv, W, H, {seed:11, dome:48, vx:.62, rx:.15});
+  const ff = document.getElementById('footfield'); paintField(ff, ff.parentElement.clientWidth, 300, {seed:5, dome:34, vx:.3, rx:.09});
+  tag.style.left = (vx + rx * .55) + 'px';
+  tag.style.top = (Hh - H + vy - ry * 1.9) + 'px';
+}
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { drawField(); buildAscii(); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { drawField(); buildAscii(); }, 120); });
+
+/* count-up only where the number is the news */
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); countUp(e.target); }), {threshold:.4});
+document.querySelectorAll('[data-count]').forEach(el => io.observe(el));
+function countUp(el){
+  if (reduce) return; const end = +el.dataset.count, fmt = n => '$' + n.toLocaleString('en-US') + 'M', t0 = performance.now();
+  (function f(t){ const p = Math.min(1,(t-t0)/400); el.textContent = fmt(Math.round(end*(1-Math.pow(1-p,3)))); if (p<1) requestAnimationFrame(f); })(t0);
+}
+
+document.querySelectorAll('.try button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.try button').forEach(x => x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true'); document.getElementById('t1').value = b.textContent;
+});
+
+/* ascii ground behind the cut: filing text as characters, eroding with the sentence */
+const ac = document.getElementById('ascii'); let acells = [], acK = -1;
+function buildAscii(){
+  const W = ac.clientWidth, H = ac.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+  ac.width = W * dpr; ac.height = H * dpr; ac.getContext('2d').setTransform(dpr,0,0,dpr,0,0);
+  const cw = 8.4, ch = 15, cols = Math.ceil(W / cw), rows = Math.ceil(H / ch), txt = CORPUS.join(' ').toUpperCase();
+  seed = 3; acells = [];
+  for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++){
+    const dx = (q * cw - W/2) / (W/2), dy = (r * ch - H/2) / (H/2);
+    acells.push({x:q*cw, y:r*ch + 11, ch:txt[(r*cols + q) % txt.length], d:Math.sqrt(dx*dx*.7 + dy*dy*1.3), z:rnd()});
+  }
+  acK = -1; paintAscii(window.__k || 0);
+}
+function paintAscii(k){
+  k = Math.round(k * 50) / 50; if (k === acK) return; acK = k;
+  const c = ac.getContext('2d'); c.clearRect(0,0,ac.clientWidth,ac.clientHeight);
+  c.font = '12px ui-monospace, "DejaVu Sans Mono", monospace';
+  for (const e of acells){
+    const edge = .2 + .35 * (1 - e.d);
+    let a = .05 + .07 * Math.max(0, 1 - e.d * .9), chr = e.ch;
+    const eat = k * 1.9 - e.d * .9 - e.z * .5;
+    if (eat > .35) continue; if (eat > 0){ chr = e.z > .5 ? '.' : ':'; a *= 1.6; }
+    if (chr === ' ') continue;
+    c.fillStyle = `rgba(30,60,200,${a.toFixed(3)})`; c.fillText(chr, e.x, e.y);
+  }
+}
+/* the cut */
+const cut = document.getElementById('cut'), q = document.getElementById('quote');
+q.innerHTML = q.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+const words = [...q.querySelectorAll('.w')], yrs = [...document.querySelectorAll('#years span')];
+function onCut(){
+  const r = cut.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  const yi = Math.min(4, Math.floor(p * 5 / .62));
+  yrs.forEach((y,i) => { y.classList.toggle('on', i === yi && yi < 4); y.classList.toggle('gone', i === 4 && yi >= 4); });
+  const k = Math.max(0, Math.min(1, (p - .5) / .35)), n = Math.round(k * words.length);
+  words.forEach((w,i) => w.classList.toggle('x', i < n));
+  cut.classList.toggle('done', k >= 1);
+  window.__k = k; if (acells.length) paintAscii(k);
+}
+addEventListener('scroll', onCut, {passive:true}); onCut();
+</script>
+</body>
+</html>
