@@ -84,6 +84,7 @@ export async function POST(req: Request) {
           trimmedPct: secData.trimmedPct,
           focus,
           runTag,
+          onProgress: (stage, message) => send({ type: "progress", stage, message }),
         });
         send({ type: "result", payload });
       } catch (err) {

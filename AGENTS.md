@@ -32,6 +32,7 @@ checked live on 2026-12-13. if one fails, stop and re-verify; never invent a rep
 | thing | value | how verified |
 |---|---|---|
 | SubQ API Responses endpoint | `https://api.subq.ai/v1/responses` | Live spike (`spike/spike_full_10k.mjs`, HTTP 200) |
+| SubQ API Chat Completions (live primary) | `https://api.subq.ai/v1/chat/completions` (`stream: true`, `reasoning_effort: "low"`, `max_tokens: 7500`) | Live 5-10K benchmark (`44.5s` cold, `99.97%` automatic KV prefix cache hit) |
 | SubQ Savant model ID | `subq-savant-1.4` (alias `subq-savant-latest`) | `GET /v1/models` + `docs.subq.ai/using-the-api/models/` |
 | Vercel AI Gateway fallback | `https://ai-gateway.vercel.sh/v1/chat/completions` (`subquadratic/subq-savant-1.4`) | `docs.subq.ai/cookbook/integrations/vercel-ai-gateway/` |
 | SEC EDGAR submissions API | `https://data.sec.gov/submissions/CIK{cik10}.json` + `https://www.sec.gov/files/company_tickers.json` | Live Boeing spike (`2,032,696` bytes across 5 untrimmed 10-Ks) |
@@ -41,6 +42,7 @@ checked live on 2026-12-13. if one fails, stop and re-verify; never invent a rep
 
 - `subq-savant-1.4` returns HTTP `400` if `temperature` != `1` or if `reasoning.effort` is `none`. Omit `temperature` and use `"low"` / `"high"` / `"max"`.
 - `subq-savant-1.4` shares `max_output_tokens` between reasoning and visible output: `6000` truncated our 5-filing Boeing JSON (`incomplete_details: max_output_tokens`), whereas `16000` succeeded in `39,758 ms` (`422,877` input / `1,932` output tokens).
+- `POST https://api.subq.ai/v1/chat/completions` (`stream: true`, `reasoning_effort: "low"`, `max_tokens: 7500`, shared `[system, corpus]` prefix) is the live primary path for `/api/audit` (~40–50s cold, `99.97%` automatic KV prefix cache hit on repeat/follow-up calls), avoiding `/v1/responses` strict-schema reasoning tails (~110–140s), while `/v1/responses` stays supported for `resp_`-prefixed follow-ups.
 - SEC EDGAR requires a descriptive `User-Agent` header (`ElideSEC/1.0 contact@elide-sec.local`) or returns HTTP 403.
 - `checks/journey.mjs` requires exact `data-elide` attributes: `app-ready`, `ticker-input`, `focus-input`, `run-audit`, `audit-result`, `deleted-risk-card`, `no-rationing-receipt`, `relocated-section`, `audit-error`.
 

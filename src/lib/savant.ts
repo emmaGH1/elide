@@ -1,86 +1,25 @@
+import { fetchUntrimmedTenKs } from "./sec";
 import type {
   AuditData,
   AuditPayload,
   AuditUsage,
+  DeletedRisk,
   FilingMeta,
   FollowupResponse,
   NoRationingReceipt,
+  RelocatedClause,
 } from "./types";
 
-const AUDIT_SCHEMA = {
-  type: "object",
-  additionalProperties: false,
-  required: [
-    "ticker",
-    "filings_analyzed",
-    "deleted_risks",
-    "relocated_not_deleted",
-    "methodology_honesty_note",
-  ],
-  properties: {
-    ticker: { type: "string" },
-    filings_analyzed: {
-      type: "array",
-      items: {
-        type: "object",
-        additionalProperties: false,
-        required: ["fiscal_year", "filing_date", "accession_number"],
-        properties: {
-          fiscal_year: { type: "string" },
-          filing_date: { type: "string" },
-          accession_number: { type: "string" },
-        },
-      },
-    },
-    deleted_risks: {
-      type: "array",
-      items: {
-        type: "object",
-        additionalProperties: false,
-        required: [
-          "topic",
-          "last_seen_filing_date",
-          "absent_in_filing_date",
-          "verbatim_quote_before",
-          "footnote_status",
-          "footnote_cross_check",
-          "footnote_reference",
-          "severity",
-          "why_it_matters",
-        ],
-        properties: {
-          topic: { type: "string" },
-          last_seen_filing_date: { type: "string" },
-          absent_in_filing_date: { type: "string" },
-          verbatim_quote_before: { type: "string" },
-          footnote_status: {
-            type: "string",
-            enum: ["still_in_footnotes", "resolved_or_recharacterized", "absent_everywhere"],
-          },
-          footnote_cross_check: { type: "string" },
-          footnote_reference: { type: "string" },
-          severity: { type: "string", enum: ["high", "medium"] },
-          why_it_matters: { type: "string" },
-        },
-      },
-    },
-    relocated_not_deleted: {
-      type: "array",
-      items: {
-        type: "object",
-        additionalProperties: false,
-        required: ["topic", "previous_location", "current_location", "explanation"],
-        properties: {
-          topic: { type: "string" },
-          previous_location: { type: "string" },
-          current_location: { type: "string" },
-          explanation: { type: "string" },
-        },
-      },
-    },
-    methodology_honesty_note: { type: "string" },
-  },
-};
+export function buildAuditSystemPrompt(latestFilingDate: string): string {
+  return (
+    `You are Elide, a fast SEC 10-K omission auditor. ` +
+    `Keep internal reasoning VERY SHORT (under 400 tokens; stop thinking as soon as you spot 2-3 clear Item 1A risk deletions and 1-2 relocated risks—do not exhaustively compare every paragraph). ` +
+    `For each deleted risk, cross-check the latest filing's (${latestFilingDate}) Item 7 MD&A and Item 8 Notes to Financial Statements (NOT Risk Factor footnote markers) for remaining exposure or dollar figures. ` +
+    `Return ONLY compact valid JSON (no markdown fences) with keys "deleted_risks" (2-3 items) and "relocated_not_deleted" (1-2 items). ` +
+    `Each deleted_risk: {"topic","last_seen_filing_date","verbatim_quote_before" (20-35 exact words from earlier filing),"footnote_status" ("still_in_footnotes"|"resolved_or_recharacterized"|"absent_everywhere"),"footnote_reference" (e.g. "Note 15 / Item 7"),"footnote_cross_check" (1-2 sentences citing Note/Item and dollars),"severity" ("high"|"medium"),"why_it_matters" (1 sentence)}. ` +
+    `Each relocated_not_deleted: {"topic","previous_location","current_location","explanation"}. Never invent quotes.`
+  );
+}
 
 function roundUsd(n: number): number {
   return Math.round(n * 10000) / 10000;
@@ -177,6 +116,147 @@ function normalizeUsage(raw: unknown): AuditUsage {
   return { input_tokens, cached_tokens, output_tokens, reasoning_tokens, total_tokens };
 }
 
+function extractJsonObject(raw: string): Record<string, unknown> {
+  const stripped = raw
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
+  try {
+    const parsed = JSON.parse(stripped);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      return parsed as Record<string, unknown>;
+    }
+  } catch {
+    // Fall back to slicing outermost braces if prose leaked around the JSON
+  }
+  const firstBrace = stripped.indexOf("{");
+  const lastBrace = stripped.lastIndexOf("}");
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    const sliced = stripped.slice(firstBrace, lastBrace + 1);
+    const parsed = JSON.parse(sliced);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      return parsed as Record<string, unknown>;
+    }
+  }
+  throw new Error("Savant returned unreadable or non-object audit JSON.");
+}
+
+function coerceFootnoteStatus(rawStatus: unknown, crossCheck: string): DeletedRisk["footnote_status"] {
+  const s = typeof rawStatus === "string" ? rawStatus.trim().toLowerCase() : "";
+  if (s === "still_in_footnotes" || s === "resolved_or_recharacterized" || s === "absent_everywhere") {
+    return s;
+  }
+  const combined = `${s} ${crossCheck.toLowerCase()}`;
+  if (/\b(resolved|closed|completed|concluded|settled|terminated|extinguished)\b/.test(combined)) {
+    return "resolved_or_recharacterized";
+  }
+  if (
+    /(\bnote\s|\bitem\s|\$|\bstill\b|\bpresent\b|\bactive\b|\bremains?\b|\bcarries?\b|\brecorded\b|\bdisclosed\b)/.test(
+      combined
+    )
+  ) {
+    return "still_in_footnotes";
+  }
+  return "absent_everywhere";
+}
+
+function normalizeAuditData(
+  raw: Record<string, unknown>,
+  args: {
+    ticker: string;
+    filings: FilingMeta[];
+    dataBytes: number;
+    trimmedPct: number;
+  }
+): AuditData {
+  const filings_analyzed = args.filings.map((f) => ({
+    fiscal_year: f.fiscalYear,
+    filing_date: f.filingDate,
+    accession_number: f.accessionNumber,
+  }));
+
+  const defaultLastSeen = args.filings[1]?.filingDate || args.filings[0].filingDate;
+  const latestFilingDate = args.filings[0].filingDate;
+
+  const rawDeleted = Array.isArray(raw.deleted_risks) ? raw.deleted_risks : [];
+  const deleted_risks: DeletedRisk[] = rawDeleted
+    .filter((x): x is Record<string, unknown> => Boolean(x && typeof x === "object"))
+    .map((item) => {
+      const topic = typeof item.topic === "string" ? item.topic.trim() : "";
+      const verbatim_quote_before =
+        typeof item.verbatim_quote_before === "string" ? item.verbatim_quote_before.trim() : "";
+      const last_seen_filing_date =
+        typeof item.last_seen_filing_date === "string" && item.last_seen_filing_date.trim()
+          ? item.last_seen_filing_date.trim()
+          : defaultLastSeen;
+      const absent_in_filing_date =
+        typeof item.absent_in_filing_date === "string" && item.absent_in_filing_date.trim()
+          ? item.absent_in_filing_date.trim()
+          : latestFilingDate;
+      const footnote_cross_check =
+        typeof item.footnote_cross_check === "string" ? item.footnote_cross_check.trim() : "";
+      const rawRef = typeof item.footnote_reference === "string" ? item.footnote_reference.trim() : "";
+      const footnote_reference = /^(none|n\/a)$/i.test(rawRef) ? "" : rawRef;
+      const footnote_status = coerceFootnoteStatus(item.footnote_status, footnote_cross_check);
+      const rawSev = typeof item.severity === "string" ? item.severity.trim().toLowerCase() : "";
+      const severity: DeletedRisk["severity"] =
+        rawSev === "high" || rawSev === "medium"
+          ? rawSev
+          : footnote_status === "still_in_footnotes"
+            ? "high"
+            : "medium";
+      const why_it_matters =
+        typeof item.why_it_matters === "string" && item.why_it_matters.trim()
+          ? item.why_it_matters.trim()
+          : "Material risk disclosure removed from Item 1A between prior filings and the latest 10-K.";
+
+      return {
+        topic,
+        last_seen_filing_date,
+        absent_in_filing_date,
+        verbatim_quote_before,
+        footnote_status,
+        footnote_cross_check,
+        footnote_reference,
+        severity,
+        why_it_matters,
+      };
+    })
+    .filter((r) => Boolean(r.topic && r.verbatim_quote_before));
+
+  if (deleted_risks.length < 1) {
+    throw new Error("Savant returned zero verified deleted risk disclosures.");
+  }
+
+  const rawRelocated = Array.isArray(raw.relocated_not_deleted) ? raw.relocated_not_deleted : [];
+  const relocated_not_deleted: RelocatedClause[] = rawRelocated
+    .filter((x): x is Record<string, unknown> => Boolean(x && typeof x === "object"))
+    .map((item) => ({
+      topic: typeof item.topic === "string" ? item.topic.trim() : "",
+      previous_location: typeof item.previous_location === "string" ? item.previous_location.trim() : "",
+      current_location: typeof item.current_location === "string" ? item.current_location.trim() : "",
+      explanation: typeof item.explanation === "string" ? item.explanation.trim() : "",
+    }))
+    .filter((item) => Boolean(item.topic && (item.previous_location || item.current_location || item.explanation)));
+
+  const rawNote =
+    typeof raw.methodology_honesty_note === "string" ? raw.methodology_honesty_note.trim() : "";
+  const methodology_honesty_note =
+    rawNote ||
+    `Audited ${args.filings.length} complete untrimmed SEC 10-K filings (${args.dataBytes.toLocaleString(
+      "en-US"
+    )} bytes, ${args.trimmedPct}% trimmed) in one SubQ Savant 1.4 request. Only provided SEC text was inspected.`;
+
+  return {
+    ticker: args.ticker,
+    filings_analyzed,
+    deleted_risks,
+    relocated_not_deleted,
+    methodology_honesty_note,
+  };
+}
+
 export function hasSponsorKey(): boolean {
   return Boolean(process.env.SUBQ_API_KEY?.trim() || process.env.AI_GATEWAY_API_KEY?.trim());
 }
@@ -190,6 +270,7 @@ export async function runLiveAudit(args: {
   trimmedPct: number;
   focus?: string;
   runTag: string;
+  onProgress?: (stage: string, message: string) => void;
 }): Promise<AuditPayload> {
   const subqKey = process.env.SUBQ_API_KEY?.trim();
   const gatewayKey = process.env.AI_GATEWAY_API_KEY?.trim();
@@ -197,23 +278,19 @@ export async function runLiveAudit(args: {
     throw new Error("Server is missing SUBQ_API_KEY (and AI_GATEWAY_API_KEY backup).");
   }
 
-  const userFocus =
+  const latestFilingDate = args.filings[0].filingDate;
+  const systemPrompt = buildAuditSystemPrompt(latestFilingDate);
+  const taskLine =
     args.focus && !args.focus.startsWith("check-")
-      ? ` User priority focus: "${args.focus.slice(0, 140)}" (prioritize checking risks related to this focus while still reporting top material omissions).`
-      : "";
+      ? `Audit all ${args.filings.length} complete untrimmed ${args.companyName} (${args.ticker}) 10-K filings above. Priority focus: "${args.focus.slice(0, 140)}". Think briefly (<400 tokens) and return compact valid JSON only.`
+      : `Audit all ${args.filings.length} complete untrimmed ${args.companyName} (${args.ticker}) 10-K filings above. Think briefly (<400 tokens) and return compact valid JSON only.`;
 
-  const instructions =
-    `You are Elide, an SEC 10-K omission auditor. Every loaded 10-K below is complete and untrimmed (Business, Item 1A Risk Factors, Legal, MD&A, and all Financial Footnotes). ` +
-    `Identify up to 4 material risk disclosures present in earlier filings that vanished from Item 1A Risk Factors by the latest filing (${args.filings[0].filingDate}). ` +
-    `Keep each verbatim quote concise (20-50 words, exact substring from the text). ` +
-    `For EACH deleted risk, cross-check the latest filing's Item 7 / Item 8 financial footnotes in the same context to classify footnote_status: ` +
-    `"still_in_footnotes" if the underlying exposure/liability still sits in the latest filing's footnotes or Item 1/7, ` +
-    `"resolved_or_recharacterized" if the underlying event completed/resolved and only residual footnotes remain, or ` +
-    `"absent_everywhere" if no trace remains anywhere in the latest filing. Provide footnote_reference (e.g. "Note 15 / Item 1") and a concise exact footnote quote in footnote_cross_check. ` +
-    `Also list up to 3 clauses under relocated_not_deleted that were merely reworded or moved between sections without losing substance. Never invent quotes.` +
-    userFocus;
-
-  const inputPrompt = `${args.corpus}\n\n[Audit Run: ${args.runTag}]\nTASK: Audit all ${args.filings.length} complete ${args.companyName} (${args.ticker}) 10-K filings above and return strict JSON.`;
+  // Keep [systemPrompt, corpus] byte-for-byte stable for automatic KV prefix caching
+  const messages = [
+    { role: "system", content: systemPrompt },
+    { role: "user", content: args.corpus },
+    { role: "user", content: taskLine },
+  ];
 
   const t0 = Date.now();
   let provider: "subq" | "vercel-ai-gateway" = "subq";
@@ -226,41 +303,92 @@ export async function runLiveAudit(args: {
     reasoning_tokens: 0,
     total_tokens: 0,
   };
-  let audit: AuditData | null = null;
+  let rawJsonText = "";
 
   if (subqKey) {
-    const res = await fetch("https://api.subq.ai/v1/responses", {
+    const res = await fetch("https://api.subq.ai/v1/chat/completions", {
       method: "POST",
-      signal: AbortSignal.timeout(240_000),
+      signal: AbortSignal.timeout(180_000),
       headers: {
         Authorization: `Bearer ${subqKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
         model: "subq-savant-1.4",
-        reasoning: { effort: "low" },
-        max_output_tokens: 16000,
-        prompt_cache_key: `elide-${args.ticker}-${args.filings[0].accessionNumber}`,
-        instructions,
-        input: inputPrompt,
-        text: {
-          format: {
-            type: "json_schema",
-            name: "elide_full_10k",
-            strict: true,
-            schema: AUDIT_SCHEMA,
-          },
-        },
+        stream: true,
+        stream_options: { include_usage: true },
+        reasoning_effort: "low",
+        max_tokens: 7500,
+        messages,
       }),
     });
 
     if (res.ok) {
-      const data = (await res.json()) as Record<string, unknown>;
-      const txt = extractResponsesText(data);
-      audit = JSON.parse(txt) as AuditData;
-      responseId = String(data.id || `resp-${Date.now()}`);
-      model = String(data.model || "subq-savant-1.4");
-      usage = normalizeUsage(data.usage);
+      if (!res.body) {
+        throw new Error("SubQ Savant response stream was empty.");
+      }
+      args.onProgress?.(
+        "reasoning",
+        `All ${args.filings.length} untrimmed 10-Ks ingested by Savant 1.4. Comparing Item 1A warnings against latest financial footnotes...`
+      );
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let emittedWriting = false;
+
+      const processLine = (rawLine: string) => {
+        const line = rawLine.trim();
+        if (!line || line.startsWith(":") || !line.startsWith("data:")) return;
+        const dataStr = line.slice(5).trim();
+        if (!dataStr || dataStr === "[DONE]") return;
+        let chunk: {
+          id?: string;
+          model?: string;
+          usage?: unknown;
+          error?: { message?: string };
+          choices?: Array<{ delta?: { content?: string } }>;
+        };
+        try {
+          chunk = JSON.parse(dataStr);
+        } catch {
+          return;
+        }
+        if (chunk.error?.message) {
+          throw new Error(`SubQ Savant stream error: ${chunk.error.message}`);
+        }
+        if (chunk.id) responseId = chunk.id;
+        if (chunk.model) model = chunk.model;
+        if (chunk.usage) usage = normalizeUsage(chunk.usage);
+        const contentDelta = chunk.choices?.[0]?.delta?.content;
+        if (typeof contentDelta === "string" && contentDelta.length > 0) {
+          if (!emittedWriting) {
+            emittedWriting = true;
+            args.onProgress?.(
+              "writing",
+              "Cross-check complete. Writing cited findings and No-Rationing Receipt..."
+            );
+          }
+          rawJsonText += contentDelta;
+        }
+      };
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        let idx = -1;
+        while ((idx = buffer.indexOf("\n")) !== -1) {
+          const line = buffer.slice(0, idx);
+          buffer = buffer.slice(idx + 1);
+          processLine(line);
+        }
+      }
+      buffer += decoder.decode();
+      if (buffer.trim()) {
+        processLine(buffer);
+      }
+      if (!responseId) responseId = `chatcmpl-${Date.now()}`;
     } else if (res.status === 402 && gatewayKey) {
       provider = "vercel-ai-gateway";
     } else {
@@ -275,7 +403,7 @@ export async function runLiveAudit(args: {
     if (!gatewayKey) throw new Error("Vercel AI Gateway backup key is missing.");
     const res = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
       method: "POST",
-      signal: AbortSignal.timeout(240_000),
+      signal: AbortSignal.timeout(180_000),
       headers: {
         Authorization: `Bearer ${gatewayKey}`,
         "Content-Type": "application/json",
@@ -283,19 +411,8 @@ export async function runLiveAudit(args: {
       body: JSON.stringify({
         model: "subquadratic/subq-savant-1.4",
         reasoning_effort: "low",
-        max_tokens: 16000,
-        messages: [
-          { role: "system", content: instructions },
-          { role: "user", content: inputPrompt },
-        ],
-        response_format: {
-          type: "json_schema",
-          json_schema: {
-            name: "elide_full_10k",
-            strict: true,
-            schema: AUDIT_SCHEMA,
-          },
-        },
+        max_tokens: 7500,
+        messages,
       }),
     });
     if (!res.ok) {
@@ -308,14 +425,19 @@ export async function runLiveAudit(args: {
       usage?: unknown;
       choices?: Array<{ message?: { content?: string } }>;
     };
-    const txt = data.choices?.[0]?.message?.content || "";
-    audit = JSON.parse(txt) as AuditData;
+    rawJsonText = data.choices?.[0]?.message?.content || "";
     responseId = data.id || `gw-${Date.now()}`;
     model = data.model || "subquadratic/subq-savant-1.4";
     usage = normalizeUsage(data.usage);
   }
 
-  if (!audit) throw new Error("Savant returned empty audit JSON.");
+  const parsedObj = extractJsonObject(rawJsonText);
+  const audit = normalizeAuditData(parsedObj, {
+    ticker: args.ticker,
+    filings: args.filings,
+    dataBytes: args.dataBytes,
+    trimmedPct: args.trimmedPct,
+  });
   const latencyMs = Date.now() - t0;
 
   return {
@@ -351,11 +473,49 @@ export async function runCachedFollowup(args: {
 }): Promise<FollowupResponse> {
   const subqKey = process.env.SUBQ_API_KEY?.trim();
   if (!subqKey) {
-    throw new Error("Cached previous_response_id follow-up requires SUBQ_API_KEY.");
+    throw new Error("Cached follow-up requires SUBQ_API_KEY.");
   }
 
   const t0 = Date.now();
-  const res = await fetch("https://api.subq.ai/v1/responses", {
+  if (args.responseId.startsWith("resp_")) {
+    const res = await fetch("https://api.subq.ai/v1/responses", {
+      method: "POST",
+      signal: AbortSignal.timeout(90_000),
+      headers: {
+        Authorization: `Bearer ${subqKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: "subq-savant-1.4",
+        previous_response_id: args.responseId,
+        reasoning: { effort: "low" },
+        max_output_tokens: 4000,
+        instructions:
+          `You are continuing an uncompacted SEC 10-K audit for ${args.ticker}. Answer strictly from the complete filings already loaded in this session. Cite exact filing dates, items, and Note numbers. If something is not in the loaded filings, state that plainly.`,
+        input: args.question.slice(0, 600),
+      }),
+    });
+
+    if (!res.ok) {
+      const errBody = (await res.text()).slice(0, 300);
+      throw new Error(`Follow-up request failed (${res.status}): ${errBody}`);
+    }
+
+    const data = (await res.json()) as Record<string, unknown>;
+    const answer = extractResponsesText(data).trim();
+    if (!answer) throw new Error("Savant returned an empty follow-up reply.");
+
+    return {
+      answer,
+      responseId: String(data.id || args.responseId),
+      provider: "subq",
+      usage: normalizeUsage(data.usage),
+      latencyMs: Date.now() - t0,
+    };
+  }
+
+  const secData = await fetchUntrimmedTenKs(args.ticker, 5);
+  const res = await fetch("https://api.subq.ai/v1/chat/completions", {
     method: "POST",
     signal: AbortSignal.timeout(90_000),
     headers: {
@@ -364,12 +524,17 @@ export async function runCachedFollowup(args: {
     },
     body: JSON.stringify({
       model: "subq-savant-1.4",
-      previous_response_id: args.responseId,
-      reasoning: { effort: "low" },
-      max_output_tokens: 4000,
-      instructions:
-        `You are continuing an uncompacted SEC 10-K audit for ${args.ticker}. Answer strictly from the complete filings already loaded in this session. Cite exact filing dates, items, and Note numbers. If something is not in the loaded filings, state that plainly.`,
-      input: args.question.slice(0, 600),
+      reasoning_effort: "low",
+      max_tokens: 2500,
+      stream: false,
+      messages: [
+        { role: "system", content: buildAuditSystemPrompt(secData.filings[0].filingDate) },
+        { role: "user", content: secData.corpus },
+        {
+          role: "user",
+          content: `Do NOT return JSON for this follow-up turn. Answer in concise plain prose strictly from the loaded ${secData.ticker} 10-K filings above, citing exact filing dates, Item numbers, Note numbers, and dollar figures. If not present in the loaded filings, state that plainly.\n\nQuestion: ${args.question.slice(0, 600)}`,
+        },
+      ],
     }),
   });
 
@@ -378,8 +543,12 @@ export async function runCachedFollowup(args: {
     throw new Error(`Follow-up request failed (${res.status}): ${errBody}`);
   }
 
-  const data = (await res.json()) as Record<string, unknown>;
-  const answer = extractResponsesText(data).trim();
+  const data = (await res.json()) as {
+    id?: string;
+    usage?: unknown;
+    choices?: Array<{ message?: { content?: string } }>;
+  };
+  const answer = String(data.choices?.[0]?.message?.content || "").trim();
   if (!answer) throw new Error("Savant returned an empty follow-up reply.");
 
   return {
