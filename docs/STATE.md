@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- Live: deploy `7272a37` (new proof card, plus a Vercel AI Gateway fallback for audit and follow-up on SubQ 401/402/403/429), 4/4 green at 21:36 WAT. The human is creating a free Vercel AI Gateway key. Add it as `AI_GATEWAY_API_KEY` (Production), redeploy (needs `allow:`), then run one live audit after SubQ's free window closes to confirm the fallback.
+- Live `7272a37` green. A Vercel AI Gateway fallback is not possible on the free tier: Savant returns 403 'Free tier users do not have access to this model', so no key was added. Real live runs for BA/NVDA/TSLA/SMCI/META were saved to `evidence/runs/*-2026-12-13.json`. Waiting on the human: `replan` for a labelled saved-run fallback on the 5 presets when live Savant is out of credit, and/or ask the organizers about judging credits.
 
 ## later (parked: moves no journey step yet)
 

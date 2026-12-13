@@ -1,0 +1,174 @@
+{
+ "mode": "live",
+ "provider": "subq",
+ "model": "subq-savant-1.4",
+ "responseId": "chatcmpl-mxmbo963_kcnvz9",
+ "runTag": "saved-TSLA-20261213",
+ "ticker": "TSLA",
+ "companyName": "Tesla, Inc.",
+ "filingsLoaded": 5,
+ "trimmedPct": 0,
+ "dataBytes": 2050792,
+ "latencyMs": 56703,
+ "auditedAt": "2026-12-13T20:55:31.358Z",
+ "usage": {
+  "input_tokens": 420713,
+  "cached_tokens": 0,
+  "output_tokens": 3653,
+  "reasoning_tokens": 2998,
+  "total_tokens": 424366
+ },
+ "receipt": {
+  "inputTokens": 420713,
+  "cachedTokens": 0,
+  "outputTokens": 3653,
+  "reasoningTokens": 2998,
+  "totalTokens": 424366,
+  "trimmedPct": 0,
+  "dataBytes": 2050792,
+  "filingsLoaded": 5,
+  "latencyMs": 56703,
+  "savantCostUsd": 0.0439,
+  "comparisons": [
+   {
+    "model": "Claude Haiku 5.5 (5x tax >100K)",
+    "estimatedCostUsd": 1.0974,
+    "taxNote": "5x long-context surcharge triggered",
+    "fitsWindow": true
+   },
+   {
+    "model": "Gemini 3.1 / Hydrogen (2x >200K)",
+    "estimatedCostUsd": 1.3032,
+    "taxNote": "2x input + 1.5x output tax triggered",
+    "fitsWindow": true
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "estimatedCostUsd": 0.878,
+    "taxNote": "~20x higher per-token rate",
+    "fitsWindow": true
+   }
+  ]
+ },
+ "filings": [
+  {
+   "fiscalYear": "FY2025",
+   "filingDate": "2026-01-29",
+   "reportDate": "2025-12-31",
+   "accessionNumber": "0001628280-26-003952",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+   "cleanChars": 394607,
+   "estTokens": 98652
+  },
+  {
+   "fiscalYear": "FY2024",
+   "filingDate": "2025-01-30",
+   "reportDate": "2024-12-31",
+   "accessionNumber": "0001628280-25-003063",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
+   "cleanChars": 384650,
+   "estTokens": 96163
+  },
+  {
+   "fiscalYear": "FY2023",
+   "filingDate": "2024-01-29",
+   "reportDate": "2023-12-31",
+   "accessionNumber": "0001628280-24-002390",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828024002390/tsla-20231231.htm",
+   "cleanChars": 396776,
+   "estTokens": 99194
+  },
+  {
+   "fiscalYear": "FY2022",
+   "filingDate": "2023-01-31",
+   "reportDate": "2022-12-31",
+   "accessionNumber": "0000950170-23-001409",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000095017023001409/tsla-20221231.htm",
+   "cleanChars": 416546,
+   "estTokens": 104137
+  },
+  {
+   "fiscalYear": "FY2021",
+   "filingDate": "2022-02-07",
+   "reportDate": "2021-12-31",
+   "accessionNumber": "0000950170-22-000796",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000095017022000796/tsla-20211231.htm",
+   "cleanChars": 457660,
+   "estTokens": 114415
+  }
+ ],
+ "audit": {
+  "ticker": "TSLA",
+  "filings_analyzed": [
+   {
+    "fiscal_year": "FY2025",
+    "filing_date": "2026-01-29",
+    "accession_number": "0001628280-26-003952"
+   },
+   {
+    "fiscal_year": "FY2024",
+    "filing_date": "2025-01-30",
+    "accession_number": "0001628280-25-003063"
+   },
+   {
+    "fiscal_year": "FY2023",
+    "filing_date": "2024-01-29",
+    "accession_number": "0001628280-24-002390"
+   },
+   {
+    "fiscal_year": "FY2022",
+    "filing_date": "2023-01-31",
+    "accession_number": "0000950170-23-001409"
+   },
+   {
+    "fiscal_year": "FY2021",
+    "filing_date": "2022-02-07",
+    "accession_number": "0000950170-22-000796"
+   }
+  ],
+  "deleted_risks": [
+   {
+    "topic": "ESG scrutiny and stakeholder expectations",
+    "last_seen_filing_date": "2025-01-30",
+    "absent_in_filing_date": "2026-01-29",
+    "verbatim_quote_before": "Increased scrutiny and changing expectations from stakeholders with respect to the Company's ESG practices may result in additional costs or risks.",
+    "footnote_status": "absent_everywhere",
+    "footnote_cross_check": "Neither Item 7 MD&A nor the Item 8 notes discuss ESG practices, stakeholder scrutiny, or related costs; no ESG dollar figures remain in the FY2025 filing.",
+    "footnote_reference": "Item 7 / Item 8 (no reference)",
+    "severity": "medium",
+    "why_it_matters": "The risk was dropped entirely even though ESG-related legal and reputational exposure can still affect demand, hiring, and brand."
+   },
+   {
+    "topic": "Gigafactory New York / SUNY Foundation obligations",
+    "last_seen_filing_date": "2025-01-30",
+    "absent_in_filing_date": "2026-01-29",
+    "verbatim_quote_before": "We must manage ongoing obligations under our agreement with the Research Foundation for the State University of New York relating to our Gigafactory New York.",
+    "footnote_status": "absent_everywhere",
+    "footnote_cross_check": "Item 8 Note 10 reports total operating lease liabilities of $6.343 billion but does not identify the SUNY Foundation agreement or the $41 million program-payment exposure; Item 7 likewise omits it.",
+    "footnote_reference": "Item 7 / Note 10 Leases",
+    "severity": "medium",
+    "why_it_matters": "A contractual program-payment and lease-termination risk tied to Gigafactory New York disappeared from risk factors without a replacement disclosure of the remaining obligation."
+   },
+   {
+    "topic": "COVID-19 pandemic macroeconomic impact",
+    "last_seen_filing_date": "2024-01-29",
+    "absent_in_filing_date": "2026-01-29",
+    "verbatim_quote_before": "Since the first quarter of 2020, there has been a worldwide impact from the COVID-19 pandemic. Government regulations and shifting social behaviors have, at times, limited or closed non-essential transportation",
+    "footnote_status": "resolved_or_recharacterized",
+    "footnote_cross_check": "Item 7 now frames the macro risk around rapidly evolving trade and fiscal policy and tariffs rather than COVID-19; no pandemic-related figures or disclosures remain in Item 8.",
+    "footnote_reference": "Item 7 Overview",
+    "severity": "medium",
+    "why_it_matters": "The pandemic-specific risk was removed after several years, but its supply-chain and demand effects were recharacterized into broader trade-policy uncertainty."
+   }
+  ],
+  "relocated_not_deleted": [
+   {
+    "topic": "Digital asset market-price and accounting risk",
+    "previous_location": "Item 1A Risk Factors (FY2023 10-K: 'We hold and may acquire digital assets that may be subject to volatile market prices, impairment and unique risks of loss')",
+    "current_location": "Item 7 MD&A 'Other (expense) income, net' and Item 8 Note 3 Digital Assets",
+    "explanation": "The standalone risk factor is gone, but the exposure remains disclosed through bitcoin holdings of $1.008 billion fair value versus $387 million cost basis and a $68 million unrealized loss in 2025."
+   }
+  ],
+  "methodology_honesty_note": "Audited 5 complete untrimmed SEC 10-K filings (2,050,792 bytes, 0% trimmed) in one SubQ Savant 1.4 request. Only provided SEC text was inspected."
+ }
+}

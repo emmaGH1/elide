@@ -1,0 +1,180 @@
+{
+ "mode": "live",
+ "provider": "subq",
+ "model": "subq-savant-1.4",
+ "responseId": "chatcmpl-mxmbo3g7_0nq3op",
+ "runTag": "saved-NVDA-20261213",
+ "ticker": "NVDA",
+ "companyName": "NVIDIA CORP",
+ "filingsLoaded": 5,
+ "trimmedPct": 0,
+ "dataBytes": 1650706,
+ "latencyMs": 27214,
+ "auditedAt": "2026-12-13T20:55:01.910Z",
+ "usage": {
+  "input_tokens": 328277,
+  "cached_tokens": 0,
+  "output_tokens": 1630,
+  "reasoning_tokens": 821,
+  "total_tokens": 329907
+ },
+ "receipt": {
+  "inputTokens": 328277,
+  "cachedTokens": 0,
+  "outputTokens": 1630,
+  "reasoningTokens": 821,
+  "totalTokens": 329907,
+  "trimmedPct": 0,
+  "dataBytes": 1650706,
+  "filingsLoaded": 5,
+  "latencyMs": 27214,
+  "savantCostUsd": 0.0336,
+  "comparisons": [
+   {
+    "model": "Claude Haiku 5.5 (5x tax >100K)",
+    "estimatedCostUsd": 0.8411,
+    "taxNote": "5x long-context surcharge triggered",
+    "fitsWindow": true
+   },
+   {
+    "model": "Gemini 3.1 / Hydrogen (2x >200K)",
+    "estimatedCostUsd": 1.0032,
+    "taxNote": "2x input + 1.5x output tax triggered",
+    "fitsWindow": true
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "estimatedCostUsd": 0.6729,
+    "taxNote": "~20x higher per-token rate",
+    "fitsWindow": true
+   }
+  ]
+ },
+ "filings": [
+  {
+   "fiscalYear": "FY2026",
+   "filingDate": "2026-02-25",
+   "reportDate": "2026-01-25",
+   "accessionNumber": "0001045810-26-000021",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+   "cleanChars": 339546,
+   "estTokens": 84887
+  },
+  {
+   "fiscalYear": "FY2025",
+   "filingDate": "2025-02-26",
+   "reportDate": "2025-01-26",
+   "accessionNumber": "0001045810-25-000023",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+   "cleanChars": 347609,
+   "estTokens": 86902
+  },
+  {
+   "fiscalYear": "FY2024",
+   "filingDate": "2024-02-21",
+   "reportDate": "2024-01-28",
+   "accessionNumber": "0001045810-24-000029",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+   "cleanChars": 339220,
+   "estTokens": 84805
+  },
+  {
+   "fiscalYear": "FY2023",
+   "filingDate": "2023-02-24",
+   "reportDate": "2023-01-29",
+   "accessionNumber": "0001045810-23-000017",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm",
+   "cleanChars": 318412,
+   "estTokens": 79603
+  },
+  {
+   "fiscalYear": "FY2022",
+   "filingDate": "2022-03-18",
+   "reportDate": "2022-01-30",
+   "accessionNumber": "0001045810-22-000036",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000036/nvda-20220130.htm",
+   "cleanChars": 305366,
+   "estTokens": 76342
+  }
+ ],
+ "audit": {
+  "ticker": "NVDA",
+  "filings_analyzed": [
+   {
+    "fiscal_year": "FY2026",
+    "filing_date": "2026-02-25",
+    "accession_number": "0001045810-26-000021"
+   },
+   {
+    "fiscal_year": "FY2025",
+    "filing_date": "2025-02-26",
+    "accession_number": "0001045810-25-000023"
+   },
+   {
+    "fiscal_year": "FY2024",
+    "filing_date": "2024-02-21",
+    "accession_number": "0001045810-24-000029"
+   },
+   {
+    "fiscal_year": "FY2023",
+    "filing_date": "2023-02-24",
+    "accession_number": "0001045810-23-000017"
+   },
+   {
+    "fiscal_year": "FY2022",
+    "filing_date": "2022-03-18",
+    "accession_number": "0001045810-22-000036"
+   }
+  ],
+  "deleted_risks": [
+   {
+    "topic": "AI Diffusion IFR / worldwide GPU licensing",
+    "last_seen_filing_date": "2025-02-26",
+    "absent_in_filing_date": "2026-02-25",
+    "verbatim_quote_before": "The AI Diffusion IFR would divide the world into three tiers, relegating most countries to Tier 2 status. The AI Diffusion IFR would confer special benefits on select Universal Verified End Users",
+    "footnote_status": "resolved_or_recharacterized",
+    "footnote_cross_check": "In the 2026-02-25 filing, Item 1 states the USG announced in May 2025 it would rescind the AI Diffusion IFR and implement a replacement rule of uncertain scope; no dollar figures are given. The Tier 2 discussion is dropped and recharacterized as a forthcoming replacement rule.",
+    "footnote_reference": "Item 1 / Item 1A",
+    "severity": "high",
+    "why_it_matters": "The worldwide licensing regime that threatened most export markets was rescinded but replaced by an uncertain rule that could still restrict sales."
+   },
+   {
+    "topic": "Commercial paper program / indebtedness risk",
+    "last_seen_filing_date": "2024-02-21",
+    "absent_in_filing_date": "2026-02-25",
+    "verbatim_quote_before": "Our indebtedness could adversely affect our financial position and cash flows from operations, and prevent us from implementing our strategy or fulfilling our contractual obligations.",
+    "footnote_status": "still_in_footnotes",
+    "footnote_cross_check": "Note 11 in the 2026-02-25 filing reports $8.5 billion of senior Notes outstanding ($8,468 million net carrying amount) and, in January 2026, an increase of the commercial paper program from $575 million to $25.0 billion; no commercial paper was outstanding. The standalone indebtedness risk factor was dropped in FY2025 and remains absent, though the underlying exposure persists.",
+    "footnote_reference": "Note 11",
+    "severity": "medium",
+    "why_it_matters": "Debt and a greatly expanded commercial paper program remain material liquidity exposures even though the dedicated risk factor was removed."
+   },
+   {
+    "topic": "COVID-19 pandemic risks",
+    "last_seen_filing_date": "2023-02-24",
+    "absent_in_filing_date": "2026-02-25",
+    "verbatim_quote_before": "The COVID-19 pandemic has affected and could continue to have a material adverse impact on our financial condition and results of operations.",
+    "footnote_status": "absent_everywhere",
+    "footnote_cross_check": "The 2024-02-21 filing already omits the COVID-19 risk factor, and Item 7 of the 2026-02-25 filing makes no COVID-19 mention and cites no related charges. No dollar amounts appear in any later filing.",
+    "footnote_reference": "Item 7",
+    "severity": "medium",
+    "why_it_matters": "Pandemic disruption risk to operations and demand disappeared from disclosure with no explicit statement that the exposure had ended."
+   }
+  ],
+  "relocated_not_deleted": [
+   {
+    "topic": "Israel geopolitical conflict",
+    "previous_location": "Item 1A Risk Factors (FY2023 and FY2024), within business disruptions",
+    "current_location": "Item 7 - Israel and Regional Conflicts",
+    "explanation": "In the 2026-02-25 filing the Israel conflict is no longer a separate Item 1A factor; it appears in MD&A, which cites approximately 6,000 employees in the region (up from 4,700 in FY2025) and states no significant impact to date."
+   },
+   {
+    "topic": "AI Diffusion IFR / export controls",
+    "previous_location": "Item 1A Risk Factors (FY2025)",
+    "current_location": "Item 1 Government Regulations and Item 1A export-control factor",
+    "explanation": "The detailed Tier 2/UVEU analysis from the FY2025 filing is condensed; the 2026-02-25 filing notes the IFR was rescinded in May 2025, with China foreclosure and the $4.5 billion H20 charge moved into Item 1 and the export-control risk factor."
+   }
+  ],
+  "methodology_honesty_note": "Audited 5 complete untrimmed SEC 10-K filings (1,650,706 bytes, 0% trimmed) in one SubQ Savant 1.4 request. Only provided SEC text was inspected."
+ }
+}

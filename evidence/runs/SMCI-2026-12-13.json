@@ -1,0 +1,180 @@
+{
+ "mode": "live",
+ "provider": "subq",
+ "model": "subq-savant-1.4",
+ "responseId": "chatcmpl-mxmboc65_au7rts",
+ "runTag": "saved-SMCI-20261213",
+ "ticker": "SMCI",
+ "companyName": "Super Micro Computer, Inc.",
+ "filingsLoaded": 5,
+ "trimmedPct": 0,
+ "dataBytes": 3222636,
+ "latencyMs": 117196,
+ "auditedAt": "2026-12-13T20:56:32.049Z",
+ "usage": {
+  "input_tokens": 676909,
+  "cached_tokens": 0,
+  "output_tokens": 6800,
+  "reasoning_tokens": 6111,
+  "total_tokens": 683709
+ },
+ "receipt": {
+  "inputTokens": 676909,
+  "cachedTokens": 0,
+  "outputTokens": 6800,
+  "reasoningTokens": 6111,
+  "totalTokens": 683709,
+  "trimmedPct": 0,
+  "dataBytes": 3222636,
+  "filingsLoaded": 5,
+  "latencyMs": 117196,
+  "savantCostUsd": 0.0711,
+  "comparisons": [
+   {
+    "model": "Claude Haiku 5.5 (5x tax >100K)",
+    "estimatedCostUsd": 1.7773,
+    "taxNote": "5x long-context surcharge triggered",
+    "fitsWindow": true
+   },
+   {
+    "model": "Gemini 3.1 / Hydrogen (2x >200K)",
+    "estimatedCostUsd": 2.1072,
+    "taxNote": "2x input + 1.5x output tax triggered",
+    "fitsWindow": true
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "estimatedCostUsd": 1.4218,
+    "taxNote": "~20x higher per-token rate",
+    "fitsWindow": true
+   }
+  ]
+ },
+ "filings": [
+  {
+   "fiscalYear": "FY2026",
+   "filingDate": "2026-08-31",
+   "reportDate": "2026-06-30",
+   "accessionNumber": "0001375365-26-000022",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm",
+   "cleanChars": 687543,
+   "estTokens": 171886
+  },
+  {
+   "fiscalYear": "FY2025",
+   "filingDate": "2025-08-28",
+   "reportDate": "2025-06-30",
+   "accessionNumber": "0001375365-25-000027",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000027/smci-20250630.htm",
+   "cleanChars": 672771,
+   "estTokens": 168193
+  },
+  {
+   "fiscalYear": "FY2024",
+   "filingDate": "2025-02-25",
+   "reportDate": "2024-06-30",
+   "accessionNumber": "0001375365-25-000004",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm",
+   "cleanChars": 732261,
+   "estTokens": 183065
+  },
+  {
+   "fiscalYear": "FY2023",
+   "filingDate": "2023-08-28",
+   "reportDate": "2023-06-30",
+   "accessionNumber": "0001375365-23-000036",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1375365/000137536523000036/smci-20230630.htm",
+   "cleanChars": 570249,
+   "estTokens": 142562
+  },
+  {
+   "fiscalYear": "FY2022",
+   "filingDate": "2022-08-29",
+   "reportDate": "2022-06-30",
+   "accessionNumber": "0001375365-22-000103",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1375365/000137536522000103/smci-20220630.htm",
+   "cleanChars": 559259,
+   "estTokens": 139815
+  }
+ ],
+ "audit": {
+  "ticker": "SMCI",
+  "filings_analyzed": [
+   {
+    "fiscal_year": "FY2026",
+    "filing_date": "2026-08-31",
+    "accession_number": "0001375365-26-000022"
+   },
+   {
+    "fiscal_year": "FY2025",
+    "filing_date": "2025-08-28",
+    "accession_number": "0001375365-25-000027"
+   },
+   {
+    "fiscal_year": "FY2024",
+    "filing_date": "2025-02-25",
+    "accession_number": "0001375365-25-000004"
+   },
+   {
+    "fiscal_year": "FY2023",
+    "filing_date": "2023-08-28",
+    "accession_number": "0001375365-23-000036"
+   },
+   {
+    "fiscal_year": "FY2022",
+    "filing_date": "2022-08-29",
+    "accession_number": "0001375365-22-000103"
+   }
+  ],
+  "deleted_risks": [
+   {
+    "topic": "Convertible notes repurchase funding risk",
+    "last_seen_filing_date": "2025-02-25",
+    "absent_in_filing_date": "2026-08-31",
+    "verbatim_quote_before": "We may not have enough available cash or be able to obtain financing at the time we are required to repurchase the 2029 Convertible Notes or the 2028 Convertible Notes",
+    "footnote_status": "still_in_footnotes",
+    "footnote_cross_check": "Note 9 reports $4,725.0 million principal convertible notes and $4,664.1 million carrying value; Item 7 reports a $4,725.0 million convertible debt obligation within roughly $8.7 billion consolidated indebtedness.",
+    "footnote_reference": "Note 9 / Item 7",
+    "severity": "high",
+    "why_it_matters": "The funding gap risk remains material because convertible repurchase or conversion obligations still sit inside a heavily indebted capital structure."
+   },
+   {
+    "topic": "Indirect sales channel disruption",
+    "last_seen_filing_date": "2025-02-25",
+    "absent_in_filing_date": "2026-08-31",
+    "verbatim_quote_before": "Our indirect sales channel partners also sell products offered by our competitors and may elect to focus their efforts on these sales.",
+    "footnote_status": "absent_everywhere",
+    "footnote_cross_check": "Item 7 describes both direct and indirect sales channels but cites no dollar exposure or Note disclosure tied specifically to channel disruption.",
+    "footnote_reference": "Item 7 (no Note)",
+    "severity": "medium",
+    "why_it_matters": "Removing the standalone risk may understate dependence on third-party channel partners that also sell competitor products."
+   },
+   {
+    "topic": "Direct sales conflict with indirect channel and OEMs",
+    "last_seen_filing_date": "2025-02-25",
+    "absent_in_filing_date": "2026-08-31",
+    "verbatim_quote_before": "As our direct sales force becomes larger, our direct sales efforts may lead to conflicts in our indirect sales channel and with our OEMs",
+    "footnote_status": "absent_everywhere",
+    "footnote_cross_check": "Item 7 discusses the direct sales force and channel mix qualitatively, but provides no quantified exposure and no related Note disclosure.",
+    "footnote_reference": "Item 7 (no Note)",
+    "severity": "medium",
+    "why_it_matters": "Channel conflict could still damage distributor and OEM relationships even though the risk is no longer separately disclosed."
+   }
+  ],
+  "relocated_not_deleted": [
+   {
+    "topic": "Inventory excess and obsolescence",
+    "previous_location": "Item 1A Risk Factors (FY2024 and earlier standalone inventory risk)",
+    "current_location": "Item 7 Critical Accounting Estimates; Item 8 Note 6 Balance Sheet Components",
+    "explanation": "The standalone risk-factor heading no longer appears, but inventory valuation remains a critical estimate: FY2026 inventories are $12.9 billion and inventory write-downs were $188.1 million."
+   },
+   {
+    "topic": "Geopolitical and trade-policy exposure",
+    "previous_location": "Item 1A Risk Factors (FY2025) as a separate 'Changes in U.S. or foreign policies, geopolitical conditions...' risk",
+    "current_location": "Item 7 Macroeconomic Factors; Item 1 Business Government Regulation; Item 1A international operations and export-control risk",
+    "explanation": "FY2026 folds the exposure into international-operations, export-control and macroeconomic discussions rather than a standalone risk factor; Item 7 also cites a $237.7 million increase in tariff expenses."
+   }
+  ],
+  "methodology_honesty_note": "Audited 5 complete untrimmed SEC 10-K filings (3,222,636 bytes, 0% trimmed) in one SubQ Savant 1.4 request. Only provided SEC text was inspected."
+ }
+}
