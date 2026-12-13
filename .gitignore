@@ -1,0 +1,10 @@
+.hack/
+node_modules/
+.next/
+dist/
+.venv/
+__pycache__/
+.env
+.env.local
+.env.*.local
+.vercel/

@@ -1,0 +1,14 @@
+{
+  "name": "elide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "status": "node scripts/status.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "check:live": "node scripts/check-live.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}
