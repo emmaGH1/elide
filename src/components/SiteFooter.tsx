@@ -1,5 +1,6 @@
 "use client";
 
+import Mark from "./Mark";
 import WordField from "./WordField";
 
 const FOOT_FIELD = { seed: 5, dome: 34, vx: 0.3, rx: 0.09 };
@@ -20,7 +21,7 @@ export default function SiteFooter({ onStart }: { onStart: () => void }) {
       <footer className="wrap footer">
         <div className="brand">
           <a className="mark" href="#top">
-            <i aria-hidden="true" />
+            <Mark />
             Elide
           </a>
           <p className="tagline">Reads every page, so nothing a company stops saying goes unread.</p>

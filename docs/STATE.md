@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- Human reviews the redesigned live site `https://elide-sec.vercel.app` (deploy `7bb9e86`, 4/4 journey green at 19:52 WAT) and the live desktop walkthrough `media/one-take.mp4`. Then human picks improvements; proposed (each needs `replan`): verify-it-yourself SEC text-fragment links (~1h), visible 5-filing token build-up during the run (~2h), RAG-baseline miss proof (~3-4h), labelled instant preset results (~2-3h), shareable /audit/<ticker> pages with OG card (~2h).
+- Phone fixes committed locally (not yet live): cut section shorter with a struck-through ghost end state instead of an empty box, a phone hamburger menu, and the proofreader's-delete-mark logo plus favicon. Waiting for the human's `allow: deploy elide phone fixes to production`, then `vercel --prod`, stamp version.json, run `node scripts/status.mjs`. After that, the human picks improvements (each needs `replan`): SEC text-fragment links, visible 5-filing token build-up, RAG-baseline miss proof, labelled preset results, shareable /audit/<ticker> pages.
 
 ## later (parked: moves no journey step yet)
 

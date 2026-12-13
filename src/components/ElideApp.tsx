@@ -5,6 +5,7 @@ import type { AuditPayload } from "@/lib/types";
 import AuditReport from "./AuditReport";
 import SiteFooter from "./SiteFooter";
 import Story from "./Story";
+import Mark from "./Mark";
 import WordField from "./WordField";
 
 const YEARS = 5;
@@ -58,6 +59,7 @@ export default function ElideApp() {
   const tagRef = useRef<HTMLDivElement | null>(null);
   const tickerRef = useRef<HTMLInputElement | null>(null);
   const [navTone, setNavTone] = useState<"clear" | "light" | "blue">("clear");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // live elapsed clock while a run is in flight
   useEffect(() => {
@@ -228,6 +230,7 @@ export default function ElideApp() {
   }, []);
 
   const startOver = useCallback(() => {
+    setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
     window.setTimeout(() => tickerRef.current?.focus({ preventScroll: true }), 400);
   }, []);
@@ -239,19 +242,33 @@ export default function ElideApp() {
 
   return (
     <div data-elide="app-ready">
-      <nav className={`nav ${navTone === "clear" ? "on-blue" : navTone === "blue" ? "blue on-blue" : "light"}`} aria-label="Main">
+      <nav className={`nav ${menuOpen ? "light open" : navTone === "clear" ? "on-blue" : navTone === "blue" ? "blue on-blue" : "light"}`} aria-label="Main">
         <div className="wrap">
-          <a className="mark" href="#top">
-            <i aria-hidden="true" />
+          <a className="mark" href="#top" onClick={() => setMenuOpen(false)}>
+            <Mark />
             Elide
           </a>
-          <div className="nav-links">
-            <a href="#cut">What gets cut</a>
-            <a href="#still">What stays</a>
-            <a href="#how">How it reads</a>
+          <div className="nav-links" id="nav-links">
+            <a href="#cut" onClick={() => setMenuOpen(false)}>What gets cut</a>
+            <a href="#still" onClick={() => setMenuOpen(false)}>What stays</a>
+            <a href="#how" onClick={() => setMenuOpen(false)}>How it reads</a>
+            <button type="button" className="nav-cta in-menu" onClick={startOver}>
+              Audit a company
+            </button>
           </div>
-          <button type="button" className="nav-cta" onClick={startOver}>
+          <button type="button" className="nav-cta desk" onClick={startOver}>
             Audit a company
+          </button>
+          <button
+            type="button"
+            className="menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls="nav-links"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
           </button>
         </div>
       </nav>

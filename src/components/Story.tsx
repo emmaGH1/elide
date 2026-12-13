@@ -37,7 +37,7 @@ function useCutScroll(
     const ac = asciiRef.current;
     if (!cut || !quote || !yearsEl || !ac) return;
     const words = Array.from(quote.querySelectorAll<HTMLSpanElement>(".w"));
-    const yrs = Array.from(yearsEl.querySelectorAll<HTMLSpanElement>("span"));
+    const yrs = Array.from(yearsEl.querySelectorAll<HTMLSpanElement>(":scope > span"));
     let cells: Cell[] = [];
     let lastK = -1;
     let k = 0;
@@ -93,12 +93,12 @@ function useCutScroll(
     const onScroll = () => {
       const r = cut.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)));
-      const yi = Math.min(4, Math.floor((p * 5) / 0.62));
+      const yi = Math.min(4, Math.floor((p * 5) / 0.4));
       yrs.forEach((y, i) => {
         y.classList.toggle("on", i === yi && yi < 4);
         y.classList.toggle("gone", i === 4 && yi >= 4);
       });
-      k = Math.max(0, Math.min(1, (p - 0.5) / 0.35));
+      k = Math.max(0, Math.min(1, (p - 0.4) / 0.4));
       const n = Math.round(k * words.length);
       words.forEach((w, i) => w.classList.toggle("x", i < n));
       cut.classList.toggle("done", k >= 1);
@@ -158,7 +158,11 @@ export default function Story() {
           <p className="where">Boeing’s 10-K, Item 1A, risk factors</p>
           <div className="years" ref={yearsRef}>
             {YEARS.map((y) => (
-              <span key={y}>{y}</span>
+              <span key={y} aria-label={y}>
+                <i className="fy">FY20</i>
+                <i className="ap">’</i>
+                {y.slice(-2)}
+              </span>
             ))}
           </div>
           <p className="quote" ref={quoteRef}>
@@ -169,8 +173,8 @@ export default function Story() {
             ))}
           </p>
           <div className="status">
-            <span className="a">Printed in every annual report from 2021 to 2024.</span>
-            <span className="b">In the report filed 30 January 2026, it is gone.</span>
+            <span className="a">Printed in every annual report from 2021 to 2024. Keep scrolling.</span>
+            <span className="b">In the report filed 30 January 2026, this sentence is gone.</span>
           </div>
         </div>
       </section>
