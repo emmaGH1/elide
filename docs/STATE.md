@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- Phone fixes committed locally (not yet live): cut section shorter with a struck-through ghost end state instead of an empty box, a phone hamburger menu, and the proofreader's-delete-mark logo plus favicon. Waiting for the human's `allow: deploy elide phone fixes to production`, then `vercel --prod`, stamp version.json, run `node scripts/status.mjs`. After that, the human picks improvements (each needs `replan`): SEC text-fragment links, visible 5-filing token build-up, RAG-baseline miss proof, labelled preset results, shareable /audit/<ticker> pages.
+- Phone fixes live (deploy `7de2ef6`, 4/4 journey green at 20:47 WAT): readable cut section, phone hamburger menu, dele-mark logo. Human re-checks on their phone, then picks improvements (each needs `replan`): SEC text-fragment links, visible 5-filing token build-up, RAG-baseline miss proof, labelled preset results, shareable /audit/<ticker> pages.
 
 ## later (parked: moves no journey step yet)
 
