@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- Proof card redesigned to match the site (cobalt, dele-mark logo, receipt panel, word-field), committed but not deployed. Needs the human's `allow: deploy elide proof card to production`. Open question for the human: Savant was free only until Dec 13. After that, judge runs are pay-as-you-go (about $0.04 per cold run, about $0.005 cached) or go through the Vercel AI Gateway fallback (`AI_GATEWAY_API_KEY` is not set on Vercel yet).
+- Live: deploy `7272a37` (new proof card, plus a Vercel AI Gateway fallback for audit and follow-up on SubQ 401/402/403/429), 4/4 green at 21:36 WAT. The human is creating a free Vercel AI Gateway key. Add it as `AI_GATEWAY_API_KEY` (Production), redeploy (needs `allow:`), then run one live audit after SubQ's free window closes to confirm the fallback.
 
 ## later (parked: moves no journey step yet)
 
