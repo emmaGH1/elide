@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- Human phone test on `https://elide-sec.vercel.app` (`J1`–`J3!` passed 4/4 on deploy `c4323e3` + cached `/api/followup` verified live at `99.96%` KV cache hit). Once human confirms the phone experience, run multi-ticker baseline benchmarks (`CLAIMS.md` / `JUDGES.md`), polish social proof cards/README, and plan the demo film storyboard (`docs/FILM.md`).
+- Human reviews the redesigned live site `https://elide-sec.vercel.app` (deploy `7bb9e86`, 4/4 journey green at 19:52 WAT) and the live desktop walkthrough `media/one-take.mp4`. Then human picks improvements; proposed (each needs `replan`): verify-it-yourself SEC text-fragment links (~1h), visible 5-filing token build-up during the run (~2h), RAG-baseline miss proof (~3-4h), labelled instant preset results (~2-3h), shareable /audit/<ticker> pages with OG card (~2h).
 
 ## later (parked: moves no journey step yet)
 
@@ -15,13 +15,15 @@ run: working
 
 ## strategy log
 
+- 2026-12-13 · Redesign (Opus 5.5, Unvibe rules): cobalt hero with 10-K word-field landscape, Mona Sans + Spectral (filing words only), no warm grounds or gradients, ASCII erosion on the cut section, landscape footer; designed phone layout and results screen. Deployed `7bb9e86`, J1-J3! green, live BA run 47.5 s in recording.
+
 - 2026-12-13 · Founder X screenshots: Alex Whedon emphasized "stop rationing tokens / stop attaching only the pages you think matter" and "harnesses need to adapt" -> upgraded Elide from Risk Factors only to 100% untrimmed multi-year 10-Ks + footnote cross-check + cached follow-up Q&A.
 - 2026-12-13 · Phase-0 spike: 5 full untrimmed Boeing 10-Ks (2.03 MB / 422,877 tokens) passed in 39.8s once `max_output_tokens` was raised from 6,000 to 16,000.
 - 2026-12-13 · Live Vercel deploy (`fec2665` / `c4323e3`) + `node scripts/status.mjs`: **4/4 journey steps green** at `390x844` (`J1` ✓, `J2 [sponsor]` ✓ `423,050` tokens / `0% trimmed` / `52.2s` / `$0.0439`, `J3` ✓, `J3!` ✓). Live `/api/followup` returned HTTP 200 in `15.9s` with `422,912 / 423,079` (`99.96%`) cached tokens.
 
 ## handoff
 
-- working on: Human phone review of `https://elide-sec.vercel.app` · passing deploy: `fec2665` (`version.json` `c4323e3`) · half-done: none · don't redo: `J1`–`J3!` core flow unless UI/backend changes.
+- working on: human review of the cobalt redesign · passing deploy: `7bb9e86` (design source: `docs/design/elide-story.html`) · half-done: none · don't redo: `J1`–`J3!` core flow unless UI/backend changes.
 
 ## friction log
 
