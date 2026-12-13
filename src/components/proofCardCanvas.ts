@@ -1,4 +1,6 @@
 import type { AuditPayload } from "@/lib/types";
+import { paintField } from "./field";
+import { DELE_PATH } from "./Mark";
 import { countFootnoteGhosts, fmtInt, fmtSeconds, fmtUsd4, shortCompany } from "./format";
 
 /** X/Twitter large card: 1200x675 layout, rendered at 2x for crisp text. */
@@ -7,13 +9,13 @@ const H = 675;
 const SCALE = 2;
 
 const C = {
-  paper: "#FFFFFF",
+  accent: "#1E3CC8",
+  onAccent: "#FFFFFF",
+  onAccentMuted: "#C9D3F5",
   ink: "#0A1020",
-  redline: "#1E3CC8",
-  amber: "#1E3CC8",
-  rule: "#DCE1EC",
-  archival: "#1E3CC8",
   muted: "#4A5468",
+  line: "#DCE1EC",
+  white: "#FFFFFF",
 };
 
 function cssFontVar(name: string, fallback: string): string {
@@ -48,12 +50,23 @@ function clampLines(ctx: CanvasRenderingContext2D, lines: string[], max: number,
   return out;
 }
 
+function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/** Same language as the site hero: cobalt ground, dele-mark logo, receipt panel, 10-K word-field landscape. */
 export async function renderProofCard(payload: AuditPayload): Promise<Blob> {
   if (typeof document !== "undefined" && document.fonts?.ready) {
     await document.fonts.ready;
   }
   const serif = cssFontVar("--font-spectral", "Georgia, serif");
-  const mono = cssFontVar("--font-mona", "system-ui, sans-serif");
+  const sans = cssFontVar("--font-mona", "system-ui, sans-serif");
 
   const canvas = document.createElement("canvas");
   canvas.width = W * SCALE;
@@ -66,126 +79,123 @@ export async function renderProofCard(payload: AuditPayload): Promise<Blob> {
   const risks = payload.audit.deleted_risks;
   const ghosts = countFootnoteGhosts(payload);
   const company = shortCompany(payload.companyName, payload.ticker);
-  const M = 48;
+  const r = payload.receipt;
+  const M = 56;
 
-  // paper + frame
-  ctx.fillStyle = C.paper;
+  // cobalt ground
+  ctx.fillStyle = C.accent;
   ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = C.ink;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(M / 2, M / 2, W - M, H - M);
 
-  // nameplate
-  ctx.fillStyle = C.ink;
-  ctx.font = `600 40px ${serif}`;
-  const plate = "E L I D E";
-  ctx.fillText(plate, M + 8, M + 54);
-  const plateW = ctx.measureText(plate).width;
-  ctx.fillStyle = C.redline;
-  ctx.fillRect(M + 4, M + 40, plateW + 8, 3);
+  // word-field landscape along the bottom, as in the hero
+  const FH = 230;
+  const field = document.createElement("canvas");
+  paintField(field, W, FH, { seed: 11, dome: 40, vx: 0.36, rx: 0.12 });
+  ctx.drawImage(field, 0, H - FH, W, FH);
 
+  // logo: dele mark + wordmark
+  ctx.save();
+  ctx.translate(M, 46);
+  ctx.scale(1.4, 1.4);
+  ctx.strokeStyle = C.onAccent;
+  ctx.lineWidth = 2.2;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.stroke(new Path2D(DELE_PATH));
+  ctx.restore();
+  ctx.fillStyle = C.onAccent;
+  ctx.font = `600 28px ${sans}`;
+  ctx.fillText("Elide", M + 50, 74);
   ctx.textAlign = "right";
-  ctx.fillStyle = C.ink;
-  ctx.font = `500 15px ${mono}`;
-  ctx.fillText("NO-RATIONING RECEIPT", W - M - 8, M + 34);
-  ctx.fillStyle = C.muted;
-  ctx.font = `400 13px ${mono}`;
-  ctx.fillText(
-    `${payload.mode === "live" ? "LIVE RUN" : "VERIFIED RUN"} · ${payload.auditedAt.slice(0, 10)} · ${payload.model}`,
-    W - M - 8,
-    M + 56,
-  );
+  ctx.fillStyle = C.onAccentMuted;
+  ctx.font = `500 17px ${sans}`;
+  ctx.fillText("elide-sec.vercel.app", W - M, 72);
   ctx.textAlign = "left";
 
-  // double rule
-  ctx.fillStyle = C.ink;
-  ctx.fillRect(M, M + 76, W - 2 * M, 1);
-  ctx.fillRect(M, M + 80, W - 2 * M, 1);
-
-  // headline
-  const colW = 700;
-  ctx.fillStyle = C.ink;
-  ctx.font = `600 50px ${serif}`;
-  const headline = `${company} (${payload.ticker}) quietly deleted ${risks.length} risk warning${risks.length === 1 ? "" : "s"}.`;
-  const hLines = clampLines(ctx, wrap(ctx, headline, colW), 3, colW);
-  let y = M + 146;
-  for (const l of hLines) {
-    ctx.fillText(l, M + 8, y);
-    y += 56;
+  // left column: headline, footnote line, struck quote
+  const colW = 610;
+  let size = 50;
+  const headline = `${company} quietly dropped ${risks.length} risk warning${risks.length === 1 ? "" : "s"}.`;
+  ctx.font = `600 ${size}px ${sans}`;
+  let hLines = wrap(ctx, headline, colW);
+  if (hLines.length > 2) {
+    size = 40;
+    ctx.font = `600 ${size}px ${sans}`;
+    hLines = clampLines(ctx, wrap(ctx, headline, colW), 3, colW);
   }
+  ctx.fillStyle = C.onAccent;
+  let y = 160;
+  for (const l of hLines) {
+    ctx.fillText(l, M, y);
+    y += size * 1.12;
+  }
+  ctx.font = `italic 400 36px ${serif}`;
+  ctx.fillText(`${ghosts} still sit${ghosts === 1 ? "s" : ""} in the footnotes.`, M, y + 8);
+  y += 62;
 
-  ctx.font = `italic 400 28px ${serif}`;
-  ctx.fillStyle = C.amber;
-  ctx.fillText(
-    `${ghosts} still live in the financial footnotes.`,
-    M + 8,
-    y + 4,
-  );
-  y += 50;
-
-  // first deleted quote, struck through in crimson
   if (risks[0]) {
     ctx.font = `400 19px ${serif}`;
-    const qLines = clampLines(ctx, wrap(ctx, `“${risks[0].verbatim_quote_before}”`, colW), 3, colW);
-    ctx.fillStyle = C.muted;
+    const qLines = clampLines(ctx, wrap(ctx, `“${risks[0].verbatim_quote_before}”`, colW), 2, colW);
     for (const l of qLines) {
-      ctx.fillText(l, M + 8, y);
-      const lw = ctx.measureText(l).width;
-      ctx.fillStyle = C.redline;
-      ctx.fillRect(M + 8, y - 6, lw, 2);
-      ctx.fillStyle = C.muted;
-      y += 27;
+      ctx.fillStyle = "rgba(255,255,255,.55)";
+      ctx.fillText(l, M, y);
+      ctx.fillStyle = C.onAccentMuted;
+      ctx.fillRect(M, y - 6, ctx.measureText(l).width, 1.5);
+      y += 26;
     }
-    ctx.font = `400 12px ${mono}`;
-    ctx.fillStyle = C.ink;
+    ctx.font = `500 14px ${sans}`;
+    ctx.fillStyle = C.onAccentMuted;
     ctx.fillText(
-      `LAST SEEN ${risks[0].last_seen_filing_date} → ABSENT ${risks[0].absent_in_filing_date}`.toUpperCase(),
-      M + 8,
-      y + 6,
+      `Last printed ${risks[0].last_seen_filing_date}. Gone by ${risks[0].absent_in_filing_date}.`,
+      M,
+      y + 4,
     );
   }
 
-  // right column: receipt stats
-  const rx = M + colW + 48;
-  const rw = W - M - rx - 8;
-  ctx.fillStyle = C.rule;
-  ctx.fillRect(rx - 24, M + 104, 1, 400);
+  // right column: receipt panel
+  const px = 772;
+  const py = 118;
+  const pw = W - M - px;
+  const ph = 336;
+  ctx.fillStyle = "rgba(10,16,32,.18)";
+  roundRect(ctx, px, py + 6, pw, ph, 16);
+  ctx.fill();
+  ctx.fillStyle = C.white;
+  roundRect(ctx, px, py, pw, ph, 16);
+  ctx.fill();
 
-  const r = payload.receipt;
-  const stats: Array<[string, string, string?]> = [
-    ["INPUT TOKENS", fmtInt(r.inputTokens)],
-    ["TRIMMED", `${r.trimmedPct}% trimmed`, C.redline],
-    ["10-K FILINGS", `${r.filingsLoaded} complete`],
-    ["SAVANT COST", fmtUsd4(r.savantCostUsd)],
-    ["LATENCY", fmtSeconds(r.latencyMs)],
-    ["FOOTNOTE GHOSTS", String(ghosts), C.amber],
+  const ix = px + 26;
+  const iw = pw - 52;
+  ctx.fillStyle = C.ink;
+  ctx.font = `600 18px ${sans}`;
+  ctx.fillText("No-rationing receipt", ix, py + 42);
+  const rows: Array<[string, string, boolean?]> = [
+    ["Read in one call", `${fmtInt(r.inputTokens)} tokens`],
+    ["Trimmed", `${r.trimmedPct}%`, true],
+    ["Filings", `${r.filingsLoaded} complete 10-Ks`],
+    ["Savant cost", fmtUsd4(r.savantCostUsd)],
+    ["Time", fmtSeconds(r.latencyMs)],
   ];
-  let sy = M + 128;
-  for (const [label, value, color] of stats) {
-    ctx.font = `500 12px ${mono}`;
+  let ry = py + 66;
+  for (const [label, value, hi] of rows) {
+    ctx.fillStyle = C.line;
+    ctx.fillRect(ix, ry, iw, 1);
+    ctx.font = `400 15px ${sans}`;
     ctx.fillStyle = C.muted;
-    ctx.fillText(label, rx, sy);
-    ctx.font = `600 30px ${mono}`;
-    ctx.fillStyle = color ?? C.ink;
+    ctx.fillText(label, ix, ry + 30);
     ctx.textAlign = "right";
-    ctx.fillText(value, rx + rw, sy + 30);
+    ctx.font = `600 19px ${sans}`;
+    ctx.fillStyle = hi ? C.accent : C.ink;
+    ctx.fillText(value, ix + iw, ry + 31);
     ctx.textAlign = "left";
-    ctx.fillStyle = C.rule;
-    ctx.fillRect(rx, sy + 44, rw, 1);
-    sy += 68;
+    ry += 44;
   }
-
-  // archival blue foot band
-  const by = H - M / 2 - 60;
-  ctx.fillStyle = C.archival;
-  ctx.fillRect(M / 2, by, W - M, 60);
-  ctx.fillStyle = C.paper;
-  ctx.font = `500 15px ${mono}`;
-  ctx.fillText("ONE SAVANT CALL · 0% RAG · EVERY PAGE, EVERY FOOTNOTE", M + 8, by + 37);
-  ctx.textAlign = "right";
-  ctx.font = `italic 400 20px ${serif}`;
-  ctx.fillText("elide-sec.vercel.app", W - M - 8, by + 38);
-  ctx.textAlign = "left";
+  ctx.font = `400 13px ${sans}`;
+  ctx.fillStyle = C.muted;
+  ctx.fillText(
+    `${payload.mode === "live" ? "Live run" : "Verified run"}, ${payload.auditedAt.slice(0, 10)}, ${payload.model}`,
+    ix,
+    py + ph - 20,
+  );
 
   return new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("PNG export failed."))), "image/png");

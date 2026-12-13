@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- Phone fixes live (deploy `7de2ef6`, 4/4 journey green at 20:47 WAT): readable cut section, phone hamburger menu, dele-mark logo. Human re-checks on their phone, then picks improvements (each needs `replan`): SEC text-fragment links, visible 5-filing token build-up, RAG-baseline miss proof, labelled preset results, shareable /audit/<ticker> pages.
+- Proof card redesigned to match the site (cobalt, dele-mark logo, receipt panel, word-field), committed but not deployed. Needs the human's `allow: deploy elide proof card to production`. Open question for the human: Savant was free only until Dec 13. After that, judge runs are pay-as-you-go (about $0.04 per cold run, about $0.005 cached) or go through the Vercel AI Gateway fallback (`AI_GATEWAY_API_KEY` is not set on Vercel yet).
 
 ## later (parked: moves no journey step yet)
 
