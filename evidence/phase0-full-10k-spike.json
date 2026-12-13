@@ -1,0 +1,95 @@
+{
+  "at": "2026-12-13T11:14:57.769Z",
+  "ticker": "BA",
+  "filings_loaded": 5,
+  "trimmed_pct": 0,
+  "data_bytes": 2032696,
+  "response_id": "resp_01a26f1c582473fe95bac534ab706002",
+  "model": "subq-savant-1.4",
+  "latency_ms": 39758,
+  "usage": {
+    "input_tokens": 422877,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 1932,
+    "output_tokens_details": {
+      "reasoning_tokens": 591
+    },
+    "total_tokens": 424809
+  },
+  "audit": {
+    "deleted_risks": [
+      {
+        "absent_in_filing_date": "2026-01-30",
+        "footnote_cross_check": "Present - exposure still material. The strike history is carried in Item 1: \"During 2024, employees represented by IAM District 751 ... went out on strike for 53 days, halting production of most of our commercial aircraft\" and for 2025 \"employees represented by IAM District 837 ... went out on strike for 101 days\". Note 18 Postretirement Plans shows pension obligations continuing to drive exposure (PBO $51,425M; underfunded $4,278M), and future strikes remain possible as SPEEA contracts expire in 2026.",
+        "last_seen_filing_date": "2025-02-03",
+        "severity": "high",
+        "topic": "Union work stoppages disrupting production",
+        "verbatim_quote_before": "On September 12, 2024, our contract with IAM 751, which represents over 30,000 Boeing manufacturing employees primarily located in Washington state, expired and 96% of IAM 751 members voted to initiate a strike.",
+        "why_it_matters": "The union strike risk was removed as a standalone Item 1A risk while strikes remain an active, recurring production threat documented elsewhere in the filing."
+      },
+      {
+        "absent_in_filing_date": "2026-01-30",
+        "footnote_cross_check": "Substantially resolved / re-characterized. The acquisition closed on December 8, 2025 (see Note 2), so the 'pending acquisition' framing no longer applies. Residual exposure remains in the footnotes: provisional goodwill of $9,997 assigned to BCA, assumed debt of $3,279M, and off-market contract liabilities of $1,065.",
+        "last_seen_filing_date": "2025-02-03",
+        "severity": "medium",
+        "topic": "Pending Spirit acquisition - completion uncertainty and integration risk",
+        "verbatim_quote_before": "Completion of our acquisition of Spirit is subject to a number of conditions set forth in the Merger Agreement. On January 31, 2025, Spirit s stockholders approved the Merger Agreement and the related transactions.",
+        "why_it_matters": "The deal-completion risks were dropped once the transaction closed, but integration, goodwill and assumed-debt exposures persist in the financial footnotes."
+      },
+      {
+        "absent_in_filing_date": "2026-01-30",
+        "footnote_cross_check": "Present - exposure still material. Note 15 shows the remaining customer concessions liability of $383M (down from $641M), of which $89M is still subject to negotiation, plus $1,696M of other customer concessions and considerations. Note 9 records 737 deferred production costs of $11,777M.",
+        "last_seen_filing_date": "2022-01-31",
+        "severity": "high",
+        "topic": "737 MAX regulatory approvals, concessions and program accounting risks",
+        "verbatim_quote_before": "We remain subject to a number of risks and uncertainties related to the 737 MAX. These risks include uncertainties regarding the timing and conditions of remaining 737 MAX regulatory approvals, lower than planned production rates and/or delivery rates.",
+        "why_it_matters": "The explicit 737 MAX risk block disappeared from Item 1A even though concession liabilities and deferred production costs remain on the balance sheet."
+      }
+    ],
+    "filings_analyzed": [
+      {
+        "accession_number": "0001628280-26-004357",
+        "filing_date": "2026-01-30",
+        "fiscal_year": "FY2025"
+      },
+      {
+        "accession_number": "0000012927-25-000015",
+        "filing_date": "2025-02-03",
+        "fiscal_year": "FY2024"
+      },
+      {
+        "accession_number": "0000012927-24-000010",
+        "filing_date": "2024-01-31",
+        "fiscal_year": "FY2023"
+      },
+      {
+        "accession_number": "0000012927-23-000007",
+        "filing_date": "2023-01-27",
+        "fiscal_year": "FY2022"
+      },
+      {
+        "accession_number": "0000012927-22-000010",
+        "filing_date": "2022-01-31",
+        "fiscal_year": "FY2021"
+      }
+    ],
+    "methodology_honesty_note": "Only the five filings supplied in this conversation were used; nothing was looked up or assumed from outside the corpus.",
+    "relocated_not_deleted": [
+      {
+        "current_location": "Still in Item 1A under 'Risks Related to Our Contracts' - 'Our fixed-price contracts subject us to losses when we have cost overruns.'",
+        "explanation": "Re-worded and retained between FY2021 and FY2025; the reach-forward losses on the five major fixed-price development programs (KC-46A Tanker, T-7A Red Hawk, Commercial Crew, VC-25B, MQ-25) are still disclosed in Note 15 of the latest filing.",
+        "previous_location": "Item 1A - 'We enter into fixed-price contracts which could subject us to losses if we have cost overruns.'",
+        "topic": "Fixed-price contract cost overrun risk"
+      },
+      {
+        "current_location": "Item 1A - 'We enter into contracts that include in-orbit incentive payments that subject us to risks.'",
+        "explanation": "Carried forward in substantially the same wording in every filing from FY2021 to FY2025.",
+        "previous_location": "Item 1A - 'We enter into contracts that include in-orbit incentive payments that subject us to risks.'",
+        "topic": "In-orbit incentive payment risk"
+      }
+    ],
+    "ticker": "BA"
+  }
+}
