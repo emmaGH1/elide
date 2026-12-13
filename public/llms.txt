@@ -1,0 +1,14 @@
+# Elide — Full-Filing SEC 10-K Omission Auditor
+
+> Live web app: https://elide-sec.vercel.app
+> Sponsor model: SubQ Savant 1.4 (`subq-savant-1.4`)
+
+## What Elide does
+Elide downloads up to 5–7 complete, untrimmed SEC EDGAR 10-K filings (0% trimmed, Business + Risk Factors + Legal + MD&A + every Financial Footnote) for any US public stock ticker and sends the entire multi-year corpus in one `subq-savant-1.4` request with zero RAG or chunking.
+
+## Why 4M-token context matters here
+Short-context RAG cannot retrieve a risk factor that disappeared from the latest 10-K. Only reading all years and all footnotes together in one request proves whether a warning was silently deleted, merely relocated, or dropped from Risk Factors while its financial exposure remains active in the footnotes.
+
+## Endpoints
+- `POST /api/audit`: Fetches live SEC EDGAR 10-Ks and streams a strict-JSON `subq-savant-1.4` audit (`text/event-stream`).
+- `POST /api/followup`: Continues uncompacted follow-up Q&A over the same loaded 10-K session via `previous_response_id`.

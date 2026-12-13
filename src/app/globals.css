@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #faf8f4;
+  --ink: #141413;
+  --redline: #b91c1c;
+  --amberfoot: #b45309;
+  --rule: #d6d1c7;
+  --archival: #0f3d8c;
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #f3e3c8;
+  color: var(--ink);
+}
+
+@layer components {
+  /* Crimson redline: a pen stroke through the deleted 10-K sentence. */
+  .redline {
+    text-decoration-line: line-through;
+    text-decoration-color: var(--redline);
+    text-decoration-thickness: 2px;
+    text-decoration-skip-ink: none;
+  }
+
+  /* Double hairline under the masthead, like a broadsheet nameplate. */
+  .rule-double {
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    height: 4px;
+  }
+
+  /* Perforated receipt edge: punched holes, not a gradient decoration. */
+  .perforated {
+    position: relative;
+  }
+  .perforated::before,
+  .perforated::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background-image: radial-gradient(circle at 5px 4px, var(--paper) 2.6px, transparent 3px);
+    background-size: 10px 8px;
+    background-repeat: repeat-x;
+  }
+  .perforated::before {
+    top: -4px;
+  }
+  .perforated::after {
+    bottom: -4px;
+  }
+
+  .ribbon-scroll {
+    scrollbar-width: none;
+  }
+  .ribbon-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kicker {
+    font-family: var(--font-ibm-plex-mono), monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
+
+@keyframes elide-scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+.progress-scan {
+  animation: elide-scan 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-scan {
+    animation: none;
+  }
+}
