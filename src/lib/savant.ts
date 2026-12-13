@@ -389,7 +389,7 @@ export async function runLiveAudit(args: {
         processLine(buffer);
       }
       if (!responseId) responseId = `chatcmpl-${Date.now()}`;
-    } else if (res.status === 402 && gatewayKey) {
+    } else if ([401, 402, 403, 429].includes(res.status) && gatewayKey) {
       provider = "vercel-ai-gateway";
     } else {
       const errBody = (await res.text()).slice(0, 400);
@@ -472,12 +472,13 @@ export async function runCachedFollowup(args: {
   ticker: string;
 }): Promise<FollowupResponse> {
   const subqKey = process.env.SUBQ_API_KEY?.trim();
-  if (!subqKey) {
-    throw new Error("Cached follow-up requires SUBQ_API_KEY.");
+  const gatewayKey = process.env.AI_GATEWAY_API_KEY?.trim();
+  if (!subqKey && !gatewayKey) {
+    throw new Error("Follow-up requires SUBQ_API_KEY (or AI_GATEWAY_API_KEY backup).");
   }
 
   const t0 = Date.now();
-  if (args.responseId.startsWith("resp_")) {
+  if (args.responseId.startsWith("resp_") && subqKey) {
     const res = await fetch("https://api.subq.ai/v1/responses", {
       method: "POST",
       signal: AbortSignal.timeout(90_000),
@@ -515,14 +516,7 @@ export async function runCachedFollowup(args: {
   }
 
   const secData = await fetchUntrimmedTenKs(args.ticker, 5);
-  const res = await fetch("https://api.subq.ai/v1/chat/completions", {
-    method: "POST",
-    signal: AbortSignal.timeout(90_000),
-    headers: {
-      Authorization: `Bearer ${subqKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
+  const payload = {
       model: "subq-savant-1.4",
       reasoning_effort: "low",
       max_tokens: 2500,
@@ -535,8 +529,23 @@ export async function runCachedFollowup(args: {
           content: `Do NOT return JSON for this follow-up turn. Answer in concise plain prose strictly from the loaded ${secData.ticker} 10-K filings above, citing exact filing dates, Item numbers, Note numbers, and dollar figures. If not present in the loaded filings, state that plainly.\n\nQuestion: ${args.question.slice(0, 600)}`,
         },
       ],
-    }),
-  });
+    };
+  const call = (url: string, key: string, model: string) =>
+    fetch(url, {
+      method: "POST",
+      signal: AbortSignal.timeout(90_000),
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ ...payload, model }),
+    });
+  let provider: "subq" | "vercel-ai-gateway" = "subq";
+  let res = subqKey
+    ? await call("https://api.subq.ai/v1/chat/completions", subqKey, "subq-savant-1.4")
+    : null;
+  if (gatewayKey && (!res || [401, 402, 403, 429].includes(res.status))) {
+    provider = "vercel-ai-gateway";
+    res = await call("https://ai-gateway.vercel.sh/v1/chat/completions", gatewayKey, "subquadratic/subq-savant-1.4");
+  }
+  if (!res) throw new Error("No Savant provider is configured.");
 
   if (!res.ok) {
     const errBody = (await res.text()).slice(0, 300);
@@ -554,7 +563,7 @@ export async function runCachedFollowup(args: {
   return {
     answer,
     responseId: String(data.id || args.responseId),
-    provider: "subq",
+    provider,
     usage: normalizeUsage(data.usage),
     latencyMs: Date.now() - t0,
   };
