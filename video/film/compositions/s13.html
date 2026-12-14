@@ -24,18 +24,18 @@
 [data-composition-id="s13"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1020; }
 [data-composition-id="s13"] svg { overflow: visible; }
 
-[data-composition-id="s13"] #s13-c1 { left: -300px; top: 120px; width: 1100px; height: 760px; filter: blur(9px); opacity: .8; border-radius: 18px; }
-[data-composition-id="s13"] #s13-c2 { left: 140px; top: 50px; width: 1640px; height: 830px; border-radius: 18px; box-shadow: 0 30px 70px -40px rgba(10,16,32,.35); transform-origin: 0 0; }
-[data-composition-id="s13"] #s13-c3 { left: 1500px; top: 280px; width: 560px; height: 430px; filter: blur(3px); opacity: .9; border-radius: 10px; }
+[data-composition-id="s13"] .s13-s { position: absolute; left: 340px; width: 1240px; height: 242px; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 24px 50px -34px rgba(10,16,32,.4); }
+[data-composition-id="s13"] .s13-s img { position: absolute; left: 0; top: 0; width: 1240px; }
+[data-composition-id="s13"] #s13-c2 { left: 140px; top: 50px; width: 1640px; height: 830px; border-radius: 18px; box-shadow: 0 30px 70px -40px rgba(10,16,32,.35); transform-origin: 0 0; background: #fff; }
 [data-composition-id="s13"] .s13-u { position: absolute; height: 5px; background: #1E3CC8; }
-[data-composition-id="s13"] .s13-tag { font-size: 28px; color: #1E3CC8; background: #fff; padding: 8px 14px; border-radius: 6px; box-shadow: 0 8px 20px -12px rgba(10,16,32,.3); }
+[data-composition-id="s13"] .s13-tag { left: 212px; width: 96px; text-align: right; font-weight: 600; font-size: 56px; letter-spacing: -0.03em; color: #1E3CC8; line-height: 1; }
       </style>
       <div id="root" data-composition-id="s13" data-width="1920" data-height="1080">
         <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="s13-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="s13-mbg" stdDeviation="0 0"/></filter></svg>
         <div class="mv" id="s13-mv"><div class="cam" id="s13-cam">
 
-<div class="shot" id="s13-c1" data-layout-ignore><img src="assets/ui/card-1.png" style="width:1100px;" alt="Deleted risk: Spirit AeroSystems acquisition" /></div>
-<div class="shot" id="s13-c3" data-layout-ignore><img src="assets/ui/card-3.png" style="width:560px;" alt="Deleted risk: COVID-19 pandemic" /></div>
+<div class="s13-s" id="s13-c1" style="top:118px;"><img src="assets/ui/card-1.png" alt="Deleted risk: Spirit AeroSystems acquisition" /></div>
+<div class="s13-s" id="s13-c3" style="top:650px;"><img src="assets/ui/card-3.png" alt="Deleted risk: COVID-19 pandemic" /></div>
 <div class="shot" id="s13-c2"><img src="assets/ui/card-2.png" style="width:1640px;" alt="Deleted risk: customer financing concentration" />
   <div class="s13-u" style="left:89.7px; top:128.1px; width:475.1px;"></div>
   <div class="s13-u" style="left:576.6px; top:128.1px; width:432.4px;"></div>
@@ -46,9 +46,9 @@
     <path d="M139.3 687.6 H298.4" stroke="#1E3CC8" stroke-width="6" stroke-linecap="round"/>
   </svg>
 </div>
-<p class="abs mono s13-tag" style="left:150px; top:66px;">01 · Spirit acquisition</p>
-<p class="abs mono s13-tag" style="left:640px; top:142px;">02 · Customer financing</p>
-<p class="abs mono s13-tag" style="left:1500px; top:222px;">03 · COVID-19</p>
+<p class="abs s13-tag" id="s13-t0" style="top:152px;">01</p>
+<p class="abs s13-tag" id="s13-t1" style="top:418px;">02</p>
+<p class="abs s13-tag" id="s13-t2" style="top:684px;">03</p>
         </div></div>
       </div>
       <script>
@@ -58,13 +58,13 @@
 
 const at = (t) => Math.max(0, +(t - S).toFixed(3));
 const tl = gsap.timeline({ paused: true });
-const Z = { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, filter: "blur(0px)" };
+const Z = { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 };
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 const IN = (sel, from, o = {}) => tl.fromTo(sel, { ...from }, { ...Z, ...(o.to || {}), duration: o.d ?? 0.8, ease: o.e ?? "power3.out" }, o.t ?? 0);
 const OUT = (sel, to, o = {}) => tl.fromTo(sel, { ...Z, ...(o.from || {}) }, { ...to, duration: o.d ?? 0.8, ease: o.e ?? "power3.in", immediateRender: false }, o.t ?? +(D - 0.8).toFixed(3));
 const DRIFT = (sel, from, to, e = "none") => tl.fromTo(sel, from, { ...to, duration: D, ease: e }, 0);
-const POP = (sel, t, from = { y: 24, opacity: 0, filter: "blur(6px)" }, d = 0.5, e = "power3.out") => tl.fromTo(sel, from, { ...Z, duration: d, ease: e }, at(t));
+const POP = (sel, t, from = { y: 24, opacity: 0 }, d = 0.5, e = "power3.out") => tl.fromTo(sel, from, { ...Z, duration: d, ease: e }, at(t));
 function prep(p) { p.setAttribute("pathLength", "1"); p.style.strokeDasharray = "1 2"; p.style.strokeDashoffset = 1.001; return 1.001; }
 function draw(sel, t, d, e = "power2.inOut", stagger = 0) {
   $$(sel).forEach((p, i) => { const L = prep(p); tl.set(p, { opacity: 0 }, 0); tl.set(p, { opacity: 1 }, at(t) + i * stagger); tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: e }, at(t) + i * stagger); });
@@ -104,13 +104,13 @@ function probe() {
 }
 const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-tl.fromTo("#s13-c2", { scale: 1, x: 0, y: 0 }, { scale: .5, x: 500, y: 150, duration: 0.8, ease: "power3.inOut" }, 0);
-tl.fromTo("#s13-c1", { x: -1300 }, { x: 0, duration: 0.85, ease: "power3.out" }, 0.05);
-tl.fromTo("#s13-c3", { x: 900 }, { x: 0, duration: 0.85, ease: "power3.out" }, 0.12);
-tl.fromTo("#s13-cam", { x: 0 }, { x: -40, duration: D - 0.8, ease: "none" }, 0);
-tl.to("#s13-c1", { x: 170, duration: D - 1.7, ease: "none" }, 0.9);
-tl.to("#s13-c3", { x: -130, duration: D - 1.8, ease: "none" }, 1.0);
-$$(".s13-tag").forEach((el, i) => POP(el, 61.82 + i * 0.16, { y: 16, opacity: 0, filter: "blur(4px)" }, 0.4));
+// the FLIP: the struck card (identical to beat 12's) shrinks into the middle strip, cropping to its heading
+const k = 1240 / 1640;
+tl.fromTo("#s13-c2", { scale: 1, x: 0, y: 0, clipPath: "inset(0px 0px 0px 0px round 18px)" }, { scale: k, x: 340 - 140, y: 384 - 50, clipPath: "inset(0px 0px " + (830 - 242 / k) + "px 0px round " + (14 / k) + "px)", duration: 0.85, ease: "power3.inOut" }, 0);
+tl.fromTo("#s13-c1", { y: -480 }, { y: 0, duration: 0.85, ease: "power3.out" }, 0.1);
+tl.fromTo("#s13-c3", { y: 520 }, { y: 0, duration: 0.85, ease: "power3.out" }, 0.16);
+tl.fromTo("#s13-cam", { x: 0, y: 0 }, { x: -10, y: -6, duration: D - 0.8, ease: "none" }, 0);
+$$(".s13-tag").forEach((el, i) => tl.fromTo(el, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, at(61.82) + i * 0.14));
 pushOut("#s13-mv", "left");
           window.__timelines["s13"] = tl;
 

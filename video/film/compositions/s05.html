@@ -68,13 +68,13 @@
 
 const at = (t) => Math.max(0, +(t - S).toFixed(3));
 const tl = gsap.timeline({ paused: true });
-const Z = { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, filter: "blur(0px)" };
+const Z = { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 };
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 const IN = (sel, from, o = {}) => tl.fromTo(sel, { ...from }, { ...Z, ...(o.to || {}), duration: o.d ?? 0.8, ease: o.e ?? "power3.out" }, o.t ?? 0);
 const OUT = (sel, to, o = {}) => tl.fromTo(sel, { ...Z, ...(o.from || {}) }, { ...to, duration: o.d ?? 0.8, ease: o.e ?? "power3.in", immediateRender: false }, o.t ?? +(D - 0.8).toFixed(3));
 const DRIFT = (sel, from, to, e = "none") => tl.fromTo(sel, from, { ...to, duration: D, ease: e }, 0);
-const POP = (sel, t, from = { y: 24, opacity: 0, filter: "blur(6px)" }, d = 0.5, e = "power3.out") => tl.fromTo(sel, from, { ...Z, duration: d, ease: e }, at(t));
+const POP = (sel, t, from = { y: 24, opacity: 0 }, d = 0.5, e = "power3.out") => tl.fromTo(sel, from, { ...Z, duration: d, ease: e }, at(t));
 function prep(p) { p.setAttribute("pathLength", "1"); p.style.strokeDasharray = "1 2"; p.style.strokeDashoffset = 1.001; return 1.001; }
 function draw(sel, t, d, e = "power2.inOut", stagger = 0) {
   $$(sel).forEach((p, i) => { const L = prep(p); tl.set(p, { opacity: 0 }, 0); tl.set(p, { opacity: 1 }, at(t) + i * stagger); tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: e }, at(t) + i * stagger); });

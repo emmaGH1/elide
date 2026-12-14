@@ -24,11 +24,11 @@
 [data-composition-id="s14"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1020; }
 [data-composition-id="s14"] svg { overflow: visible; }
 
-[data-composition-id="s14"] #s14-win { left: 540px; top: 40px; width: 845px; height: 840px; border-radius: 16px; box-shadow: 0 30px 70px -40px rgba(10,16,32,.35); background: #fff; }
-[data-composition-id="s14"] #s14-doc { position: absolute; left: 0; top: 0; width: 845px; }
-[data-composition-id="s14"] #s14-doc img { width: 845px; }
+[data-composition-id="s14"] #s14-win { left: 520px; top: 40px; width: 768px; height: 862px; border-radius: 16px; box-shadow: 0 30px 70px -40px rgba(10,16,32,.35); background: #fff; }
+[data-composition-id="s14"] #s14-doc { position: absolute; left: 0; top: 0; width: 768px; }
+[data-composition-id="s14"] #s14-doc img { width: 768px; }
 [data-composition-id="s14"] .s14-u { position: absolute; height: 4px; background: #1E3CC8; transform-origin: 0 50%; opacity: .55; }
-[data-composition-id="s14"] #s14-note { left: 1430px; top: 300px; font-size: 28px; line-height: 1.45; color: #4A5468; width: 420px; }
+[data-composition-id="s14"] #s14-note { left: 1350px; top: 300px; font-size: 28px; line-height: 1.45; color: #4A5468; width: 420px; }
       </style>
       <div id="root" data-composition-id="s14" data-width="1920" data-height="1080">
         <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="s14-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="s14-mbg" stdDeviation="0 0"/></filter></svg>
@@ -36,9 +36,9 @@
 
 <div class="shot" id="s14-win"><div id="s14-doc">
   <img src="assets/ui/moved.png" alt="Moved, not deleted panel from the live result" />
-  <div class="s14-u" style="left:66px; top:177.1px; width:708.4px;"></div>
-  <div class="s14-u" style="left:63.8px; top:225.5px; width:277.2px;"></div>
-  <svg class="abs" style="left:0; top:0;" width="845" height="400" viewBox="0 0 845 400" fill="none"><path class="s14-st" d="M59.4 298.1 H547.8" stroke="#1E3CC8" stroke-width="5" stroke-linecap="round"/></svg>
+  <div class="s14-u" style="left:60px; top:161px; width:644px;"></div>
+  <div class="s14-u" style="left:58px; top:205px; width:252px;"></div>
+  <svg class="abs" style="left:0; top:0;" width="768" height="400" viewBox="0 0 768 400" fill="none"><path class="s14-st" d="M54 271 H498" stroke="#1E3CC8" stroke-width="5" stroke-linecap="round"/></svg>
 </div></div>
 <p class="abs mono" id="s14-note">Reworded or relocated: not counted as a deletion.</p>
         </div></div>
@@ -50,13 +50,13 @@
 
 const at = (t) => Math.max(0, +(t - S).toFixed(3));
 const tl = gsap.timeline({ paused: true });
-const Z = { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, filter: "blur(0px)" };
+const Z = { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 };
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 const IN = (sel, from, o = {}) => tl.fromTo(sel, { ...from }, { ...Z, ...(o.to || {}), duration: o.d ?? 0.8, ease: o.e ?? "power3.out" }, o.t ?? 0);
 const OUT = (sel, to, o = {}) => tl.fromTo(sel, { ...Z, ...(o.from || {}) }, { ...to, duration: o.d ?? 0.8, ease: o.e ?? "power3.in", immediateRender: false }, o.t ?? +(D - 0.8).toFixed(3));
 const DRIFT = (sel, from, to, e = "none") => tl.fromTo(sel, from, { ...to, duration: D, ease: e }, 0);
-const POP = (sel, t, from = { y: 24, opacity: 0, filter: "blur(6px)" }, d = 0.5, e = "power3.out") => tl.fromTo(sel, from, { ...Z, duration: d, ease: e }, at(t));
+const POP = (sel, t, from = { y: 24, opacity: 0 }, d = 0.5, e = "power3.out") => tl.fromTo(sel, from, { ...Z, duration: d, ease: e }, at(t));
 function prep(p) { p.setAttribute("pathLength", "1"); p.style.strokeDasharray = "1 2"; p.style.strokeDashoffset = 1.001; return 1.001; }
 function draw(sel, t, d, e = "power2.inOut", stagger = 0) {
   $$(sel).forEach((p, i) => { const L = prep(p); tl.set(p, { opacity: 0 }, 0); tl.set(p, { opacity: 1 }, at(t) + i * stagger); tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: e }, at(t) + i * stagger); });
@@ -97,11 +97,11 @@ function probe() {
 const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
 pushIn("#s14-mv", "left");
-tl.fromTo("#s14-doc", { y: 0 }, { y: -420, duration: 2.6, ease: "sine.inOut" }, at(67.2));
+tl.fromTo("#s14-cam", { scale: 1 }, { scale: 1.02, transformOrigin: "904px 470px", duration: D - 1.6, ease: "none" }, 0.8);
 draw(".s14-st", 64.35, 0.45, "power2.out");
 undraw(".s14-st", 65.0, 0.5, "power2.inOut");
 tl.fromTo(".s14-u", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out", stagger: 0.18 }, at(66.4));
-POP("#s14-note", 66.7, { x: -16, opacity: 0, filter: "blur(6px)" });
+POP("#s14-note", 66.7, { x: -16, opacity: 0 });
 pushOut("#s14-mv", "up");
           window.__timelines["s14"] = tl;
 

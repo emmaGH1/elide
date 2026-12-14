@@ -25,12 +25,18 @@ const MAP = { 0: 0, 1: 3, 2: 4, 3: 8, 4: 10, 5: 11, 6: 12, 7: 13, 8: 14, 9: 15, 
 const FALL = [11, 13, 14, 15, 16];
 
 // ---------- shared geometry (frame px) ----------
-// s01's page in its final pose; the struck sentence is a paragraph inside it. Its text is 21 px (line-height 1.55).
-const PG = { x: 680, y: 135, w: 560, h: 720, pad: 70, sentY: 304, fs: 21 };
-const K = 3.9;                          // hook magnification: the page fills the frame, the sentence is 82 px
-const HOOK = { bx: 250, by: 354, cx: 960, cy: 500 }; // page point (bx, by) sits at frame (cx, cy) in the hook
-const PDRIFT = { t0: 4.75, t1: 6.55, dy: -6 };      // the page's slow drift before the lift
-const LIFT = 6.2;
+// s01 (r3): two editions side by side. The sentence is set at 34 px, the size s02's strip uses, so the lift is 1:1.
+const LH = 52.7;                                   // 34 px × 1.55
+const ED = { x1: 150, x2: 990, top: 318, w: 780, h: 572, pad: 52, text: 104, body: 96 };
+const HS = { x: ED.x1 + ED.text, y: ED.top + ED.body + 2 * LH, fs: 34 }; // the sentence's box in frame px (rows 3–5)
+const HDRIFT = -10, LIFT = 6.2;                    // the pages drift up 10 px by the lift
+const LN0 = 212;
+const DOCK = { x: 258, y: 96, lx: 900 }; // s02: the strip's docked pose above the Note 23 page, and its label
+const wrap = (t, n) => { const out = []; let l = ""; for (const w of t.split(" ")) { if (l && (l + " " + w).length > n) { out.push(l); l = w; } else l = l ? l + " " + w : w; } if (l) out.push(l); return out; };
+const CTX = {
+  before: ["Our commercial aircraft production", "system is extremely complex."],
+  after: wrap(clean(RISK.slice(RISK.indexOf("Operational issues"), RISK.indexOf("Operational issues") + 420)), 38),
+};
 // s03's page and the hairline where the paragraph was taken out
 const P3 = { x: 660, y: 125, w: 600, h: 740, scar: 380 };
 const LINE0 = { x1: P3.x + 30, x2: P3.x + P3.w - 30, y: P3.y + P3.scar - 1.5 };
@@ -95,65 +101,97 @@ const FAN = ["Item 1", "Item 1A", "Item 1B", "Item 1C", "Item 2", "Item 3", "Ite
 const fanAngle = (k) => (k < 7 ? -66 + k * 9.43 : 9.43 + (k - 7) * 9.43);
 
 export const A = [
-  // 01 · HOOK. A white page fills the frame; the real sentence typesets itself, the redline strikes it on
-  // "dropped", and the camera pulls back until the white field is one 10-K page on cobalt.
+  // 01 · HOOK (r3). Two editions of the same Item 1A page, one year apart, set side by side on the cobalt field:
+  // FY2024 carries the Flight 1282 sentence (amber on "January"); on "dropped" the redline strikes it and, at the
+  // same rows in FY2025, the gap closes up as the paragraph reflows. At 6.2 the struck sentence lifts out (s02).
   {
     id: "s01",
     css: `
-$ #s01-pw { position: absolute; inset: 0; }
-$ #s01-page { position: absolute; left: ${PG.x}px; top: ${PG.y}px; width: ${PG.w}px; height: ${PG.h}px; background: #fff; overflow: hidden; transform-origin: 0 0; box-shadow: 0 50px 90px -50px rgba(4,10,48,.7); }
-$ .pg-head { position: absolute; left: ${PG.pad}px; right: ${PG.pad}px; top: 40px; display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .08em; color: ${C.muted}; padding-bottom: 8px; border-bottom: 1px solid ${C.line}; }
-$ .pg-h { position: absolute; left: ${PG.pad}px; top: 82px; margin: 0; font-family: "Spectral", serif; font-weight: 400; font-size: 21px; color: ${C.ink}; }
-$ .pg-t { position: absolute; left: ${PG.pad}px; width: ${PG.w - 2 * PG.pad}px; margin: 0; overflow: hidden; font-family: "Spectral", serif; font-weight: 300; font-size: ${PG.fs}px; line-height: 1.55; color: rgba(10,16,32,.36); text-align: justify; hyphens: auto; }
-$ #s01-p1 { top: 136px; height: 163px; }
-$ #s01-p3 { top: 418px; height: 228px; }
-$ #s01-sent { position: absolute; left: ${PG.pad}px; top: ${PG.sentY}px; font-size: ${PG.fs}px; }
-$ .pg-foot { position: absolute; left: ${PG.pad}px; right: ${PG.pad}px; bottom: 30px; display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .06em; color: ${C.muted}; padding-top: 8px; border-top: 1px solid ${C.line}; }
-$ .pg-foot b { font-weight: 400; color: ${C.crimson}; }
-$ #s01-kick { left: 258px; top: 252px; font-size: 24px; letter-spacing: .06em; color: ${C.muted}; }
-$ #s01-tag { left: 258px; top: 720px; font-size: 24px; letter-spacing: .06em; color: ${C.crimson}; }
+$ .ed { position: absolute; top: ${ED.top}px; width: ${ED.w}px; height: ${ED.h}px; }
+$ .ed-num { position: absolute; left: -8px; top: -170px; height: 190px; overflow: hidden; }
+$ .ed-num p { margin: 0; font-weight: 600; font-size: 232px; line-height: 1; letter-spacing: -0.055em; color: #fff; }
+$ #s01-n25 p { color: ${C.pale}; }
+$ .ed-pg { position: absolute; inset: 0; background: #fff; box-shadow: 0 50px 90px -50px rgba(4,10,48,.7); overflow: hidden; }
+$ .ed-head { position: absolute; left: ${ED.pad}px; right: ${ED.pad}px; top: 34px; display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .07em; color: ${C.muted}; padding-bottom: 12px; border-bottom: 1px solid ${C.line}; }
+$ .ed-ln { position: absolute; left: ${ED.pad}px; top: ${ED.body}px; font-family: "IBM Plex Mono", monospace; font-size: 14px; color: rgba(74,84,104,.55); }
+$ .ed-ln div { height: ${LH}px; line-height: ${LH}px; padding-top: 2px; }
+$ .ed-body { position: absolute; left: ${ED.text}px; top: ${ED.body}px; width: ${ED.w - ED.text - ED.pad}px; height: ${8 * LH}px; overflow: hidden; }
+$ .row { height: ${LH}px; overflow: hidden; font-family: "Spectral", serif; font-weight: 300; font-size: ${HS.fs}px; line-height: ${LH}px; color: rgba(10,16,32,.38); white-space: nowrap; }
+$ .row span { display: inline-block; }
+$ #s01-sent { position: relative; font-size: ${HS.fs}px; }
+$ .hl1 { position: absolute; left: -.12em; right: -.12em; top: .22em; height: 1.16em; background: ${C.amber}; transform-origin: 0 50%; border-radius: 2px; }
+$ #s01-slot { position: relative; height: ${3 * LH}px; }
+$ #s01-slot i { position: absolute; left: 0; right: 8px; top: 8px; bottom: 8px; border: 2px dashed rgba(185,28,28,.55); border-radius: 3px; }
+$ #s01-join { position: absolute; left: ${ED.text - 14}px; top: ${ED.body + 2 * LH - 1}px; width: ${ED.w - ED.text - ED.pad + 14}px; height: 2px; background: ${C.crimson}; transform-origin: 0 50%; }
+$ #s01-jl { position: absolute; right: ${ED.pad}px; top: ${ED.body + 2 * LH - 30}px; font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .07em; color: ${C.crimson}; }
+$ #s01-top { left: ${ED.x1}px; width: ${ED.x2 + ED.w - ED.x1}px; top: 62px; display: flex; justify-content: space-between; font-size: 19px; letter-spacing: .08em; color: ${C.pale}; }
+$ #s01-rule { left: ${ED.x1}px; width: ${ED.x2 + ED.w - ED.x1}px; top: 100px; height: 1px; background: rgba(201,211,245,.4); transform-origin: 0 50%; }
 ${SENT_CSS("#s01-sent")}`,
     html: `
-<div id="s01-pw" data-layout-allow-overlap><div id="s01-page" data-layout-allow-overlap>
-  <div class="pg-head" id="s01-head"><span>THE BOEING COMPANY</span><span>FORM 10-K</span></div>
-  <p class="pg-h" id="s01-h">Item 1A. Risk Factors</p>
-  <p class="pg-t" id="s01-p1">${RISK.slice(0, 420)}</p>
-  <div id="s01-sent">${sentHtml("s01")}</div>
-  <p class="pg-t" id="s01-p3">${RISK.slice(420, 1300)}</p>
-  <div class="pg-foot" id="s01-foot"><span>Item 1A · redline</span><span>FY2024 → <b>FY2025</b></span></div>
-</div></div>
-<p class="abs mono" id="s01-kick">BOEING · ANNUAL REPORT · ITEM 1A RISK FACTORS</p>
-<p class="abs mono" id="s01-tag">GONE FROM THE FY2025 10-K</p>`,
+<p class="abs mono" id="s01-top"><span>THE BOEING COMPANY · FORM 10-K · ITEM 1A</span><span>THE SAME PAGE, ONE YEAR APART</span></p>
+<i class="abs" id="s01-rule"></i>
+<div id="s01-nums" class="abs" style="left:0; top:0; width:1920px; height:1080px;">
+  <div class="ed" style="left:${ED.x1}px;"><div class="ed-num" id="s01-n24"><p>2024</p></div></div>
+  <div class="ed" style="left:${ED.x2}px;"><div class="ed-num" id="s01-n25"><p>2025</p></div></div>
+</div>
+<div id="s01-pages" class="abs" style="left:0; top:0; width:1920px; height:1080px;" data-layout-allow-overlap>
+  <div class="ed" id="s01-e24" style="left:${ED.x1}px;"><div class="ed-pg">
+    <div class="ed-head"><span>FY2024 · ITEM 1A. RISK FACTORS</span><span>FILED 3 FEB 2025</span></div>
+    <div class="ed-ln">${Array.from({ length: 8 }, (_, i) => `<div>${LN0 + i}</div>`).join("")}</div>
+    <div class="ed-body" id="s01-b24">
+      ${CTX.before.map((t) => `<div class="row s01-r"><span>${t}</span></div>`).join("")}
+      <div id="s01-sent">${sentHtml("s01").replace(/<i class="st s01-st"><\/i>/g, '<i class="hl1 s01-hl"></i><i class="st s01-st"></i>')}</div>
+      <div id="s01-after24">${CTX.after.slice(0, 3).map((t) => `<div class="row s01-r"><span>${t}</span></div>`).join("")}${CTX.after.slice(3, 6).map((t) => `<div class="row"><span>${t}</span></div>`).join("")}</div>
+    </div>
+  </div></div>
+  <div class="ed" id="s01-e25" style="left:${ED.x2}px;"><div class="ed-pg">
+    <div class="ed-head"><span>FY2025 · ITEM 1A. RISK FACTORS</span><span>FILED 30 JAN 2026</span></div>
+    <div class="ed-ln">${Array.from({ length: 8 }, (_, i) => `<div>${LN0 - 2 + i}</div>`).join("")}</div>
+    <div class="ed-body">
+      ${CTX.before.map((t) => `<div class="row s01-r"><span>${t}</span></div>`).join("")}
+      <div id="s01-slot"><i></i></div>
+      <div id="s01-after25">${CTX.after.slice(0, 3).map((t) => `<div class="row s01-r"><span>${t}</span></div>`).join("")}${CTX.after.slice(3, 6).map((t) => `<div class="row"><span>${t}</span></div>`).join("")}</div>
+    </div>
+    <i id="s01-join"></i><p class="abs" id="s01-jl">3 LINES REMOVED</p>
+  </div></div>
+</div>`,
     js: `
-const HK = { x: ${HOOK.cx - HOOK.bx * K - PG.x}, y: ${HOOK.cy - HOOK.by * K - PG.y}, scale: ${K} };
-tl.set("#s01-page", { transformOrigin: "0 0" }, 0);
-tl.fromTo("#s01-page", HK, { x: 0, y: 0, scale: 1, duration: 1.1, ease: "power3.inOut" }, 2.98);
-// a breath of drift in the hook, then the page settles and floats up a few px before the lift
-tl.fromTo("#s01-cam", { scale: 1, transformOrigin: "960px 500px" }, { scale: 1.022, duration: 2.98, ease: "sine.inOut" }, 0);
-tl.to("#s01-cam", { scale: 1, duration: 1.1, ease: "power3.inOut" }, 2.98);
-tl.fromTo("#s01-pw", { y: 0 }, { y: ${PDRIFT.dy}, duration: ${PDRIFT.t1 - PDRIFT.t0}, ease: "none" }, ${PDRIFT.t0});
-// typesetting: each word rises through its own line mask
-tl.set("#s01-kick", { opacity: 1 }, 0);
-$$("#s01-sent .wi").forEach((w, i) => tl.fromTo(w, { yPercent: 112 }, { yPercent: 0, duration: 0.55, ease: "power3.out" }, 0.3 + i * 0.095));
-// the redline, on "dropped" (2.50): one stroke a line, the words greying as it passes
+// the editions arrive: the rule draws, the years rise through their masks, the pages rise, the rows set line by line
+tl.fromTo("#s01-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.out" }, 0);
+tl.fromTo("#s01-top", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+tl.fromTo(["#s01-n24 p", "#s01-n25 p"], { yPercent: 105 }, { yPercent: 0, duration: 0.85, ease: "power4.out", stagger: 0.1 }, 0.08);
+tl.fromTo(["#s01-e24", "#s01-e25"], { y: 150 }, { y: 0, duration: 0.95, ease: "power3.out", stagger: 0.1 }, 0.0);
+$$("#s01-e24 .row span, #s01-sent .wi").forEach((w) => tl.set(w, { yPercent: 110 }, 0));
+$$("#s01-e24 .s01-r span").forEach((w, i) => tl.fromTo(w, { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 0.4 + (i < 2 ? i : i + 3) * 0.045));
+$$("#s01-e25 .s01-r span").forEach((w, i) => tl.fromTo(w, { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power3.out" }, 0.48 + (i < 2 ? i : i + 3) * 0.045));
+$$("#s01-sent .ln").forEach((ln, i) => tl.fromTo(ln.querySelectorAll(".wi"), { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "power3.out", stagger: 0.025, immediateRender: false }, 0.5 + (i + 2) * 0.045));
+tl.fromTo("#s01-slot i", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.62);
+// "In January": amber finds the sentence in FY2024
+tl.fromTo(".s01-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power2.inOut", stagger: 0.14 }, 1.14);
+// "dropped" (2.50): the redline strikes it, the amber gives way, and FY2025 closes the gap at the same rows
 $$(".s01-st").forEach((st, i) => {
-  tl.fromTo(st, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, at(2.5) + i * 0.12);
-  tl.to(st.parentNode.querySelectorAll(".wi"), { color: "rgba(10,16,32,.42)", duration: 0.25, ease: "none" }, at(2.56) + i * 0.12);
+  tl.fromTo(st, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, 2.5 + i * 0.12);
+  tl.to(st.parentNode.querySelectorAll(".wi"), { color: "rgba(10,16,32,.42)", duration: 0.25, ease: "none" }, 2.56 + i * 0.12);
 });
-tl.fromTo("#s01-tag", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, at(2.6));
-tl.to(["#s01-kick", "#s01-tag"], { opacity: 0, y: 30, duration: 0.25, ease: "power1.in" }, 3.0);
-// the rest of the page arrives once it fits the frame
-tl.fromTo(["#s01-head", "#s01-h"], { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.out" }, 3.72);
-tl.fromTo(["#s01-p1", "#s01-p3"], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: 0.08 }, 3.78);
-tl.fromTo("#s01-foot", { opacity: 0 }, { opacity: 1, duration: 0.4 }, at(4.74));
-// the lift (s02 takes the sentence at ${LIFT}): the paragraph below closes the gap, then the page sinks away
-tl.set("#s01-sent", { opacity: 0 }, at(${LIFT}));
-tl.to("#s01-p3", { y: -114, duration: 0.45, ease: "power3.inOut" }, at(6.3));
-tl.to("#s01-pw", { y: 1150, duration: 0.45, ease: "power3.in" }, at(6.55));`,
+tl.to(".s01-hl", { opacity: 0, duration: 0.35, ease: "power1.inOut" }, 2.62);
+tl.to("#s01-slot i", { scaleY: 0, opacity: 0, duration: 0.45, ease: "power3.inOut" }, 2.52);
+tl.to("#s01-after25", { y: ${-3 * LH}, duration: 0.6, ease: "power3.inOut" }, 2.55);
+tl.fromTo("#s01-join", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 3.0);
+tl.fromTo("#s01-jl", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 3.12);
+// constant drift: the pages ${HDRIFT}px up by the lift, the years a little down behind them
+tl.fromTo("#s01-pages", { y: 0 }, { y: ${HDRIFT}, duration: ${LIFT}, ease: "none" }, 0);
+tl.fromTo("#s01-nums", { y: 0 }, { y: 10, duration: ${LIFT}, ease: "none" }, 0);
+// the lift (s02 takes the sentence at ${LIFT}): FY2024 closes up too, then the editions sink away
+tl.set("#s01-sent", { opacity: 0 }, ${LIFT});
+tl.to("#s01-after24", { y: ${-3 * LH}, duration: 0.5, ease: "power3.inOut" }, 6.28);
+tl.to("#s01-rule", { scaleX: 0, transformOrigin: "100% 50%", duration: 0.45, ease: "power3.in" }, 6.3);
+tl.to("#s01-top", { opacity: 0, y: -12, duration: 0.3, ease: "power1.in" }, 6.3);
+tl.to(["#s01-n24 p", "#s01-n25 p"], { yPercent: 105, duration: 0.4, ease: "power3.in", stagger: 0.05 }, 6.35);
+tl.to(["#s01-e24", "#s01-e25"], { y: 1000, duration: 0.5, ease: "power3.in", stagger: 0.06 }, 6.45);`,
   },
 
   // 02 · The struck paragraph lifts out of the page and floats; on "didn't go away" it drops into the
-  // FY2025 Note 23 page, and the words the two sentences share fly into their own places there.
+  // FY2025 Note 23 page; the words the two sentences share are underlined in both (r3: no word flights).
   {
     id: "s02",
     async: true,
@@ -162,7 +200,7 @@ $ #s02-strip { position: absolute; left: 0; top: 0; background: #fff; padding: 2
 $ #s02-sx { position: relative; font-size: 34px; }
 ${SENT_CSS("#s02-sx")}
 $ #s02-tagf { left: 0; right: 0; top: 128px; text-align: center; font-size: 22px; letter-spacing: .08em; color: ${C.pale}; }
-$ #s02-note { position: absolute; left: 210px; top: 225px; width: 1500px; height: 440px; background: #fff; box-shadow: 0 50px 90px -50px rgba(4,10,48,.7); transform-origin: 50% 50%; }
+$ #s02-note { position: absolute; left: 210px; top: 340px; width: 1500px; height: 440px; background: #fff; box-shadow: 0 50px 90px -50px rgba(4,10,48,.7); transform-origin: 50% 50%; }
 $ #s02-nh { position: absolute; left: 70px; right: 70px; top: 38px; display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 19px; letter-spacing: .06em; color: ${C.muted}; padding-bottom: 14px; border-bottom: 1px solid ${C.line}; }
 $ #s02-same { position: relative; }
 $ #s02-sameu { position: absolute; left: 0; right: 0; bottom: -6px; height: 3px; background: ${C.cobalt}; transform-origin: 0 50%; }
@@ -171,19 +209,20 @@ $ #s02-np .w { display: inline-block; vertical-align: top; padding-bottom: .12em
 $ #s02-np .g { color: rgba(10,16,32,.4); }
 $ .s02-hl { position: absolute; height: 46px; background: ${C.amber}; transform-origin: 0 50%; border-radius: 2px; }
 $ #s02-hls { position: absolute; left: 70px; top: 112px; width: 1360px; height: 400px; }
-$ .fly { position: absolute; left: 0; top: 0; font-family: "Spectral", serif; font-weight: 300; font-size: 34px; line-height: 1.55; color: ${C.ink}; white-space: nowrap; }
-$ .fly .w { display: inline-block; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }`,
+$ .s02-u { position: absolute; height: 4px; background: ${C.cobalt}; transform-origin: 0 50%; border-radius: 2px; }
+$ #s02-dock { left: ${DOCK.lx}px; top: ${DOCK.y + 66}px; font-size: 20px; line-height: 1.6; letter-spacing: .08em; color: ${C.pale}; }`,
     html: `
 <p class="abs mono" id="s02-tagf">ITEM 1A · PRINTED IN THE FY2024 10-K · GONE FROM FY2025</p>
 <div id="s02-note">
   <div id="s02-nh"><span>NOTE 23 · LEGAL PROCEEDINGS</span><span id="s02-same">THE BOEING COMPANY · FY2025 10-K<i id="s02-sameu" class="abs"></i></span></div>
   <div id="s02-hls"></div>
+  <div id="s02-ku" class="abs" style="left:70px; top:112px; width:1360px; height:400px;"></div>
   <p id="s02-np">${NOTE_LEAD.split(" ").map((w) => `<span class="w g s02-gw">${w}</span>`).join(" ")} ${NOTE_KEY.split(" ").map((w, j) => `<span class="w" id="s02-k${j}">${w}</span>`).join(" ")} ${NOTE_TAIL.split(" ").map((w) => `<span class="w g s02-gw">${w}</span>`).join(" ")}</p>
 </div>
 <div id="s02-strip"><div id="s02-sr"><div id="s02-sx">${sentHtml("s02")}</div></div></div>
-${SENT.join(" ").split(" ").map((w, i) => `<span class="fly" id="s02-f${i}"><span class="w"><span class="wi">${w}</span></span></span>`).join("\n")}`,
+<p class="abs mono" id="s02-dock">FY2024 10-K · ITEM 1A<br />REMOVED FROM FY2025</p>`,
     js: `
-const P = 22, s0 = ${PG.fs} / 34, sF = 2.2;
+const P = 22, s0 = 1, sF = 2.2;
 const strip = $("#s02-strip"), note = $("#s02-note");
 const sw = $$(".s02-sw");
 // layout offsets (transform-free) of every word, relative to the cam, measured on the probe clone
@@ -191,13 +230,10 @@ const PR = probe(), Q = (q) => PR.querySelector(q);
 const sx = Q("#s02-sx"), cam = Q("#s02-cam"), psw = Array.from(PR.querySelectorAll(".s02-sw"));
 const off = (el, stop) => { let x = 0, y = 0; while (el && el !== stop) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; };
 const W = sx.offsetWidth, H = sx.offsetHeight;
-const drift = ${PDRIFT.dy} * (${LIFT} - ${PDRIFT.t0}) / (${PDRIFT.t1} - ${PDRIFT.t0});
-const POSE0 = { x: ${PG.x + PG.pad} - P * s0, y: ${PG.y + PG.sentY} + drift - P * s0, scale: s0 };
+const POSE0 = { x: ${HS.x} - P, y: ${HS.y + HDRIFT} - P, scale: 1 };
 const POSEF = { x: 960 - (W / 2 + P) * sF, y: 420 - (H / 2 + P) * sF, scale: sF };
-// landing: the strip's first line sits on the Note 23 line that holds the start of the key sentence
-const [npx, npy] = off(Q("#s02-np"), cam);
-const [k0x, k0y] = off(Q("#s02-k0"), cam);
-const POSEL = { x: npx - P, y: k0y - P, scale: 1 };
+// r3 dock: the strip sits above the Note 23 page, its text aligned to the page's text column
+const POSEL = { x: ${DOCK.x}, y: ${DOCK.y}, scale: 1 };
 tl.set(strip, { ...POSE0, opacity: 1 }, 0);
 tl.set("#s02-cam", { transformOrigin: "960px 470px" }, 0);
 // the lift
@@ -214,40 +250,25 @@ lit([1, 2], 6.82); lit([13, 14], 8.1); lit([15, 16], 9.06); lit([17], 9.86);
 tl.fromTo(".s02-st", { scaleX: 1, transformOrigin: "100% 50%" }, { scaleX: 0, duration: 0.35, ease: "power2.inOut", stagger: 0.08 }, at(11.38));
 tl.to(sw.map((w) => w.querySelector(".wi")), { color: "${C.ink}", duration: 0.3 }, at(11.5));
 tl.to("#s02-tagf", { opacity: 0, duration: 0.3 }, at(11.4));
-// the drop: a small lift, then it falls into the Note 23 page rising to meet it
-tl.to(strip, { y: POSEF.y - 26, duration: 0.2, ease: "power2.out" }, at(12.2));
-tl.to(strip, { ...POSEL, duration: 0.6, ease: "power2.in" }, at(12.4));
-tl.to(strip, { boxShadow: "0 0px 0px -20px rgba(4,10,48,0)", duration: 0.3 }, at(12.7));
-tl.fromTo(note, { y: 980 }, { y: 0, duration: 0.85, ease: "power3.out" }, at(12.12));
-// on the page: the key sentence's own words show, the shared ones are gaps, the rest waits
-const MAP = ${JSON.stringify(MAP)}, FALL = ${JSON.stringify(FALL)};
-Object.values(MAP).forEach((j) => tl.set("#s02-k" + j, { opacity: 0 }, 0));
-tl.set(".s02-gw", { opacity: 0 }, 0);
-// at landing the strip hands its words to the flyers (identical positions), and they travel
-$$(".fly").forEach((f) => tl.set(f, { opacity: 0 }, 0));
-const T0 = at(13.0);
-sw.forEach((w, i) => {
-  const [wx, wy] = off(psw[i], sx);
-  const f = $("#s02-f" + i);
-  const sx0 = POSEL.x + P + wx, sy0 = POSEL.y + P + wy;
-  tl.set(f, { x: sx0, y: sy0, opacity: 1 }, T0);
-  if (i in MAP) {
-    const k = $("#s02-k" + MAP[i]);
-    const [tx, ty] = off(Q("#s02-k" + MAP[i]), cam);
-    const order = Object.keys(MAP).indexOf(String(i));
-    const t = T0 + 0.05 + order * 0.05;
-    tl.to(f, { x: tx, duration: 0.7, ease: "power3.inOut" }, t);
-    tl.to(f, { y: ty, duration: 0.7, ease: "power2.inOut" }, t);
-    tl.set(f, { opacity: 0 }, t + 0.7);
-    tl.set(k, { opacity: 1 }, t + 0.7);
-  } else {
-    const n = FALL.indexOf(i);
-    tl.to(f, { y: sy0 + 620, rotation: [-14, 9, -6, 12, -9][n], duration: 0.85, ease: "power2.in" }, T0 + 0.08 + n * 0.04);
-    tl.to(f, { opacity: 0, duration: 0.3, ease: "power1.in" }, T0 + 0.6 + n * 0.04);
-  }
-});
-tl.set(strip, { opacity: 0 }, T0);
-tl.to(".s02-gw", { opacity: 1, duration: 0.6, ease: "power1.out" }, at(13.95));
+// r3: "didn't go away" — the strip docks above the FY2025 Note 23 page as the page rises under it. Nothing
+// travels across the text: the shared words are underlined in both, then the amber sweeps the Note 23 sentence.
+tl.to(strip, { ...POSEL, duration: 0.85, ease: "power3.inOut" }, at(12.2));
+tl.to(strip, { boxShadow: "0 30px 60px -36px rgba(4,10,48,.6)", duration: 0.5 }, at(12.6));
+tl.fromTo(note, { y: 70, clipPath: "inset(0% 0% 100% 0%)" }, { y: 0, clipPath: "inset(0% 0% 0% 0%)", duration: 0.75, ease: "power3.inOut" }, at(12.45));
+tl.set(note, { clipPath: "none" }, at(13.25));
+tl.fromTo("#s02-dock", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, at(12.9));
+// underline runs: a run is consecutive matched words on one line, measured on the probe
+const MAP = ${JSON.stringify(MAP)};
+const runs = (els) => { const out = []; els.forEach((e) => { if (!e) return; const [x, y] = e.xy; const L = out.at(-1); if (L && Math.abs(L.y - y) < 4 && e.i === L.last + 1) { L.r = x + e.w; L.last = e.i; } else out.push({ l: x, r: x + e.w, y, last: e.i }); }); return out; };
+const sIdx = Object.keys(MAP).map(Number).concat([13, 14, 15, 16]).sort((a, b) => a - b);
+const kIdx = Object.values(MAP).concat([18, 19, 20]).sort((a, b) => a - b);
+const sRuns = runs(sIdx.map((i) => ({ i, xy: off(psw[i], sx), w: psw[i].offsetWidth })));
+const npEl = Q("#s02-np");
+const kRuns = runs(kIdx.map((j) => { const k = Q("#s02-k" + j); return { i: j, xy: [k.offsetLeft, k.offsetTop], w: k.offsetWidth }; }));
+const mkU = (host, R, cls) => R.map((u) => { const d = document.createElement("i"); d.className = "s02-u " + cls; d.style.left = u.l + "px"; d.style.top = (u.y + 47) + "px"; d.style.width = (u.r - u.l) + "px"; host.appendChild(d); return d; });
+const su = mkU($("#s02-sx"), sRuns, "s02-us"), ku = mkU($("#s02-ku"), kRuns, "s02-uk");
+tl.fromTo(su, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out", stagger: 0.09 }, at(13.7));
+tl.fromTo(ku, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out", stagger: 0.09 }, at(14.1));
 // the amber highlight finds the same sentence, a line at a time, on "Note 23"
 const lines = [];
 for (let j = 0; j < ${NOTE_KEY.split(" ").length}; j++) {
@@ -263,6 +284,8 @@ lines.forEach((L, i) => {
   hls.appendChild(d);
   tl.fromTo(d, { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power2.inOut" }, at(14.9) + i * 0.3);
 });
+// the strip leaves upward before the page turns
+tl.to([strip, "#s02-dock"], { y: "-=420", duration: 0.45, ease: "power3.in" }, at(16.45));
 // "of the same filing": the header's filing name is underlined, then the page turns over
 PR.remove();
 tl.fromTo("#s02-sameu", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, at(16.1));
@@ -532,10 +555,10 @@ tl.to("#s08-disc", { scale: 5.2, duration: 0.85, ease: "power3.in" }, at(39.3));
     css: `
 $ #s09-lab { left: 0; right: 0; top: 318px; text-align: center; font-size: 24px; letter-spacing: .08em; color: ${C.pale}; }
 $ #s09-tok { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-$ #s09-num { position: absolute; top: 400px; height: 240px; font-weight: 600; font-size: 240px; line-height: 240px; letter-spacing: 0; color: #fff; font-variant-numeric: tabular-nums; }
-$ .col { position: absolute; top: 0; height: 240px; overflow: hidden; }
+$ #s09-num { position: absolute; top: 320px; height: 400px; font-weight: 600; font-size: 240px; line-height: 400px; letter-spacing: 0; color: #fff; font-variant-numeric: tabular-nums; }
+$ .col { position: absolute; top: 0; height: 400px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 6%, #000 29%, #000 71%, transparent 94%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, transparent 6%, #000 29%, #000 71%, transparent 94%, transparent 100%); }
 $ .strip { position: absolute; left: 0; top: 0; }
-$ .strip span { display: block; height: 240px; }
+$ .strip span { display: block; height: 400px; }
 $ #s09-comma { position: absolute; top: 0; }
 $ #s09-meas { position: absolute; left: 0; top: -400px; font-weight: 600; font-size: 240px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 $ #s09-unit { left: 0; right: 0; top: 664px; text-align: center; font-weight: 500; font-size: 58px; letter-spacing: -0.02em; color: #fff; overflow: hidden; line-height: 1.15; }
@@ -575,12 +598,18 @@ $("#s09-meas").style.display = "none";
 tl.set(["#s09-tok", "#s09-lab"], { opacity: 0 }, 0);
 tl.set("#s09-tok", { opacity: 1 }, at(40.15));
 tl.fromTo("#s09-lab", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, at(40.04));
-tl.fromTo("#s09-num", { clipPath: "inset(100% 0px 0px 0px)", y: 40 }, { clipPath: "inset(0% 0px 0px 0px)", y: 0, duration: 0.5, ease: "power3.out" }, at(40.2));
-const LOCK = [[4, 41.08, 0], [2, 41.96, 10], [3, 42.36, 10], [0, 42.84, 20], [5, 42.84, 20], [0, 42.84, 20]];
-LOCK.forEach(([d, t, extra], c) => {
-  const st = $("#s09-c" + c + " .strip");
-  tl.fromTo(st, { y: 0 }, { y: -(d + extra) * 240, duration: at(t) - at(40.3), ease: "power1.inOut" }, at(40.3));
-  tl.to("#s09-c" + c, { keyframes: [ { y: -10, duration: 0.08, ease: "power2.out" }, { y: 0, duration: 0.3, ease: "back.out(3)" } ] }, at(t));
+tl.fromTo("#s09-num", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, at(40.2));
+// r3: a ticking odometer. Every column starts at 0 and steps one digit at a time (a short eased tick inside a
+// feathered mask), so nearly every frame shows whole digits; the last tick of each column lands on its word:
+// 4 on "four", 2 on "twenty-three", 3 at 42.36, and 050 on "thousand" (42.84).
+const COLS = [[4, 41.08], [12, 41.96], [13, 42.36], [10, 42.84], [15, 42.84], [20, 42.84]];
+COLS.forEach(([n, t], c) => {
+  const st = $("#s09-c" + c + " .strip"), t0 = at(40.4) + c * 0.03, T = at(t);
+  tl.set(st, { y: 0 }, 0);
+  for (let k = 1; k <= n; k++) {
+    const last = k === n;
+    tl.to(st, { y: -k * 400, duration: last ? 0.32 : 0.085, ease: last ? "back.out(2)" : "power3.out" }, last ? T - 0.05 : t0 + (T - 0.05 - t0) * (k / n) - 0.085);
+  }
 });
 tl.fromTo("#s09-unit span", { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: "power3.out" }, at(43.4));
 tl.fromTo("#s09-cam", { scale: 1, transformOrigin: "960px 520px" }, { scale: 1.035, duration: at(44.3) - at(40.2), ease: "sine.inOut" }, at(40.2));

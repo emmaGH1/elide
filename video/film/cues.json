@@ -52,7 +52,7 @@
    "to": "s02",
    "start": 6.2,
    "end": 7,
-   "move": "the struck paragraph lifts out of the page; the page heals and sinks"
+   "move": "the struck sentence lifts out of the FY2024 page; both editions close up and sink"
   },
   {
    "from": "s02",
@@ -192,7 +192,7 @@
   {
    "t": 6.2,
    "dur": 0.8,
-   "move": "the struck paragraph lifts out of the page; the page heals and sinks"
+   "move": "the struck sentence lifts out of the FY2024 page; both editions close up and sink"
   },
   {
    "t": 16.8,
@@ -314,8 +314,8 @@
    "what": "the struck paragraph lifts out of the page"
   },
   {
-   "t": 12.4,
-   "what": "the strip drops into Note 23"
+   "t": 12.2,
+   "what": "the strip docks above the rising Note 23 page"
   },
   {
    "t": 16.85,
@@ -335,7 +335,7 @@
   },
   {
    "t": 59.8,
-   "what": "cards pass in depth"
+   "what": "the card pulls into a stack of three strips"
   },
   {
    "t": 63.4,
@@ -361,9 +361,9 @@
  ],
  "ticks": [
   {
-   "t": 40.3,
-   "dur": 2.54,
-   "what": "odometer rolls to 423,050"
+   "t": 40.4,
+   "dur": 2.44,
+   "what": "odometer ticks digit by digit to 423,050"
   }
  ],
  "stroke": [
@@ -404,8 +404,8 @@
    "what": "stroke underlines 'Elide never fills a gap'"
   },
   {
-   "t": 128.95,
-   "what": "the five chips fold into the mark's stroke"
+   "t": 128.6,
+   "what": "the five cards fold into the mark's stroke"
   },
   {
    "t": 141.95,

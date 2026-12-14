@@ -99,7 +99,7 @@ for (const s of ALL) out(`compositions/${s.id}.html`, scene(s));
 // ---------- captions: one host, 3–6 word groups, word by word ----------
 // dark grounds (white words): beat 02 (cobalt, no land), 05 (cobalt), 18–19 (ink)
 // r2 opening: cobalt under the captions from the pull-back (3.9) to the button's disc (27.5), and from the SubQ Savant disc (40.0) to the progress wipe (47.6)
-const DARK = [[3.9, 27.0], [40.0, 47.6], [82.3, 84.3], [106.6, 111.6], [117.8, 121.6]];
+const DARK = [[0, 27.0], [40.0, 47.6], [82.3, 84.3], [106.6, 111.6], [117.8, 121.6]];
 const groups = [];
 // phrases break at a sentence end, a comma, a 0.6 s gap or a clip change; long phrases split where the voice pauses,
 // never after a function word and never in front of a number (max 6 words a group)
@@ -277,7 +277,7 @@ ${audio.join("\n")}
 const ids = Object.keys(SLOTS).filter((k) => k !== "world");
 const seams = ids.slice(1).map((id, i) => ({ from: ids[i], to: id, start: SLOTS[id][0], end: SLOTS[ids[i]][1] }));
 const MOVES = {
-  "s01>s02": "the struck paragraph lifts out of the page; the page heals and sinks", "s02>s03": "the Note 23 page turns over: its back is the latest Item 1A", "s03>s04": "the page splits at the gap and leaves; the gap's line becomes the mark",
+  "s01>s02": "the struck sentence lifts out of the FY2024 page; both editions close up and sink", "s02>s03": "the Note 23 page turns over: its back is the latest Item 1A", "s03>s04": "the page splits at the gap and leaves; the gap's line becomes the mark",
   "s04>s05": "the lockup shrinks up into the header over the real input", "s05>s06": "a paper disc grows out of Run the audit", "s06>s07": "the five covers gather into one stack",
   "s07>s08": "the fan closes and the stack is handed to SubQ Savant", "s08>s09": "the SubQ Savant disc grows into the cobalt field", "s09>s10": "the stroke becomes the progress track; the view wipes down",
   "s10>s11": "the finished bar splits the frame open onto the result", "s11>s12": "push up (scroll) to the card", "s12>s13": "card pulls back into its place among three",
@@ -310,12 +310,12 @@ const cues = {
   ],
   paper: [
     { t: 6.2, what: "the struck paragraph lifts out of the page" },
-    { t: 12.4, what: "the strip drops into Note 23" },
+    { t: 12.2, what: "the strip docks above the rising Note 23 page" },
     { t: 16.85, what: "the page turns over" },
     { t: 20.78, what: "the page splits open" },
     { t: 33.76, what: "the pages fan out" },
     { t: 54.2, what: "card arrives" },
-    { t: 59.8, what: "cards pass in depth" },
+    { t: 59.8, what: "the card pulls into a stack of three strips" },
     { t: 63.4, what: "Moved panel slides in" },
   ],
   printer: [{ t: 92.75, dur: 1.95, what: "receipt prints from the slot" }],
@@ -324,12 +324,12 @@ const cues = {
     { t: 110.8, what: "proof card flips to the failed run" },
   ],
   ticks: [
-    { t: 40.3, dur: 2.54, what: "odometer rolls to 423,050" },
+    { t: 40.4, dur: 2.44, what: "odometer ticks digit by digit to 423,050" },
   ],
   stroke: [
     { t: 2.5, what: "redline strikes the sentence" }, { t: 14.9, what: "amber highlight finds Note 23" }, { t: 22.05, what: "the gap's line docks and draws the mark" },
     { t: 26.15, what: "white stroke under the tickers" }, { t: 46.85, what: "white stroke under 'Nothing chunked.', becomes the track" }, { t: 58.3, what: "removed quote struck" }, { t: 64.35, what: "strike draws, then back at 65.0" },
-    { t: 85.45, what: "Note 23 highlight" }, { t: 112.56, what: "stroke underlines 'Elide never fills a gap'" }, { t: 128.95, what: "the five chips fold into the mark's stroke" },
+    { t: 85.45, what: "Note 23 highlight" }, { t: 112.56, what: "stroke underlines 'Elide never fills a gap'" }, { t: 128.6, what: "the five cards fold into the mark's stroke" },
     { t: 141.95, what: "outro stroke races across and loops into the mark" },
   ],
 };

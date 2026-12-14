@@ -7,11 +7,15 @@ const r = (n) => Math.round(n * 10) / 10;
 const K12 = 1640 / 1536;
 const CARD2_STRIKES = [[460, 138, 1324], [520, 138, 1358], [580, 138, 1300], [644, 138, 272]];
 const CARD2_UNDER = [[84, 120, 445], [540, 120, 405]];
+// beat 13 (r3): three heading strips, the cards cropped to image y 0–300 and shown 1240 px wide
+const ST13 = { x: 340, w: 1240, h: Math.round(300 * 1240 / 1536), y: [118, 384, 650] };
 // followup-answer.png (768 px wide element capture) shown at 1.25× in beat 15, cropped from y = 250 ("Your question").
 const K15 = 1.25, TOP15 = 250;
 const p15 = (x, y) => [r(x * K15), r((y - TOP15) * K15)];
 const PANEL15 = { x: 840, y: 52 };
 const BTN15 = p15(178, 852).map((v, i) => r(v + (i ? PANEL15.y : PANEL15.x))); // Ask Savant's centre in frame px
+// beat 17 (r3): the receipt, whole, at 0.58x (768 x 1458 capture)
+const RC = { x: 1310, y: 50, w: Math.round(768 * 0.58), h: Math.round(1458 * 0.58) };
 const QUESTION = ["Where does the latest 10-K still mention", "the Flight 1282 lawsuits?"];
 
 // Savant's real follow-up answer, verbatim from followup-answer.png; *…* are the spans the app sets in bold.
@@ -26,6 +30,8 @@ const ANSWER_FOOT = "423,040 of 423,086 input tokens served from cache (100%), a
 const bold = (s) => s.replace(/\*([^*]+)\*/g, "<b>$1</b>");
 const words = (s, cls) => { const w = s.split(" "); return w.map((x, i) => `<span class="${cls}">${x}${i < w.length - 1 ? " " : ""}</span>`).join(""); };
 
+// beat 20 (r3): five cards in one centred row
+const G20 = { x0: 112, step: 344, w: 320, h: 290, y: 380 };
 // run-error.png text lines in 1920-wide frame px (pixel scan of the capture).
 const ERR = { head: [133, 1130, 276, 328], nothing: [623, 1130], l1: [133, 814, 361, 385], l2: [134, 814, 426, 449], card: [112, 1391, 204, 624] };
 
@@ -69,7 +75,7 @@ POP("#s10-tag", 47.9);`,
   {
     id: "s11",
     css: `
-$ #s11-z { position: absolute; inset: 0; transform-origin: 50% 30%; }
+$ #s11-z { position: absolute; inset: 0; transform-origin: 50% 44%; overflow: hidden; background: #fff; }
 $ #s11-img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 $ .s11-u { position: absolute; height: 4px; background: ${C.cobalt}; transform-origin: 0 50%; }
 $ .s11-e { position: absolute; left: 0; top: 0; width: 1920px; height: 7px; background: ${C.cobalt}; }`,
@@ -86,10 +92,9 @@ tl.set("#s11-z", { clipPath: "inset(0px 0px 0px 0px)" }, 0.76);
 tl.fromTo("#s11-e1", { y: 440 }, { y: 141, duration: 0.75, ease: "power3.inOut" }, 0);
 tl.fromTo("#s11-e2", { y: 440 }, { y: 1082, duration: 0.75, ease: "power3.inOut" }, 0);
 tl.to("#s11-e1", { opacity: 0, duration: 0.18 }, 0.62);
-tl.fromTo("#s11-z", { scale: 1.0, x: 0, y: 0 }, { keyframes: [
-  { scale: 1.27, x: 250, y: -30, duration: 1.9, ease: "power2.inOut" },
-  { scale: 1.22, x: -320, y: -40, duration: 2.2, ease: "power2.inOut" },
-  { scale: 1.24, x: -340, y: -46, duration: 0.5, ease: "none" } ] }, 0.8);
+// r3: no pan and no crop: the page eases back into a framed window, whole, and holds
+tl.fromTo("#s11-z", { scale: 1, borderRadius: 0, boxShadow: "0 0px 0px 0px rgba(10,16,32,0)" }, { scale: 0.9, borderRadius: 16, boxShadow: "0 40px 80px -40px rgba(10,16,32,.35)", duration: 1.6, ease: "power3.inOut" }, 0.85);
+tl.to("#s11-z", { scale: 0.915, duration: D - 2.45 - 0.8, ease: "none" }, 2.45);
 tl.fromTo(".s11-u", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out", stagger: 0.22 }, at(51.8));
 pushOut("#s11-mv", "up");`,
   },
@@ -121,35 +126,34 @@ draw(".s12-st", 58.3, 0.3, "power2.inOut", 0.2);
 tl.set("#s12-mv", { opacity: 0 }, at(59.9));`,
   },
 
-  // 13 · The three real cards: the struck card is the middle one; its neighbours slide in beside it.
+  // 13 · The three real cards (r3): the struck card pulls back into the middle of a stack of three crisp heading strips;
+  // its neighbours slide in above and below it; 01 / 02 / 03 land on "three". No blur anywhere.
   {
     id: "s13",
     css: `
-$ #s13-c1 { left: -300px; top: 120px; width: 1100px; height: 760px; filter: blur(9px); opacity: .8; border-radius: 18px; }
-$ #s13-c2 { left: 140px; top: 50px; width: 1640px; height: 830px; border-radius: 18px; box-shadow: 0 30px 70px -40px rgba(10,16,32,.35); transform-origin: 0 0; }
-$ #s13-c3 { left: 1500px; top: 280px; width: 560px; height: 430px; filter: blur(3px); opacity: .9; border-radius: 10px; }
+$ .s13-s { position: absolute; left: ${ST13.x}px; width: ${ST13.w}px; height: ${ST13.h}px; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 24px 50px -34px rgba(10,16,32,.4); }
+$ .s13-s img { position: absolute; left: 0; top: 0; width: ${ST13.w}px; }
+$ #s13-c2 { left: 140px; top: 50px; width: 1640px; height: 830px; border-radius: 18px; box-shadow: 0 30px 70px -40px rgba(10,16,32,.35); transform-origin: 0 0; background: #fff; }
 $ .s13-u { position: absolute; height: 5px; background: ${C.cobalt}; }
-$ .s13-tag { font-size: 28px; color: ${C.cobalt}; background: #fff; padding: 8px 14px; border-radius: 6px; box-shadow: 0 8px 20px -12px rgba(10,16,32,.3); }`,
+$ .s13-tag { left: ${ST13.x - 128}px; width: 96px; text-align: right; font-weight: 600; font-size: 56px; letter-spacing: -0.03em; color: ${C.cobalt}; line-height: 1; }`,
     html: `
-<div class="shot" id="s13-c1" data-layout-ignore><img src="assets/ui/card-1.png" style="width:1100px;" alt="Deleted risk: Spirit AeroSystems acquisition" /></div>
-<div class="shot" id="s13-c3" data-layout-ignore><img src="assets/ui/card-3.png" style="width:560px;" alt="Deleted risk: COVID-19 pandemic" /></div>
+<div class="s13-s" id="s13-c1" style="top:${ST13.y[0]}px;"><img src="assets/ui/card-1.png" alt="Deleted risk: Spirit AeroSystems acquisition" /></div>
+<div class="s13-s" id="s13-c3" style="top:${ST13.y[2]}px;"><img src="assets/ui/card-3.png" alt="Deleted risk: COVID-19 pandemic" /></div>
 <div class="shot" id="s13-c2"><img src="assets/ui/card-2.png" style="width:1640px;" alt="Deleted risk: customer financing concentration" />
 ${CARD2_UNDER.map(([x, y, w]) => `  <div class="s13-u" style="left:${r(x * K12)}px; top:${r(y * K12)}px; width:${r(w * K12)}px;"></div>`).join("\n")}
   <svg class="abs" style="left:0; top:0;" width="1640" height="830" viewBox="0 0 1640 830" fill="none">
 ${CARD2_STRIKES.map(([y, x0, x1]) => `    <path d="M${r(x0 * K12 - 8)} ${r(y * K12)} H${r(x1 * K12 + 8)}" stroke="${C.cobalt}" stroke-width="6" stroke-linecap="round"/>`).join("\n")}
   </svg>
 </div>
-<p class="abs mono s13-tag" style="left:150px; top:66px;">01 · Spirit acquisition</p>
-<p class="abs mono s13-tag" style="left:640px; top:142px;">02 · Customer financing</p>
-<p class="abs mono s13-tag" style="left:1500px; top:222px;">03 · COVID-19</p>`,
+${[0, 1, 2].map((i) => `<p class="abs s13-tag" id="s13-t${i}" style="top:${ST13.y[i] + 34}px;">0${i + 1}</p>`).join("\n")}`,
     js: `
-tl.fromTo("#s13-c2", { scale: 1, x: 0, y: 0 }, { scale: .5, x: 500, y: 150, duration: 0.8, ease: "power3.inOut" }, 0);
-tl.fromTo("#s13-c1", { x: -1300 }, { x: 0, duration: 0.85, ease: "power3.out" }, 0.05);
-tl.fromTo("#s13-c3", { x: 900 }, { x: 0, duration: 0.85, ease: "power3.out" }, 0.12);
-tl.fromTo("#s13-cam", { x: 0 }, { x: -40, duration: D - 0.8, ease: "none" }, 0);
-tl.to("#s13-c1", { x: 170, duration: D - 1.7, ease: "none" }, 0.9);
-tl.to("#s13-c3", { x: -130, duration: D - 1.8, ease: "none" }, 1.0);
-$$(".s13-tag").forEach((el, i) => POP(el, 61.82 + i * 0.16, { y: 16, opacity: 0, filter: "blur(4px)" }, 0.4));
+// the FLIP: the struck card (identical to beat 12's) shrinks into the middle strip, cropping to its heading
+const k = ${ST13.w} / 1640;
+tl.fromTo("#s13-c2", { scale: 1, x: 0, y: 0, clipPath: "inset(0px 0px 0px 0px round 18px)" }, { scale: k, x: ${ST13.x} - 140, y: ${ST13.y[1]} - 50, clipPath: "inset(0px 0px " + (830 - ${ST13.h} / k) + "px 0px round " + (14 / k) + "px)", duration: 0.85, ease: "power3.inOut" }, 0);
+tl.fromTo("#s13-c1", { y: -480 }, { y: 0, duration: 0.85, ease: "power3.out" }, 0.1);
+tl.fromTo("#s13-c3", { y: 520 }, { y: 0, duration: 0.85, ease: "power3.out" }, 0.16);
+tl.fromTo("#s13-cam", { x: 0, y: 0 }, { x: -10, y: -6, duration: D - 0.8, ease: "none" }, 0);
+$$(".s13-tag").forEach((el, i) => tl.fromTo(el, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, at(61.82) + i * 0.14));
 pushOut("#s13-mv", "left");`,
   },
 
@@ -157,26 +161,26 @@ pushOut("#s13-mv", "left");`,
   {
     id: "s14",
     css: `
-$ #s14-win { left: 540px; top: 40px; width: 845px; height: 840px; border-radius: 16px; box-shadow: 0 30px 70px -40px rgba(10,16,32,.35); background: #fff; }
-$ #s14-doc { position: absolute; left: 0; top: 0; width: 845px; }
-$ #s14-doc img { width: 845px; }
+$ #s14-win { left: 520px; top: 40px; width: 768px; height: 862px; border-radius: 16px; box-shadow: 0 30px 70px -40px rgba(10,16,32,.35); background: #fff; }
+$ #s14-doc { position: absolute; left: 0; top: 0; width: 768px; }
+$ #s14-doc img { width: 768px; }
 $ .s14-u { position: absolute; height: 4px; background: ${C.cobalt}; transform-origin: 0 50%; opacity: .55; }
-$ #s14-note { left: 1430px; top: 300px; font-size: 28px; line-height: 1.45; color: ${C.muted}; width: 420px; }`,
+$ #s14-note { left: 1350px; top: 300px; font-size: 28px; line-height: 1.45; color: ${C.muted}; width: 420px; }`,
     html: `
 <div class="shot" id="s14-win"><div id="s14-doc">
   <img src="assets/ui/moved.png" alt="Moved, not deleted panel from the live result" />
-  <div class="s14-u" style="left:${r(60 * 1.1)}px; top:${r(161 * 1.1)}px; width:${r(644 * 1.1)}px;"></div>
-  <div class="s14-u" style="left:${r(58 * 1.1)}px; top:${r(205 * 1.1)}px; width:${r(252 * 1.1)}px;"></div>
-  <svg class="abs" style="left:0; top:0;" width="845" height="400" viewBox="0 0 845 400" fill="none"><path class="s14-st" d="M${r(54 * 1.1)} ${r(271 * 1.1)} H${r(498 * 1.1)}" stroke="${C.cobalt}" stroke-width="5" stroke-linecap="round"/></svg>
+  <div class="s14-u" style="left:60px; top:161px; width:644px;"></div>
+  <div class="s14-u" style="left:58px; top:205px; width:252px;"></div>
+  <svg class="abs" style="left:0; top:0;" width="768" height="400" viewBox="0 0 768 400" fill="none"><path class="s14-st" d="M54 271 H498" stroke="${C.cobalt}" stroke-width="5" stroke-linecap="round"/></svg>
 </div></div>
 <p class="abs mono" id="s14-note">Reworded or relocated: not counted as a deletion.</p>`,
     js: `
 pushIn("#s14-mv", "left");
-tl.fromTo("#s14-doc", { y: 0 }, { y: -420, duration: 2.6, ease: "sine.inOut" }, at(67.2));
+tl.fromTo("#s14-cam", { scale: 1 }, { scale: 1.02, transformOrigin: "904px 470px", duration: D - 1.6, ease: "none" }, 0.8);
 draw(".s14-st", 64.35, 0.45, "power2.out");
 undraw(".s14-st", 65.0, 0.5, "power2.inOut");
 tl.fromTo(".s14-u", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out", stagger: 0.18 }, at(66.4));
-POP("#s14-note", 66.7, { x: -16, opacity: 0, filter: "blur(6px)" });
+POP("#s14-note", 66.7, { x: -16, opacity: 0 });
 pushOut("#s14-mv", "up");`,
   },
 
@@ -212,7 +216,7 @@ ${CURSOR("s15-cursor", 1500, 720)}`,
     js: `
 pushIn("#s15-mv", "up");
 POP("#s15-k", 71.5);
-$$(".s15-f").forEach((el, i) => POP(el, 71.7 + i * 0.12, { x: -30, opacity: 0, filter: "blur(6px)" }, 0.45));
+$$(".s15-f").forEach((el, i) => POP(el, 71.7 + i * 0.12, { x: -30, opacity: 0 }, 0.45));
 tl.fromTo(".s15-f .c", { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.1, ease: "back.out(2)" }, at(73.2));
 // camera: wide (both columns whole) → push onto the question box while it types → back to the wide shot, then a slow push on Ask Savant
 const BX = ${PANEL15.x} + ${p15(384, 0)[0]}, BY = ${PANEL15.y} + ${p15(0, 402)[1]}, BTN = [${BTN15[0]}, ${BTN15[1]}];
@@ -280,7 +284,7 @@ tl.set("#s16-flood", { opacity: 0 }, 0);
 tl.set("#s16-flood", { opacity: 1 }, at(82.2));
 tl.fromTo("#s16-flood", { clipPath: "circle(0px at " + BX + "px " + BY + "px)" }, { clipPath: "circle(1520px at " + BX + "px " + BY + "px)", duration: 0.62, ease: "expo.out", immediateRender: false }, at(82.2));
 tl.set("#s16-flood", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, at(82.84));
-tl.fromTo("#s16-stat", { opacity: 0, scale: .9, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at(82.35));
+tl.fromTo("#s16-stat", { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }, at(82.35));
 // the flood folds into a side card (FLIP by clip), the stat rides with it, and the whole answer is underneath
 tl.to("#s16-flood", { clipPath: "inset(60px 70px 220px 1300px round 18px)", duration: 0.85, ease: "power3.inOut" }, at(84.3));
 tl.to("#s16-stat", { x: 615, y: -80, scale: .58, duration: 0.85, ease: "power3.inOut" }, at(84.3));
@@ -298,10 +302,10 @@ pushOut("#s16-mv", "up");`,
   {
     id: "s17",
     css: `
-$ #s17-slot { left: 1104px; top: -10px; width: 743px; height: 22px; background: ${C.ink}; border-radius: 0 0 12px 12px; }
-$ #s17-win { left: 1130px; top: 0; width: 691px; height: 900px; }
-$ #s17-paper { position: absolute; left: 0; top: 0; width: 691px; box-shadow: 0 30px 60px -30px rgba(10,16,32,.3); }
-$ #s17-paper img { display: block; width: 691px; }
+$ #s17-slot { left: ${RC.x - 18}px; top: ${RC.y - 14}px; width: ${RC.w + 36}px; height: 16px; background: ${C.ink}; border-radius: 8px; }
+$ #s17-win { left: ${RC.x - 30}px; top: ${RC.y - 6}px; width: ${RC.w + 60}px; height: ${RC.h + 60}px; }
+$ #s17-paper { position: absolute; left: 30px; top: 6px; width: ${RC.w}px; height: ${RC.h}px; box-shadow: 0 30px 60px -30px rgba(10,16,32,.3); border-radius: 0 0 12px 12px; overflow: hidden; }
+$ #s17-paper img { display: block; width: ${RC.w}px; }
 $ #s17-big { left: 140px; top: 230px; font-size: 190px; }
 $ #s17-sub { left: 152px; top: 440px; font-size: 28px; color: ${C.muted}; }
 $ #s17-honest { left: 152px; top: 516px; width: 960px; font-size: 28px; line-height: 1.55; color: ${C.muted}; border-left: 4px solid ${C.line}; padding-left: 22px; }
@@ -319,13 +323,11 @@ $ #s17-haiku b { font-weight: 600; }`,
 <p class="abs" id="s17-haiku">Claude Haiku 5.5, same tokens: <b>$1.1174</b> · 169× more</p>`,
     js: `
 pushIn("#s17-mv", "up");
-tl.fromTo("#s17-cam", { scale: 1 }, { scale: 1.04, duration: D - 1.6, ease: "none" }, 0.8);
-tl.fromTo("#s17-paper", { y: -1320 }, { y: 50, duration: 1.95, ease: "power1.out" }, at(92.75));
-tl.to("#s17-paper", { y: -340, duration: 7.4, ease: "sine.inOut" }, at(96.4));
-tl.to("#s17-paper", { y: -380, duration: 2.4, ease: "none" }, at(103.8));
-tl.fromTo("#s17-big", { y: 80, opacity: 0, filter: "blur(14px)" }, { ...Z, duration: 0.7, ease: "power3.out" }, at(94.45));
+tl.fromTo("#s17-cam", { scale: 1 }, { scale: 1.02, transformOrigin: "960px 470px", duration: D - 1.6, ease: "none" }, 0.8);
+tl.fromTo("#s17-paper", { y: -${RC.h + 20} }, { y: 0, duration: 1.95, ease: "power1.out" }, at(92.75));
+tl.fromTo("#s17-big", { y: 80, opacity: 0 }, { ...Z, duration: 0.7, ease: "power3.out" }, at(94.45));
 POP("#s17-sub", 96.1);
-POP("#s17-honest", 99.35, { x: -20, opacity: 0, filter: "blur(6px)" }, 0.55);
+POP("#s17-honest", 99.35, { x: -20, opacity: 0 }, 0.55);
 tl.to("#s17-honest .e1", { color: "${C.ink}", fontWeight: 500, duration: 0.25 }, at(101.4));
 tl.to("#s17-honest .e2", { color: "${C.cobalt}", fontWeight: 500, duration: 0.25 }, at(102.5));
 POP("#s17-haiku", 103.9);
@@ -389,16 +391,16 @@ tl.set("#s19-scr", { opacity: 1 }, at(111.2));
 tl.fromTo("#s19-scr", { scale: 1100 / 1920, x: 0, y: -70.5, rotationY: -90 }, { rotationY: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, at(111.2));
 // it grows into a big framed window, the camera pushes into the error card, then the window steps back for the words
 tl.to("#s19-scr", { scale: 1500 / 1920, y: -88, duration: 0.8, ease: "power3.inOut" }, at(111.6));
-tl.fromTo("#s19-pan", { scale: 1, x: 0, y: 0 }, { scale: 1.32, x: -31, y: -66, duration: at(117.7) - at(112.2), ease: "sine.inOut" }, at(112.2));
+tl.fromTo("#s19-pan", { scale: 1, x: 0, y: 0 }, { scale: 1.32, x: -31, y: -100, duration: at(117.7) - at(112.2), ease: "sine.inOut" }, at(112.2));
 tl.to("#s19-scr", { scale: .62, x: -270, y: -60, duration: 0.9, ease: "power3.inOut" }, at(117.7));
-tl.to("#s19-pan", { scale: 1.36, x: -40, y: -74, duration: at(121.6) - at(117.7), ease: "none" }, at(117.7));
+tl.to("#s19-pan", { scale: 1.36, x: -40, y: -106, duration: at(121.6) - at(117.7), ease: "none" }, at(117.7));
 POP("#s19-tag", 112.0, { y: 10, opacity: 0 }, 0.5);
 tl.to("#s19-tag", { x: -115, y: -48, duration: 0.9, ease: "power3.inOut" }, at(117.7));
 draw(".s19-st1", 112.56, 0.75, "power2.inOut");
 tl.fromTo("#s19-hl1", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power2.inOut" }, at(114.85));
 draw(".s19-st2", 116.7, 0.5, "power2.out");
-tl.fromTo("#s19-w1", { y: 60, opacity: 0, filter: "blur(12px)" }, { ...Z, duration: 0.6, ease: "power3.out" }, at(118.2));
-tl.fromTo("#s19-w2", { y: 60, opacity: 0, filter: "blur(12px)" }, { ...Z, duration: 0.6, ease: "power3.out" }, at(120.1));
+tl.fromTo("#s19-w1", { y: 60, opacity: 0 }, { ...Z, duration: 0.6, ease: "power3.out" }, at(118.2));
+tl.fromTo("#s19-w2", { y: 60, opacity: 0 }, { ...Z, duration: 0.6, ease: "power3.out" }, at(120.1));
 tl.to("#s19-w2", { keyframes: [ { scale: 1.05, duration: 0.1, ease: "power2.out" }, { scale: 1, duration: 0.4, ease: "power2.out" } ], transformOrigin: "0% 50%" }, at(120.75));
 pushOut("#s19-mv", "up");`,
   },
@@ -407,13 +409,15 @@ pushOut("#s19-mv", "up");`,
   {
     id: "s20",
     css: `
-$ #s20-title { left: 150px; top: 96px; }
-$ .s20-card { position: absolute; top: 196px; width: 296px; height: 150px; border-radius: 18px; background: ${C.surface}; transform-origin: 50% 50%; }
-$ .s20-card .in { position: absolute; left: 26px; top: 20px; right: 20px; }
-$ .s20-card .tk { font-size: 24px; color: ${C.cobalt}; margin: 0; }
-$ .s20-card .nm { font-size: 42px; font-weight: 500; letter-spacing: -0.02em; margin: 2px 0 0; }
-$ .s20-card .dl { font-size: 22px; color: ${C.muted}; margin: 6px 0 0; }
-$ .s20-slot { position: absolute; top: 196px; width: 296px; height: 150px; border-radius: 18px; border: 2px dashed ${C.line}; box-sizing: border-box; }
+$ #s20-title { left: ${G20.x0}px; top: ${G20.y - 118}px; font-size: 64px; }
+$ .s20-card { position: absolute; top: ${G20.y}px; width: ${G20.w}px; height: ${G20.h}px; border-radius: 20px; background: ${C.surface}; transform-origin: 50% 50%; }
+$ .s20-card .in { position: absolute; left: 30px; top: 28px; right: 24px; bottom: 26px; }
+$ .s20-card .tk { font-size: 26px; letter-spacing: .04em; color: ${C.cobalt}; margin: 0; }
+$ .s20-card .nm { font-size: 54px; font-weight: 500; letter-spacing: -0.025em; margin: 8px 0 0; line-height: 1.05; }
+$ .s20-card .dl { position: absolute; left: 0; bottom: 0; margin: 0; padding-top: 16px; border-top: 1px solid ${C.line}; width: 100%; display: flex; align-items: baseline; gap: 14px; }
+$ .s20-card .dl b { font-weight: 600; font-size: 84px; line-height: .8; letter-spacing: -0.04em; color: ${C.cobalt}; }
+$ .s20-card .dl span { font-size: 22px; line-height: 1.25; color: ${C.muted}; }
+$ .s20-slot { position: absolute; top: ${G20.y}px; width: ${G20.w}px; height: ${G20.h}px; border-radius: 20px; border: 2px dashed ${C.line}; box-sizing: border-box; }
 $ .s20-dot { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #fff; border: 7px solid ${C.cobalt}; }
 $ .s20-dl { position: absolute; font-size: 22px; color: ${C.cobalt}; white-space: nowrap; }
 $ #s20-big { left: 820px; top: 380px; font-size: 210px; }
@@ -426,8 +430,8 @@ $ .s20-l { font-size: 28px; color: ${C.muted}; width: 480px; line-height: 1.3; }
 <svg class="abs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
   <g transform="translate(120 380) scale(20)"><path id="s20-mp" class="s20-mark" d="${MARK_D}" stroke="${C.cobalt}" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>
-${[0, 1, 2, 3, 4].map((i) => `<div class="s20-slot" style="left:${150 + i * 324}px;"></div>`).join("")}
-${[["BA", "Boeing"], ["NVDA", "Nvidia"], ["TSLA", "Tesla"], ["SMCI", "Supermicro"], ["META", "Meta"]].map(([t, n], i) => `<div class="s20-card" style="left:${150 + i * 324}px;"><div class="in"><p class="mono tk">${t}</p><p class="nm">${n}</p><p class="mono dl">3 deleted</p></div></div>
+${[0, 1, 2, 3, 4].map((i) => `<div class="s20-slot" style="left:${G20.x0 + i * G20.step}px;"></div>`).join("")}
+${[["BA", "Boeing"], ["NVDA", "Nvidia"], ["TSLA", "Tesla"], ["SMCI", "Supermicro"], ["META", "Meta"]].map(([t, n], i) => `<div class="s20-card" style="left:${G20.x0 + i * G20.step}px;"><div class="in"><p class="mono tk">${t}</p><p class="nm">${n}</p><p class="dl"><b>3</b><span class="mono">deleted<br />warnings</span></p></div></div>
 <div class="s20-dot" id="s20-dot${i}"></div><p class="mono s20-dl" id="s20-dl${i}">${t}</p>`).join("\n")}
 <p class="abs h" id="s20-big"><span id="s20-15">15</span><span id="s20-of"><i>/</i>15</span></p>
 <p class="abs" id="s20-bigl">deleted warnings, each confirmed in an earlier SEC filing</p>
@@ -439,7 +443,9 @@ ${[["BA", "Boeing"], ["NVDA", "Nvidia"], ["TSLA", "Tesla"], ["SMCI", "Supermicro
 pushIn("#s20-mv", "up");
 tl.fromTo("#s20-cam", { x: 16, scale: 1.015 }, { x: -16, scale: 1.0, duration: D - 1.6, ease: "none" }, 0.8);
 // title and empty slots ride in with the push, so the frame is composed from its first frame; each card fills its slot on its name
-tl.to(".s20-slot", { opacity: 0, duration: 0.3, ease: "power1.out" }, at(128.75));
+tl.to(".s20-slot", { opacity: 0, duration: 0.3, ease: "power1.out" }, at(128.3));
+// r3: the title steps up to the top-left as the cards fold, making room for the count
+tl.to("#s20-title", { y: ${96 - (G20.y - 118)}, scale: 54 / 64, transformOrigin: "0% 0%", duration: 0.75, ease: "power3.inOut" }, at(128.3));
 // stations on the mark's line, measured once at setup
 const mp = document.getElementById("s20-mp"), ML = mp.getTotalLength();
 const PTS = [0.04, 0.36, 0.56, 0.76, 0.985].map((f) => { const p = mp.getPointAtLength(f * ML); return [120 + p.x * 20, 380 + p.y * 20]; });
@@ -449,24 +455,24 @@ PTS.forEach(([x, y], i) => {
   const l = document.getElementById("s20-dl" + i); l.style.left = (x + LOFF[i][0]) + "px"; l.style.top = (y + LOFF[i][1] - 14) + "px";
 });
 const cards = $$(".s20-card");
-[123.38, 124.14, 125.06, 125.94, 127.54].forEach((t, i) => POP(cards[i], t, { y: 30, opacity: 0, scale: .9, filter: "blur(6px)" }, 0.4, "back.out(1.6)"));
-tl.fromTo(".s20-card .dl", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, stagger: 0.07, ease: "power2.out" }, at(128.05));
+[123.38, 124.14, 125.06, 125.94, 127.54].forEach((t, i) => tl.fromTo(cards[i], { y: 40, opacity: 0, scale: .94 }, { y: 0, opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.6)" }, at(t)));
+tl.fromTo(".s20-card .dl", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, stagger: 0.04, ease: "power2.out" }, at(127.78));
 // fifteen: each card folds into a station on the stroke, and the stroke draws through them
 cards.forEach((c, i) => {
-  const cx = 150 + i * 324 + 148, cy = 196 + 75, t0 = at(128.75) + i * 0.06;
+  const cx = ${G20.x0} + i * ${G20.step} + ${G20.w / 2}, cy = ${G20.y + G20.h / 2}, t0 = at(128.28) + (4 - i) * 0.04;
   tl.to(c.querySelector(".in"), { opacity: 0, duration: 0.18, ease: "power1.in" }, t0);
-  tl.to(c, { x: PTS[i][0] - cx, y: PTS[i][1] - cy, scaleX: 34 / 296, scaleY: 34 / 150, borderRadius: 140, backgroundColor: "${C.cobalt}", duration: 0.75, ease: "power3.inOut" }, t0);
-  tl.set(c, { opacity: 0 }, t0 + 0.75);
-  tl.fromTo("#s20-dot" + i, { opacity: 0 }, { opacity: 1, duration: 0.01 }, t0 + 0.74);
+  tl.to(c, { x: PTS[i][0] - cx, y: PTS[i][1] - cy, scaleX: 34 / ${G20.w}, scaleY: 34 / ${G20.h}, borderRadius: 160, backgroundColor: "${C.cobalt}", duration: 0.55, ease: "power3.inOut" }, t0);
+  tl.set(c, { opacity: 0 }, t0 + 0.55);
+  tl.fromTo("#s20-dot" + i, { opacity: 0 }, { opacity: 1, duration: 0.01 }, t0 + 0.54);
 });
-draw(".s20-mark", 128.95, 1.0, "power2.inOut");
+draw(".s20-mark", 128.6, 1.0, "power2.inOut");
 tl.fromTo(".s20-dl", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.06 }, at(129.9));
-tl.fromTo("#s20-15", { y: 70, opacity: 0, filter: "blur(14px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, at(128.76));
+tl.fromTo("#s20-15", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, at(128.8));
 tl.fromTo("#s20-of", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at(131.0));
 POP("#s20-bigl", 131.8);
-POP("#s20-zero", 136.95, { y: 40, opacity: 0, filter: "blur(10px)" }, 0.55);
+POP("#s20-zero", 136.95, { y: 40, opacity: 0 }, 0.55);
 POP("#s20-zerol", 137.3);
-POP("#s20-cost", 140.3, { y: 40, opacity: 0, filter: "blur(10px)" }, 0.55);
+POP("#s20-cost", 140.3, { y: 40, opacity: 0 }, 0.55);
 POP("#s20-costl", 140.4);
 pushOut("#s20-mv", "down");`,
   },
@@ -527,7 +533,7 @@ const ch = $$("#s21-url span");
 const T = [144.64, 144.72, 144.8, 144.88, 144.96, 145.2, 145.3, 145.4, 145.5, 146.04, 146.28, 146.36, 146.44, 146.52, 146.6, 146.68, 146.84, 147.16, 147.24, 147.32];
 ch.forEach((c, i) => tl.set(c, { opacity: 1 }, at(T[i])));
 draw(".s21-ul", 144.55, 2.85, "power1.inOut");
-POP("#s21-by", 147.9, { y: 14, opacity: 0, filter: "blur(6px)" }, 0.6);
+POP("#s21-by", 147.9, { y: 14, opacity: 0 }, 0.6);
 POP("#s21-fig", 143.6, { y: 10, opacity: 0 }, 0.6);`,
   },
 ];

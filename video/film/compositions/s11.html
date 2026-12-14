@@ -24,7 +24,7 @@
 [data-composition-id="s11"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1020; }
 [data-composition-id="s11"] svg { overflow: visible; }
 
-[data-composition-id="s11"] #s11-z { position: absolute; inset: 0; transform-origin: 50% 30%; }
+[data-composition-id="s11"] #s11-z { position: absolute; inset: 0; transform-origin: 50% 44%; overflow: hidden; background: #fff; }
 [data-composition-id="s11"] #s11-img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 [data-composition-id="s11"] .s11-u { position: absolute; height: 4px; background: #1E3CC8; transform-origin: 0 50%; }
 [data-composition-id="s11"] .s11-e { position: absolute; left: 0; top: 0; width: 1920px; height: 7px; background: #1E3CC8; }
@@ -52,13 +52,13 @@
 
 const at = (t) => Math.max(0, +(t - S).toFixed(3));
 const tl = gsap.timeline({ paused: true });
-const Z = { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, filter: "blur(0px)" };
+const Z = { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 };
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 const IN = (sel, from, o = {}) => tl.fromTo(sel, { ...from }, { ...Z, ...(o.to || {}), duration: o.d ?? 0.8, ease: o.e ?? "power3.out" }, o.t ?? 0);
 const OUT = (sel, to, o = {}) => tl.fromTo(sel, { ...Z, ...(o.from || {}) }, { ...to, duration: o.d ?? 0.8, ease: o.e ?? "power3.in", immediateRender: false }, o.t ?? +(D - 0.8).toFixed(3));
 const DRIFT = (sel, from, to, e = "none") => tl.fromTo(sel, from, { ...to, duration: D, ease: e }, 0);
-const POP = (sel, t, from = { y: 24, opacity: 0, filter: "blur(6px)" }, d = 0.5, e = "power3.out") => tl.fromTo(sel, from, { ...Z, duration: d, ease: e }, at(t));
+const POP = (sel, t, from = { y: 24, opacity: 0 }, d = 0.5, e = "power3.out") => tl.fromTo(sel, from, { ...Z, duration: d, ease: e }, at(t));
 function prep(p) { p.setAttribute("pathLength", "1"); p.style.strokeDasharray = "1 2"; p.style.strokeDashoffset = 1.001; return 1.001; }
 function draw(sel, t, d, e = "power2.inOut", stagger = 0) {
   $$(sel).forEach((p, i) => { const L = prep(p); tl.set(p, { opacity: 0 }, 0); tl.set(p, { opacity: 1 }, at(t) + i * stagger); tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: e }, at(t) + i * stagger); });
@@ -103,10 +103,9 @@ tl.set("#s11-z", { clipPath: "inset(0px 0px 0px 0px)" }, 0.76);
 tl.fromTo("#s11-e1", { y: 440 }, { y: 141, duration: 0.75, ease: "power3.inOut" }, 0);
 tl.fromTo("#s11-e2", { y: 440 }, { y: 1082, duration: 0.75, ease: "power3.inOut" }, 0);
 tl.to("#s11-e1", { opacity: 0, duration: 0.18 }, 0.62);
-tl.fromTo("#s11-z", { scale: 1.0, x: 0, y: 0 }, { keyframes: [
-  { scale: 1.27, x: 250, y: -30, duration: 1.9, ease: "power2.inOut" },
-  { scale: 1.22, x: -320, y: -40, duration: 2.2, ease: "power2.inOut" },
-  { scale: 1.24, x: -340, y: -46, duration: 0.5, ease: "none" } ] }, 0.8);
+// r3: no pan and no crop: the page eases back into a framed window, whole, and holds
+tl.fromTo("#s11-z", { scale: 1, borderRadius: 0, boxShadow: "0 0px 0px 0px rgba(10,16,32,0)" }, { scale: 0.9, borderRadius: 16, boxShadow: "0 40px 80px -40px rgba(10,16,32,.35)", duration: 1.6, ease: "power3.inOut" }, 0.85);
+tl.to("#s11-z", { scale: 0.915, duration: D - 2.45 - 0.8, ease: "none" }, 2.45);
 tl.fromTo(".s11-u", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out", stagger: 0.22 }, at(51.8));
 pushOut("#s11-mv", "up");
           window.__timelines["s11"] = tl;
