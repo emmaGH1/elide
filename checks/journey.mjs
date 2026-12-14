@@ -18,7 +18,10 @@ const PHONE = {
   hasTouch: true,
 };
 
-async function phone(fn, { blockSponsor = false } = {}) {
+const UNAVAILABLE_SSE =
+  'data: {"type":"error","code":"savant_unavailable","message":"Live Savant runs are paused: the API key is out of credit."}\n\n';
+
+async function phone(fn, { blockSponsor = false, sponsorUnavailable = false } = {}) {
   const { chromium } = await import("playwright-core");
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
@@ -29,6 +32,11 @@ async function phone(fn, { blockSponsor = false } = {}) {
     const page = await context.newPage();
     if (blockSponsor) {
       await page.route("**/api/audit**", (r) => r.abort());
+    }
+    if (sponsorUnavailable) {
+      await page.route("**/api/audit**", (r) =>
+        r.fulfill({ status: 200, headers: { "content-type": "text/event-stream" }, body: UNAVAILABLE_SSE })
+      );
     }
     return await fn(page);
   } finally {
@@ -168,5 +176,49 @@ export default {
         return "fail-closed error shown and zero result cards rendered when sponsor blocked";
       },
       { blockSponsor: true }
+    ),
+
+  J4: () =>
+    phone(
+      async (page) => {
+        await page.goto(url, { waitUntil: "networkidle", timeout: 25_000 });
+        await page.locator('[data-elide="app-ready"]').waitFor({ timeout: 15_000 });
+
+        // preset ticker: the saved live run is shown, clearly labelled, never as live
+        await page.locator('[data-elide="ticker-input"]').fill("BA");
+        await page.locator('[data-elide="run-audit"]').click();
+        const banner = page.locator('[data-elide="saved-run-banner"]');
+        await banner.waitFor({ timeout: 20_000 });
+        const bannerText = (await banner.innerText()) || "";
+        if (!/saved from a live savant run/i.test(bannerText)) {
+          throw new Error("saved-run banner does not say it is a saved live Savant run");
+        }
+        const runId = (bannerText.match(/chatcmpl-[\w-]+|resp_[\w-]+/) || [])[0];
+        if (!runId) throw new Error("saved-run banner shows no Savant run ID");
+        if (!/2026/.test(bannerText)) throw new Error("saved-run banner shows no run date");
+        const cards = await page.locator('[data-elide="deleted-risk-card"]').count();
+        if (cards < 1) throw new Error("saved run rendered no deleted-risk-card");
+        const receiptText = (await page.locator('[data-elide="no-rationing-receipt"]').innerText()) || "";
+        if (!/0%\s*trimmed/i.test(receiptText)) throw new Error("saved run receipt missing 0% trimmed");
+        const reportHead = (await page.locator('[data-elide="audit-result"]').innerText()) || "";
+        if (/^\s*live run\b/im.test(reportHead)) throw new Error("saved run is labelled as a live run");
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > window.innerWidth + 2
+        );
+        if (overflow) throw new Error("horizontal overflow on J4 at 390x844");
+
+        // non-preset ticker: honest error, no result
+        await page.goto(url, { waitUntil: "networkidle", timeout: 25_000 });
+        await page.locator('[data-elide="app-ready"]').waitFor({ timeout: 15_000 });
+        await page.locator('[data-elide="ticker-input"]').fill("AAPL");
+        await page.locator('[data-elide="run-audit"]').click();
+        await page.locator('[data-elide="audit-error"]').waitFor({ timeout: 15_000 });
+        const shown = await page.locator('[data-elide="audit-result"]').count();
+        if (shown > 0 && (await page.locator('[data-elide="audit-result"]').first().isVisible())) {
+          throw new Error("AAPL rendered a result while Savant was unavailable");
+        }
+        return `saved BA run ${runId} shown with label and ${cards} card(s); AAPL failed closed`;
+      },
+      { sponsorUnavailable: true }
     ),
 };
