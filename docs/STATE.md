@@ -6,11 +6,11 @@ run: working
 
 ## next action
 
-- Completed 5-ticker SEC EDGAR baseline verification (`evidence/baseline-verification.json`, `CLAIMS.md` held: `15/15` deleted quotes verified in SEC filings / `0/15` in single-filing RAG; `4/4` footnote dollar catches / `0/4` in trimmed Item 1A), populated `scripts/check-live.mjs` (`5 of 5 passed`), added `LICENSE`, captured real product images (`docs/img/`), and wrote product-page `README.md` (all README preflight checks green). Next: write `JUDGES.md` and plan demo film storyboard in `docs/FILM.md` for human `GATE film`, then tick disqualifiers in `docs/BRIEF.md` and prep public repo + `SUBMISSION.md`.
+- Completed 5-ticker SEC EDGAR baseline (`evidence/baseline-verification.json`, `CLAIMS.md` held), `scripts/check-live.mjs` (`5 of 5 passed.`), `README.md` (`902` prose words, all README preflight checks green), and `JUDGES.md` (`✓ judges`). Next: draft demo film storyboard in `docs/FILM.md` and propose `GATE film` to the human, then tick disqualifiers in `docs/BRIEF.md`, push public repo, post on X, and submit entry form (`allow:` gated).
 
 ## later (parked: moves no journey step yet)
 
-- 5-ticker baseline verification (`BA`, `NVDA`, `TSLA`, `SMCI`, `META` vs single-filing RAG & Item-1A-only baselines) completed (`evidence/baseline-verification.json`, `CLAIMS.md` held) and `README.md` product page written; remaining for submission: `JUDGES.md`, demo film storyboard (`docs/FILM.md` + `GATE film`), disqualifiers check, public GitHub push, and X post / form (`allow:` gated).
+- Remaining for submission: demo film storyboard (`docs/FILM.md` + `GATE film`), disqualifiers check in `docs/BRIEF.md`, `SUBMISSION.md`, public GitHub push, and X launch post (`allow:` gated).
 
 ## strategy log
 
