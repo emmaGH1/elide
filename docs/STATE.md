@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- Completed 5-ticker SEC EDGAR baseline (`evidence/baseline-verification.json`, `CLAIMS.md` held), `scripts/check-live.mjs` (`5 of 5 passed.`), `README.md` (`902` prose words, all README preflight checks green), and `JUDGES.md` (`✓ judges`). Next: draft demo film storyboard in `docs/FILM.md` and propose `GATE film` to the human, then tick disqualifiers in `docs/BRIEF.md`, push public repo, post on X, and submit entry form (`allow:` gated).
+- Completed `motionlib.lol` setup (`motion-library` + `launch-storyboard`), captured real live UI plates (`docs/storyboard/ui-plates/`), authored `docs/FILM.md` (90s 9-beat plan, `eleven_v4` word-timestamp VO, adaptive active-word subtitles), and rendered 9 storyboard stills + `docs/storyboard/storyboard-sheet.png`. Proposed `GATE film`; waiting on human approval of storyboard, ElevenLabs v4 API key/voice, and music track before any render.
 
 ## later (parked: moves no journey step yet)
 
@@ -22,7 +22,7 @@ run: working
 
 ## handoff
 
-- working on: freeze deliverables (`JUDGES.md`, `docs/FILM.md` storyboard, `SUBMISSION.md`) · passing deploy: `a4802d6` (`J1`–`J4` green) · verified live checks: `node scripts/check-live.mjs` (`5/5` pass) · don't redo: `README.md` unless adding the final YouTube film link after `GATE film`.
+- working on: waiting on human approval of `GATE film`, ElevenLabs v4 voice/key, and music track (`docs/FILM.md` + `docs/storyboard/`) · passing deploy: `a4802d6` (`J1`–`J4` green) · verified live checks: `node scripts/check-live.mjs` (`5/5` pass) · DO NOT invoke `ffmpeg` or render film until human approves `GATE film`.
 
 ## friction log
 
