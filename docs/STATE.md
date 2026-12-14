@@ -1,5 +1,5 @@
 # state
-> 2026-12-14 15:30Z: the human rejected r3b's first 17 s ("AI slop") and the ~1:22 "Eleven seconds later" payoff. Their own intro is the bar: `/data/home/.t3/userdata/attachments/d8c875d9-…146ba471…mp4` (tactile grain, hard cuts on the beat, redaction bar, ink scribbles, staccato words). A motion child is building r4 (intro 0–17.6 s, carried through to the Elide reveal, plus the payoff at 80.5–93 s). Output: `video/renders/elide-film-review-r4-{1080,720}.mp4`. Next: verify r4, then send it to the human. Fallback if r4 misses: r3b. Freeze is 2026-12-15T04:53Z.
+> 2026-12-14: review copy r4 is ready: `video/renders/elide-film-review-r4-{1080,720}.mp4` (commits 29958cb, f97216b, c47b624). It has the tactile intro from 0 to 22 s that clears into the clean look on "so we built Elide", and the stopwatch payoff at 80–93 s. Fallback: r3b. Next: the human's notes or `approve`, then they upload to YouTube unlisted → README link → push, X post and form, each with `allow:`. Freeze is 2026-12-15T04:53Z.
 
 > progress is not written here. it's measured: `node scripts/status.mjs` (latest board in `evidence/status/latest.json`).
 
