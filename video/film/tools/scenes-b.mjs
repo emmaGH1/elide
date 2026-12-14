@@ -314,27 +314,27 @@ $ #s16-usd .tag { position: absolute; left: 196px; top: 54px; margin: 0; padding
     js: `
 const BX = ${BTN15[0]}, BY = ${BTN15[1]};
 const DC = [${DIAL.cx}, ${DIAL.cy}], DR = ${DIAL.r};
-// poses: the chip beside Ask Savant (80.55), the full dial (82.2–84.3), the side panel (84.3 on)
-const CHIP = { cx: BX + 168, cy: BY, s: 36 / DR };
+// poses: born at Ask Savant inside the flood (82.24), the full dial (82.2–84.3), the side panel (84.3 on).
+// r5 (5b): no small watch or count beside the button before the flood; nothing is shown twice.
+const CHIP = { cx: BX, cy: BY, s: 36 / DR };
 const PAN = { cx: 1575, cy: 222, s: 118 / DR };
 const dialPose = (p) => ({ x: p.cx - DC[0], y: p.cy - DC[1], scale: p.s });
 tl.set(["#s16-flood", "#s16-card", "#s16-sped", "#s16-from", "#s16-tok", "#s16-ptr", "#s16-usd", "#s16-pulse"], { opacity: 0 }, 0);
 tl.set(["#s16-dialw", "#s16-num"], { opacity: 0 }, 0);
-// the chip: a small watch and its count, starting on the press and running in real time through the silence
-tl.set("#s16-dialw", { ...dialPose(CHIP) }, 0);
-tl.set("#s16-num", { x: CHIP.cx + 50 - ${RD.x}, y: CHIP.cy - 20 - ${RD.y}, scale: 40 / 220 }, 0);
-tl.set(["#s16-dialw", "#s16-num"], { opacity: 1 }, at(80.55));
+tl.set("#s16-dialw", { ...dialPose(CHIP), color: "#ffffff" }, 0);
+tl.set("#s16-num", { x: CHIP.cx - ${RD.x}, y: CHIP.cy - 20 - ${RD.y}, scale: 40 / 220, color: "#ffffff" }, 0);
 const v = { t: 0 };
 const num = $("#s16-num"), needle = $("#s16-needle"), sweep = $("#s16-sweep");
 const show = () => { const t = Math.min(10.8, v.t); num.textContent = t.toFixed(1) + " s"; needle.setAttribute("transform", "rotate(" + (t / 12 * 360).toFixed(2) + ")"); sweep.setAttribute("stroke-dasharray", (t / 12).toFixed(4) + " 1"); };
-tl.fromTo(v, { t: 0 }, { t: 1.65, duration: at(82.2) - at(80.55), ease: "none", onUpdate: show }, at(80.55));
-// the flood out of Ask Savant; the watch grows into the dial and fast-forwards to 10.8 s, locked on "later"
+show();
+// the flood out of Ask Savant; the watch is born in it, grows into the dial and counts 0 → 10.8 s, locked on "later"
 tl.set("#s16-flood", { opacity: 1, clipPath: "circle(0px at " + BX + "px " + BY + "px)" }, at(82.2));
 tl.to("#s16-flood", { clipPath: "circle(2300px at " + BX + "px " + BY + "px)", duration: 0.7, ease: "expo.out" }, at(82.2));
 tl.set("#s16-flood", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, at(82.92));
-tl.to("#s16-dialw", { x: 0, y: 0, scale: 1, color: "#ffffff", duration: 0.62, ease: "expo.out" }, at(82.22));
-tl.to("#s16-num", { x: 0, y: 0, scale: 1, color: "#ffffff", duration: 0.62, ease: "expo.out" }, at(82.22));
-tl.fromTo(v, { t: 1.65 }, { t: 10.8, duration: at(84.06) - at(82.24), ease: "power1.in", onUpdate: show, immediateRender: false }, at(82.24));
+tl.to(["#s16-dialw", "#s16-num"], { opacity: 1, duration: 0.12, ease: "none" }, at(82.24));
+tl.to("#s16-dialw", { x: 0, y: 0, scale: 1, duration: 0.62, ease: "expo.out" }, at(82.24));
+tl.to("#s16-num", { x: 0, y: 0, scale: 1, duration: 0.62, ease: "expo.out" }, at(82.24));
+tl.fromTo(v, { t: 0 }, { t: 10.8, duration: at(84.06) - at(82.24), ease: "power1.in", onUpdate: show }, at(82.24));
 tl.fromTo("#s16-sped", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, at(82.5));
 tl.fromTo("#s16-from", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, at(82.62));
 tl.fromTo("#s16-tok", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, at(82.74));
