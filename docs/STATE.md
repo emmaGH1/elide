@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- Completed `motionlib.lol` setup (`motion-library` + `launch-storyboard`), captured real live UI plates (`docs/storyboard/ui-plates/`), authored `docs/FILM.md` (90s 9-beat plan, `eleven_v4` word-timestamp VO, adaptive active-word subtitles), and rendered 9 storyboard stills + `docs/storyboard/storyboard-sheet.png`. Proposed `GATE film`; waiting on human approval of storyboard, ElevenLabs v4 API key/voice, and music track before any render.
+- Film storyboard v4 (one take through the 10-K landscape, 12 overlapping keyframes, SEC-verified Flight 1282 / Note 23 hook) is in `docs/FILM.md` and `docs/storyboard/`. `GATE film` re-proposed: wait for the human's `approve`, plus their music choice (ElevenLabs Music / own track / shortlist) and voice choice (clone / stock). After approval: music, then beat grid, then voice, then subtitles, then the HyperFrames build. Freeze at 2026-12-15T04:53Z.
 
 ## later (parked: moves no journey step yet)
 

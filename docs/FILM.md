@@ -1,119 +1,126 @@
-# Elide launch film: plan v3 (about 2:25)
+# Elide launch film: plan v4, one take (about 2:20)
 
-> Built with `motion-library` (motionlib.lol) from two breakdowns. Reference B is the main inspiration and gives the look and the structure; reference A gives the pacing of one line per beat. This is the length the judges need: the contest rules set no limit, and our demo playbook aims for 90–180 s because judges decide in the first two minutes. Nothing is rendered until the human approves this plan at `GATE film`.
+> Built with `motion-library` (motionlib.lol). Reference B gives the structure (Problem → Use case → Benefits → Outro) and the frameless, one-accent look. The article's rule comes first: lock the sound, then cut the picture to it. v4 answers the review of v3: the hook was weak, the camera stopped, keyframes didn't overlap, and text arrived as paragraphs. Nothing is rendered until the human approves at `GATE film`.
+>
+> Board: `docs/storyboard/storyboard-sheet.png` (12 keyframes plus the camera path). Stills: `docs/storyboard/stills/frame-01..12.png`. Source: `docs/storyboard/storyboard.html`.
 
-## Why 2:25 and not 45 s
+## The four rules this cut follows
 
-Ref B is a 36 s ad for a product people already know. Our film has to do three jobs:
+1. **The camera moves from the first frame to the last.** One continuous take: no cuts, no holds. Even the payoff's "breath" is a slow creep, and the last frame is still drifting.
+2. **Keyframes overlap.** Every seam is a move of at least 20 frames where the outgoing and incoming pictures are on screen together, for example:
+   - through the stroke's loop;
+   - the 0 sinking into the ground while BA types;
+   - the pill whipping over the lens;
+   - a whip along a layer;
+   - a flood from a line of text;
+   - drop and rise.
 
-1. Make someone want it. This is the Most Viral post.
-2. Prove it works live. This is the Grand Prize and Document Intelligence judging.
-3. Show it against a baseline.
+   The stills are drawn mid-move on purpose.
+3. **No paragraphs.** On screen: 1–4 words at a time, one word or phrase per beat, arriving at different depths and passing the lens. Real filing text is only ever the ground or texture, except the two sentences the story is about.
+4. **Premium transitions.** Each transition is made from something already in the scene: the stroke, the 0, the pill, the strata, the flood, the receipt's torn edge. Motion blur and depth of field are on throughout. There are no wipes, fades or slides.
 
-The first 20 s still work as a hook on their own for anyone who scrolls away. The rest is the proof the judges score.
+## One world
 
-## What the references taught us (measured)
+Everything happens in the world from the site's hero: **a cobalt sky over a landscape made of 10-K words**.
+- **Above the ground** is the surface of the filing, what a reader sees.
+- **Below the ground** are the five annual reports, stacked like strata: newest (FY2025) on top, FY2021 at the bottom.
+- **A deleted warning** is a line that runs through the old layers and stops before the top one.
+- **The footnotes** are at the far end of the top layer.
 
-| | Ref B (main) | Ref A |
-|---|---|---|
-| Length | 36 s film | 70.6 s |
-| Structure | Problem 7 s → Use case 20 s → Benefits 4 s → Outro 5 s | Intro → features one by one → card → logo |
-| Grounds | Soft gradient with a faint dot grid, then a dark dotted ground for the product | White, black and orange, alternating |
-| UI | Pieces float on the ground with no frame, window chrome or border, cropped big | Cards and chips float on the ground |
-| Type | A huge blurred word opens it; one short sentence with an inline icon; the logo types itself in | One short line per beat, inline chips |
-| Cuts and sound | 6 of 7 cuts land on an audio hit (86% vs 34% chance): **cut to the music** | 108 BPM bed |
-| Accent | One colour (lime) | One colour (orange) |
+The camera skims the surface, dives through the struck line into the strata, travels along them to Note 23, comes back up, and pulls out to the site's own hero shot. The camera path is drawn on the sheet.
 
-**Rules we take from this:**
-- No frames, borders or capsules around anything.
-- One accent colour: Elide cobalt.
-- One idea per beat.
-- Sound is chosen first, and every cut and hero action lands on the beat grid.
-- Real app footage, cropped tight to the piece that matters, floating on the ground.
+## The hook (new, and SEC-verified)
 
-## Order of work (sound first)
+**What's on screen**
+- The real Boeing FY2024 risk-factor sentence: *"Multiple legal actions were initiated as a result of the January 5, 2024, Alaska Airlines Flight 1282 accident."*
+- It is struck on the first downbeat, with "Boeing / deleted / this." flying past the lens one word per beat.
 
-1. **Music first.** Pick the track, measure its tempo with `beat_grid.py`, and author every scene in whole bars.
-2. **Voice.** ElevenLabs `eleven_v4`, generated one line at a time so each line starts on a downbeat.
-3. **Subtitles from ElevenLabs.** Word timing comes from ElevenLabs' timestamps.
-4. **Picture.**
-   - The real app at `elide-sec.vercel.app` is recorded with Playwright at 4K: a real BA run and the real fail-closed state.
-   - The pieces are cropped from that recording; motion graphics are built in HTML with the app's fonts.
-   - It is all assembled in HyperFrames.
-   - Any speed-up is labelled on screen, for example "40 s run, shown 4x".
+**Voiceover:** "In January, Boeing deleted this warning. The lawsuits behind it are still pending."
 
-## Structure (about 2:25, at about 105 BPM; the final grid comes from the chosen track)
+**Why this is true**
+- The sentence is in the FY2024 10-K and absent from the FY2025 10-K (filed 2026-01-30, accession `0001628280-26-004357`). `evidence/baseline-verification.json` confirms it as an exact quote, absent from the latest filing.
+- The FY2025 10-K, **Note 23, Legal Proceedings, p. 114**, still says: *"Multiple investigations and legal actions, including securities lawsuits, were also initiated as a result of the January 2024 737-9 door plug accident. Given the status of these legal actions and investigations, we cannot reasonably estimate a range of loss…"* (read from sec.gov on 2026-12-14).
+- The Item 1A section still mentions the door plug accident in a production context. What was deleted is the specific legal-actions warning. The film says "this warning" and shows that exact sentence.
 
-| Part | Time | Job | Ground |
-|---|---|---|---|
-| Problem | 0:00–0:20 | The hook, plus why search tools miss deletions | White, faint grain |
-| Use case | 0:20–1:35 | The live Boeing run, start to payoff | Ink with a dot grid; floods to cobalt at the payoff |
-| The turn | 1:35–1:50 | What happens when Savant can't finish | Ink |
-| Benefits | 1:50–2:12 | The baseline across five companies | White |
-| Outro | 2:12–2:25 | The link to try | White, logo |
+**Changed from v3**
+- v3's "$15,229M in footnotes" came from one run and is not in the saved BA run or the SEC check. It is dropped.
+- Note 23's $244M fine and $445M fund belong to the 2018–19 MAX accidents, not to Flight 1282. The film does not tie them to the door plug, even though one Savant run's summary did.
 
-## Beats
+## Beats (time is approximate; the final grid comes from the track)
 
-| # | Time | What you see (no frames; pieces float on the ground) | Voice |
-|---|---|---|---|
-| P1 | 0:00–0:04 | **Hook.** A Boeing risk-factor sentence fills the frame in Spectral. The delete mark (the Elide logo stroke) winds back, then strikes through it in one move. Pen swish into a low thump. | (music and the strike only) |
-| P2 | 0:04–0:10 | The struck sentence shrinks into a line of type as an inline glyph. | "Companies rarely lie in their annual reports. They just stop saying things." |
-| P3 | 0:10–0:15 | The struck sentence sinks down the page into a footnote table, where a dollar figure stays lit. This sets up the payoff. | "A warning vanishes from page one. The money behind it often doesn't." |
-| P4 | 0:15–0:20 | A search box over the latest 10-K, searching the deleted sentence: **0 results**. The delete stroke then writes **Elide**. | "Search the latest filing and you'll never find what was removed." |
-| U1 | 0:20–0:27 | Real app: the ticker pill alone, big. "BA" types in with real keys, and the cursor clicks **Run the audit** on the downbeat. | "So Elide reads all of them. Type any US ticker." |
-| U2 | 0:27–0:40 | Five real filings (FY2021–FY2025, SEC EDGAR) pour into one point. The count runs to **423,050 tokens**, then **0% trimmed** lands. | "Elide pulls the last five annual reports from the SEC, every page and every footnote, and gives them all to SubQ Savant in one call. Four hundred thousand tokens. Nothing trimmed. Nothing chunked." |
-| U3 | 0:40–0:48 | The real progress lines from the run drift up, with the real timer. Labelled "48 s run, shown faster". | "Savant reads it all at once, every year's risks against every footnote." |
-| U4 | 0:48–1:00 | Real result headline: "Boeing quietly dropped 3 risk warnings." Then the customer-financing card, cropped big: the quote in Spectral, struck through. "Last printed FY2024. Gone in FY2025." | "Boeing dropped three warnings. This one was printed every year through 2024, then gone in January." |
-| U5 | 1:00–1:14 | **Payoff.** 0.4 s of silence. The ground floods cobalt and the footnote rises from where P3 left it: Note 15, **$15,229M** in financing commitments, then **$11,904M** of it to customers below investment grade. | "But the exposure is still there, in the footnotes. Fifteen billion dollars in financing commitments, twelve billion of it to customers below investment grade." |
-| U6 | 1:14–1:24 | A warning that only moved gets the real **"Moved, not deleted"** label and slides aside. | "And when a warning only moved, Elide says so instead of crying wolf." |
-| U7 | 1:24–1:35 | The real receipt, two numbers: **$0.04** on Savant against **$1.10** on Claude Haiku 5.5 for the same tokens. Then a follow-up question answered from the same read. | "The whole read cost four cents. Follow-up questions reuse it, for almost nothing." |
-| T1 | 1:35–1:50 | **The turn.** The real fail-closed state: Savant blocked, "The audit stopped. Nothing was shown." Zero result cards. | "And if Savant can't finish, Elide shows you nothing rather than a guess." |
-| B1 | 1:50–2:02 | White. A loose wall of real results from BA, NVDA, TSLA, SMCI and META: headlines and struck quotes floating. The counts land: **15 of 15** deleted quotes found in earlier SEC filings; **0 of 15** findable in the latest filing alone. | "Across five companies: fifteen deleted warnings, every one confirmed in the SEC record. A search of the latest filing finds none of them." |
-| B2 | 2:02–2:12 | Two numbers: **25 filings, 2.3 million tokens, $0.16** on Savant, against **$4.82–$7.16** on dense models. | "All five audits together cost sixteen cents." |
-| O1 | 2:12–2:25 | The delete stroke draws the Elide mark, then the wordmark, then **elide-sec.vercel.app** and "Built on SubQ Savant". Held. | "Elide. Read everything. Try any ticker at elide-sec dot vercel dot app." |
+| # | Time | Camera move | What you see | Seam out (overlap) |
+|---|---|---|---|---|
+| F1 | 0:00 | **Hook.** Skims forward low over the 10-K ground, already moving on frame 1, slight roll | The FY2024 sentence lifts off the ground; the stroke strikes it on the first downbeat (wind-up, strike, overshoot, settle). *Boeing / deleted / this.* | The stroke's loop swings at the lens; the camera goes through it (24f) |
+| F2 | 0:06 | Cranes up and spirals out through the loop | The gap the sentence left in the ground. *Still pending.* | The loop wipes off top left as the search pill drops in (20f) |
+| F3 | 0:12 | Tilts up, slow push | A search of the FY2025 10-K for "Alaska Airlines Flight 1282": the **0** lands on the beat and squashes. *0 results* | The 0 sinks into the ground; the query clears and BA types into the same pill |
+| F4 | 0:20 | Orbits 15° round the pill | The real app input: BA, then **Run the audit** clicks on the downbeat. *Any US ticker.* | The pill whips over the lens as the camera dives |
+| F5 | 0:27 | **Dive:** the struck line opens into a slit and the camera falls through | Five real filings below as strata, newest on top. The token count starts and stays pinned to the camera | Layers pass the lens |
+| F6 | 0:36 | Descends through the strata | **423,050** lands with overshoot. *0% trimmed · 1 call to SubQ Savant* | Settles level with FY2024; the count slides off as the headline arrives |
+| F7 | 0:46 | Slow truck right along the layers | The sentence printed in FY2024 and gone from FY2025, where it is struck. *Boeing quietly dropped / 3 risk warnings.* | Whips along FY2025 to the back of the filing |
+| F8 | 0:58 | **Payoff.** The whip slows to a creep; 0.5 s of real silence | The twin sentence in **Note 23, p. 114** lights amber. Cobalt floods out from it on the biggest hit. *Still in Note 23.* | Tilts down out of the flood |
+| F9 | 1:12 | Tilts down, following the paper | A moved warning slides aside, labelled *Moved, not deleted*. The real receipt prints: **$0.045** against **$1.12** (estimated) on Claude Haiku 5.5. *4.5 cents.* | Past the receipt's torn edge into the dark (20f) |
+| F10 | 1:24 | **The turn.** Dollies through ink | The real fail-closed state: Savant blocked, nothing shown, and the stroke draws back. *Nothing shown. / Not a guess.* | Drop and rise: the ink falls away as the camera climbs to the sky |
+| F11 | 1:38 | Rises to a high top-down crane | The 15 real struck lines from BA, NVDA, TSLA, SMCI and META on the ground. *15/15* found in earlier SEC filings, then *0/15* by searching the latest filing, then *$0.16* for all five against *$4.82–$7.16* on dense models | The strikes lift off the ground and fly up |
+| F12 | 2:06 | Long pull back to the site's own hero shot | The strikes become the dele mark; **Elide** types; **elide-sec.vercel.app** and "Built on SubQ Savant" hold for two bars. Still drifting on the last frame | End |
 
-Every number is from a real live run (`evidence/runs/*.json`) or the SEC check (`evidence/baseline-verification.json`).
+## Voice script (about 180 words, eleven_v4, one line per take so each starts on a downbeat)
 
-## Script (about 230 words, about 1:40 of speech in 2:25, with room for music and silence)
+> In January, Boeing deleted this warning.
+> The lawsuits behind it are still pending.
+> Search this year's filing, and you get nothing. You can't search for what's gone.
+> Elide reads every year at once. Type any US ticker.
+> Five annual reports from the SEC. Every page, every footnote.
+> One call to SubQ Savant. Four hundred twenty-three thousand tokens. Nothing trimmed.
+> Boeing quietly dropped three warnings. This one was printed through 2024. Gone in January.
+> *(silence)* But Savant read the back of the filing too. Note 23: the lawsuits are still pending. In Boeing's words, it "cannot reasonably estimate a range of loss."
+> When a warning only moved, Elide says so. The whole read cost four and a half cents. The same tokens on Claude Haiku: over a dollar.
+> And if Savant can't finish, you get nothing. Not a guess.
+> Five companies. Fifteen deleted warnings, every one confirmed in the SEC record. Search the latest filings, and you find none of them. All five audits: sixteen cents.
+> Elide. Read everything. elide-sec dot vercel dot app.
 
-> Companies rarely lie in their annual reports. They just stop saying things.
-> A warning vanishes from page one. The money behind it often doesn't.
-> Search the latest filing and you'll never find what was removed.
-> So Elide reads all of them. Type any US ticker.
-> Elide pulls the last five annual reports from the SEC, every page and every footnote, and gives them all to SubQ Savant in one call. Four hundred thousand tokens. Nothing trimmed. Nothing chunked.
-> Savant reads it all at once, every year's risks against every footnote.
-> Boeing dropped three warnings. This one was printed every year through 2024, then gone in January.
-> But the exposure is still there, in the footnotes. Fifteen billion dollars in financing commitments, twelve billion of it to customers below investment grade.
-> And when a warning only moved, Elide says so instead of crying wolf.
-> The whole read cost four cents. Follow-up questions reuse it, for almost nothing.
-> And if Savant can't finish, Elide shows you nothing rather than a guess.
-> Across five companies: fifteen deleted warnings, every one confirmed in the SEC record. A search of the latest filing finds none of them.
-> All five audits together cost sixteen cents.
-> Elide. Read everything. Try any ticker at elide-sec dot vercel dot app.
+## Where every number comes from
+
+- **423,050 tokens, 0% trimmed, 1 call; $0.045 cold against a $1.12 Haiku estimate:** the live J2 run in `evidence/status/J2-savant-live.json`. The film's run is recorded fresh, and the receipt shown is that run's own.
+- **3 deleted warnings, including Flight 1282:** the saved live run `chatcmpl-mxmbnzd0_wykliv` from Dec 13 (`public/saved-runs/BA.json`, `evidence/runs/BA-2026-12-13.json`). Findings vary between runs, so the film labels whichever run it shows, with its date and run ID.
+- **15/15, 0/15, $0.1609, $4.82–$7.16:** `evidence/baseline-verification.json`.
+- **Any speed-up** is labelled on screen, for example "61 s run, shown 6×".
 
 ## Subtitles
 
-- **Timing:** from ElevenLabs' word timestamps. The SRT is also uploaded to X as the caption track.
-- **Look: no box, pill or capsule.** Mona Sans 600, 44 px at 1080p, centred at 84% of frame height, 3–5 words per line, one line at a time.
-- **Active word:**
-  - On white: words not yet said are ink at 35%, said words are full ink, and the word being said turns cobalt.
-  - On ink or cobalt: the same in white, with the active word fully white plus a 2 px light-cobalt underline.
-- Lines change on phrase breaks and never overlap a moving element.
+- **Timing:** ElevenLabs word timestamps. The same SRT is uploaded to X.
+- **Look:** no box. Mona Sans 600, 42 px, centred at 90% of frame height, 3–6 words per line.
+- **Colours:**
+  - On a light ground: words not yet said are ink at 34%, said words are ink, and the active word is cobalt.
+  - On cobalt or ink: the same in white, and the active word gets a light-cobalt underline.
+- **Kinetic words** are the 1–4 key words of the line, placed in the scene. They never repeat the whole subtitle.
 
-## Sound
+## Sound (locked before any picture)
 
-- **Music:** chosen first. About −15 LUFS, peak −1.5 dBTP, ducked about 45% under typing and the voice.
-- **Effects:** a real recording for each visible cause: key presses (varied takes), a click, the pen strike. Low thumps on three hero hits only (P1 strike, U5 payoff, O1 lock), with one real silence before U5.
+- **Music** is picked first. Its tempo grid sets every move: each seam lands on a downbeat.
+- **Mix:** about −15 LUFS, −1.5 dBTP, ducked under the voice.
+- **Hero hits on real sound (4):**
+  - F1 strike: pen swish into a low thump;
+  - F3, the 0 landing;
+  - F8 flood, after 0.5 s of true silence;
+  - F12 mark lock.
+- **Foley** for each visible cause: keys for BA, the click, paper for the strata, the receipt printer.
 
-## X post
+## Build (after approval)
 
-The full 2:25 goes in the post; X Premium allows it. The first 20 s stand alone as the hook. The cold test (a fresh viewer, muted) runs on U4–U5 before the human sees the cut.
+1. Music, then the beat grid.
+2. Voice line by line, then the timestamps and subtitles.
+3. Record the real app with Playwright at 4K: a live BA run and the fail-closed state.
+4. Build the world in HyperFrames:
+   - Three.js for the ground and the strata, with real 10-K text as textures;
+   - GSAP for the camera on one timeline;
+   - real app pieces composited into the sky.
+5. A cold test with someone who hasn't seen it, on mute, over F1–F8.
 
 ## Decisions needed from the human
 
-1. **Approve this structure and script** (gate below).
+1. **Approve this board** (`GATE film`).
 2. **Music:**
-   - (a) Generate a 2:30 track with ElevenLabs Music on your Creator plan (credits, not money).
-   - (b) Send a track you like.
-   - (c) I shortlist two or three royalty-free tracks for you to hear.
+   - (a) generate a 2:30 track with ElevenLabs Music on your Creator plan (credits, not money);
+   - (b) send a track you like;
+   - (c) I shortlist 2–3 royalty-free tracks.
 3. **Voice:** your cloned voice, or a stock ElevenLabs narrator (I'll send 2–3 short samples).
