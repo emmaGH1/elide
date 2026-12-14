@@ -21,6 +21,13 @@ const SFX = {
   printer: [2.0, "small thermal receipt printer printing a short receipt and stopping"],
   "card-spin": [0.8, "quick playing card flick and spin whoosh, light and crisp"],
   ticks: [3.0, "fast soft digital counter ticking up, rapid UI ticks, clean"],
+  // r5 intro (Ctrl+F screen recording): dry, close, no whooshes or slams
+  "key-run": [1.0, "eight quick light keystrokes on a modern laptop keyboard, close mic, dry, clean, no room, then silence"],
+  "key-enter": [0.5, "one single dry enter key press on a modern laptop keyboard, close mic, short"],
+  "paper-slap": [0.5, "a paper sticker pressed flat onto a sheet of paper on a desk, one soft dry slap, short"],
+  marker: [0.6, "one short soft felt highlighter marker stroke squeaking across paper"],
+  tick: [0.5, "a single tiny soft dry click tick, like a mechanical pencil click"],
+  tear: [0.8, "a short quiet tear of one sheet of paper, clean and soft"],
 };
 const want = process.argv[2] ? process.argv[2].split(",") : Object.keys(SFX);
 

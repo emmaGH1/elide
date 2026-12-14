@@ -9,8 +9,9 @@ export const C = {
 export const SLOTS = {
   world: [0, 152],
   // r2 opening: s01–s10 rebuilt inside 0–50.4 s (see REVIEW.md, "r2").
-  // r4: the analog intro (tools/scenes-intro.mjs) cuts hard between its scenes, so s01–s03 do not overlap.
-  s01: [0.0, 6.34], s02: [6.34, 13.63], s03: [13.63, 22.8], s04: [22.0, 25.6],
+  // r5: the Ctrl+F intro (tools/scenes-intro.mjs): s01 A1–A4, s02 A5–A6, s03 A7 + the paper split. Each hands off on an
+  // identical browser frame, so the 0.05 s overlaps never show two layouts.
+  s01: [0.0, 11.45], s02: [11.4, 17.45], s03: [17.4, 22.8], s04: [22.0, 25.6],
   s05: [24.8, 28.6], s06: [27.8, 33.9], s07: [33.1, 37.0], s08: [36.2, 40.6],
   s09: [39.8, 48.0], s10: [47.2, 50.4], s11: [49.6, 55.0], s12: [54.2, 60.6],
   s13: [59.8, 64.2], s14: [63.4, 70.6], s15: [69.8, 82.9], s16: [80.4, 93.0],
@@ -121,7 +122,7 @@ ${js}
 ${async ? `          if (window.__hfForceTimelineRebind) window.__hfForceTimelineRebind();` : ""}
           };
 ${async ? `          // word flights are measured from the laid-out text, so the build waits for the fonts.
-          Promise.all([document.fonts.load('300 34px "Spectral"'), document.fonts.load('600 40px "Mona Sans"'), document.fonts.load('400 20px "IBM Plex Mono"'), document.fonts.load('700 40px "Caveat"')]).then(build, build);` : `          build();`}
+          Promise.all([document.fonts.load('300 34px "Spectral"'), document.fonts.load('400 30px "Spectral"'), document.fonts.load('600 40px "Mona Sans"'), document.fonts.load('400 20px "IBM Plex Mono"'), document.fonts.load('700 40px "Caveat"')]).then(build, build);` : `          build();`}
         })();
       </script>
     </template>

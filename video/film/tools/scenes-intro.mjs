@@ -1,360 +1,406 @@
-// r4 intro, 0–22.8 s: the problem is analog. Paper with grain, a saturated card, hard cuts on the bed's beat grid,
-// a redaction bar, pen loops, brush strokes, cut-out objects, staccato words with a cursor. At "so we built Elide"
-// (22.0) the torn-out paragraph's hole opens into the clean cobalt of the product world, and s04 takes the line.
-// Truth: the FY2024 risk sentence and the FY2025 Note 23 sentence are verbatim; filing dates are the filings' own.
+// r5 intro, 0–22.8 s: concept A, "Ctrl+F" (video/storyboard/r5/STORYBOARD.md §1, approved), then the paper split (§2).
+// A screen recording on the real SEC filings: the find bar gets "Flight 1282" 1/3 in the FY2024 10-K and 0/0 in the
+// FY2025 10-K on "dropped"; the two filings side by side; the kept airliner as a die-cut sticker; "door plug" lands 9/9
+// in Note 23 on "away"; a punch-in on Note 23; then the browser chrome falls away and the bare FY2025 page splits open
+// where the paragraph was taken out (the r2 motion, on sky, no cover). On "so" (22.0) the halves leave, cobalt opens
+// behind them, and the line is handed to s04 (LINE0) to become the Elide mark.
+//   s01 0–11.45   A1–A4 (find 1/3 → 0/0 punch → two windows on cobalt → the sticker)
+//   s02 11.4–17.45 A5–A6 (door plug 9/9 → Note 23 punch-in → back to Item 1A)
+//   s03 17.4–22.8 A7 + S1–S4 (chrome falls away → reading rule → hairline → split → hand-off)
+// Each hand-off is pixel-identical: the next scene starts on the same browser, built by the same functions.
+// Truth: every sentence on a page is the filing's own text (excerpts marked with an ellipsis); the URLs, accession
+// numbers, filing dates and find counts are the ones checked in STORYBOARD.md (sec.gov, 2026-12-14).
 import { C } from "./lib.mjs";
-import { penLoop, penLine, brush, dryBrush, PAPER_FIBRE, PAPER_BLOTCH, HASH_JS } from "./analog.mjs";
 import { readFileSync } from "fs";
 
 const TXT = JSON.parse(readFileSync(new URL("../../../docs/storyboard/text.js", import.meta.url), "utf8").replace(/^window\.TXT=/, "").replace(/;\s*$/, ""));
 const RISK = TXT.risk.replace(/[<>&]/g, " ");
 
-// the analog palette
-export const A4 = { paper: "#E7E3DA", ink: "#16130F", dark: "#13110F", amber: "#EFB443", crimson: "#B91C1C", pen: "#C2261F", cobalt: C.cobalt };
-// grounds by time (for caption styles and the flash budget). Cuts sit on the bed's 8th-note grid (106–108 BPM, beat 0.557 s).
-export const GROUNDS = [
-  [0, 1.883, "amber"], [1.883, 6.34, "paper"], [6.34, 10.24, "dark"], [10.24, 11.378, "crimson"],
-  [11.378, 11.657, "dark"], [11.657, 12.214, "crimson"], [12.214, 12.49, "dark"], [12.49, 13.63, "crimson"],
-  [13.63, 19.876, "paper"], [19.876, 20.434, "dark"], [20.434, 22.1, "paper"],
-];
+// r5 palette (STORYBOARD.md): cobalt field, white and sky grounds, navy text, one accent
+const P = { cobalt: "#1E3CC8", white: "#FFFFFF", sky: "#EEF3FF", navy: "#0A1A5C", line: "#C9D5FF", acc: "#FF6B1A", tint: "#FFD8BF" };
+// kept for the caption builder (another lane rewrites it): light grounds → "paper", the cobalt two-window shot → "dark"
+export const A4 = { paper: P.sky, ink: P.navy, dark: P.cobalt, amber: P.tint, crimson: P.cobalt, pen: P.acc, cobalt: C.cobalt };
+export const GROUNDS = [[0, 3.4, "paper"], [3.4, 6.34, "dark"], [6.34, 22.0, "paper"]];
 
-const SENT24 = "Multiple legal actions were initiated as a result of the January 5, 2024, Alaska Airlines Flight 1282 accident.";
-const NOTE23 = "“Multiple investigations and legal actions, including securities lawsuits, were also initiated as a result of the January 2024 737-9 door plug accident.”";
-
-// the latest report's page (s03) and the hairline where the paragraph is torn out: same geometry as r3, so s04's
-// line (LINE0) starts exactly where this one ends
-const P3 = { x: 660, y: 125, w: 600, h: 740, scar: 380 };
-const HOLE = { l: P3.x + 30, r: P3.x + P3.w - 30, t: P3.y + P3.scar - 34, b: P3.y + P3.scar + 34 };
-const LINE0 = { x1: P3.x + 30, x2: P3.x + P3.w - 30, y: P3.y + P3.scar - 1.5 };
-
-const GROUND_CSS = `
-$ .sh { position: absolute; inset: 0; overflow: hidden; }
-$ .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-$ .paper { box-shadow: 0 0 0 60px ${A4.paper}; background-color: ${A4.paper}; background-image: url("${PAPER_FIBRE}"), url("${PAPER_BLOTCH}"); background-size: 480px 480px, 1920px 1080px; }
-$ .amber { box-shadow: 0 0 0 60px ${A4.amber}; background-color: ${A4.amber}; background-image: url("${PAPER_FIBRE}"), url("${PAPER_BLOTCH}"); background-size: 480px 480px, 1920px 1080px; }
-$ .crimson { box-shadow: 0 0 0 60px ${A4.crimson}; background-color: ${A4.crimson}; background-image: url("${PAPER_FIBRE}"), radial-gradient(ellipse 1300px 800px at 50% 45%, rgba(255,90,60,.18), rgba(0,0,0,0) 70%); background-size: 480px 480px, 100% 100%; }
-$ .dark { box-shadow: 0 0 0 60px ${A4.dark}; background-color: ${A4.dark}; background-image: radial-gradient(ellipse 1400px 900px at 50% 50%, #1D1A17, ${A4.dark} 70%); }
-$ .tag { font-family: "IBM Plex Mono", monospace; font-size: 20px; letter-spacing: .14em; color: rgba(22,19,15,.62); white-space: nowrap; }
-$ .tag.w { color: rgba(255,248,236,.86); }
-$ .cur { display: inline-block; width: .085em; height: .78em; margin-left: .12em; background: currentColor; vertical-align: -0.04em; }
-$ .hand { font-family: "Caveat", cursive; font-weight: 700; color: ${A4.pen}; white-space: nowrap; }
-$ .pen { fill: none; stroke: ${A4.pen}; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-$ .ink { fill: none; stroke: ${A4.ink}; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-$ .brk { position: absolute; width: 34px; height: 34px; border-color: ${A4.ink}; border-style: solid; border-width: 0; }
-$ .obj { position: absolute; }
-$ .obj svg { width: 100%; height: 100%; display: block; }`;
-
-// a rough filter for pen and ink (static turbulence, fixed seed)
-const ROUGH = (id) => `<filter id="${id}" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>`;
-
-// cut-out objects with ink outlines (drawn for this film)
-const O = 'stroke="#16130F" stroke-width="5" stroke-linejoin="round"';
-const OBJ = {
-  gavel: `<svg viewBox="0 0 160 160"><g transform="rotate(-38 80 80)"><rect x="66" y="78" width="16" height="76" rx="7" fill="#C98A47" ${O}/><rect x="20" y="40" width="108" height="46" rx="11" fill="#8A4B22" ${O}/><rect x="34" y="40" width="12" height="46" fill="#E3A64E" ${O}/><rect x="102" y="40" width="12" height="46" fill="#E3A64E" ${O}/></g></svg>`,
-  doc: `<svg viewBox="0 0 160 160"><path d="M38 14 H100 L128 42 V146 H38 Z" fill="#F8F4EA" ${O}/><path d="M100 14 V42 H128" fill="#DCD3C0" ${O}/><path d="M54 66 H112 M54 84 H112 M54 102 H112 M54 120 H90" stroke="#16130F" stroke-width="5" stroke-linecap="round" opacity=".45"/><circle cx="108" cy="122" r="13" fill="#B91C1C" ${O}/></svg>`,
-  coin: `<svg viewBox="0 0 160 160"><circle cx="80" cy="84" r="58" fill="#A86E14" ${O}/><circle cx="80" cy="76" r="58" fill="#F2B84B" ${O}/><circle cx="80" cy="76" r="42" fill="none" stroke="#B8801E" stroke-width="5"/><text x="80" y="99" text-anchor="middle" font-family="Mona Sans" font-weight="800" font-size="64" fill="#8A5A12">$</text></svg>`,
-  stamp: `<svg viewBox="0 0 160 160"><circle cx="80" cy="30" r="20" fill="#B91C1C" ${O}/><rect x="69" y="46" width="22" height="40" fill="#8E1515" ${O}/><rect x="30" y="84" width="100" height="30" rx="7" fill="#B91C1C" ${O}/><rect x="26" y="114" width="108" height="14" rx="3" fill="#16130F"/></svg>`,
+// ---------- the filings' text (verbatim; checked against sec.gov in STORYBOARD.md) ----------
+const S24 = "Multiple legal actions were initiated as a result of the January 5, 2024, Alaska Airlines Flight 1282 accident.";
+const PRE24 = "Under U.S. government regulations, a company, or one or more of its operating divisions or subdivisions, can also be suspended or debarred from government contracts, have certain of its production certificates suspended or revoked, or lose its export privileges, based on the results of investigations. In light of the Court’s ruling, Boeing and the Department are currently engaged in discussions regarding potential resolution of this matter.";
+const POST24 = "We are also subject to multiple governmental and regulatory investigations and inquiries relating to the Alaska Airlines Flight 1282 accident and our commercial airplanes business.";
+const IA25 = "On May 29, 2025, Boeing and the Department of Justice (the Department) entered into a non-prosecution agreement (the Agreement) to resolve the Department’s determination that Boeing did not fulfill its obligations under the January 2021 deferred prosecution agreement relating to the October 2018 Lion Air flight 610 accident and the March 2019 Ethiopian Airlines flight 302 accident (the MAX accidents).";
+const IB25 = "The Agreement requires, among other things, Boeing to pay… We are subject to the risks of doing business in countries outside the United States, which could impair our ability to sell our products and services and adversely affect our results of operations.";
+const N23PRE = "In addition, securities lawsuits are pending, including a motion for class certification on a federal securities class action before the U.S. District Court for the Northern District of Illinois.";
+const N23A = "Multiple investigations and legal actions, including securities lawsuits, were also initiated as a result of the January 2024 737-9 ";
+const N23B = " accident.";
+const N23POST = "Given the status of these legal actions and investigations, we cannot reasonably estimate a range of loss…";
+const URLS = {
+  24: ["sec.gov/Archives/edgar/data/12927/", "000001292725000015/ba-20241231.htm"],
+  25: ["sec.gov/Archives/edgar/data/12927/", "000162828026004357/ba-20251231.htm"],
 };
+const TAB = { 24: "ba-20241231.htm · FY2024 10-K", 25: "ba-20251231.htm · FY2025 10-K" };
 
-// a generic narrow-body airliner in profile (no livery, no damage); the door-plug position is the lit panel aft of the wing
-const PLANE = `<svg viewBox="0 0 1000 260" width="1150" height="299">
+// ---------- geometry (frame px) ----------
+const WIN = { x: 60, y: 36, w: 1800, h: 980 };   // the big browser window; the viewport starts under a 112 px bar
+const BAR = 112;
+const COL = 1040;                                 // the filing's text column, centred like an EDGAR page
+const DOC_TOP = 114;                              // first line of text, viewport px (clear of the find bar)
+const FB = { w: 560, h: 76, fs: 28, r: 12 };      // find bar (big); the side-by-side windows use it at K3
+const K3 = 0.75;
+const PUNCH = 2.3;                                // A2: punch-zoom on the find bar
+const FB_C = [WIN.x + WIN.w - 22 - FB.w / 2, WIN.y + BAR + 10 + FB.h / 2]; // its centre, frame px
+const PUNCH_AT = [960, 450];                      // where the find bar's centre lands in the punch
+// A3: two windows on cobalt
+const W3 = { y: 150, w: 888, h: 790, l: 54, r: 978 };
+// s03: the bare page (card) is the browser's own text column at 0.8 (30 px → 24 px), then the camera works on it
+const CARD = { w: 1200, pad: 80, top: 50, s: 0.8 };
+const LINE0 = { x1: 690, x2: 1230, y: 503.5 };    // s04's line (scenes-a.mjs): the split's line ends exactly here
+const CAM_END = { x: -140, s: 1.18 };             // with the card posed 40 px right: the pan runs 40 → −100
+
+// ---------- pieces ----------
+const ICON = {
+  back: "M15 5l-7 7 7 7", fwd: "M9 5l7 7-7 7", reload: "M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4",
+  up: "M6 15l6-6 6 6", down: "M6 9l6 6 6-6", x: "M6.5 6.5l11 11M17.5 6.5l-11 11",
+};
+const icon = (d, s, sw = 2.2) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${P.navy}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const lock = (s) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${P.navy}" stroke-width="2.2" stroke-linecap="round"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2" fill="${P.navy}" stroke="none"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>`;
+
+const BROWSER_CSS = `
+$ .win { position: absolute; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 34px 70px -26px rgba(10,26,92,.42), 0 0 0 1px ${P.line}; }
+$ .win .strip { position: absolute; left: 0; right: 0; top: 0; height: 58px; background: ${P.sky}; }
+$ .win .dots { position: absolute; left: 24px; top: 22px; display: flex; gap: 10px; }
+$ .win .dots i { width: 14px; height: 14px; border-radius: 50%; background: ${P.line}; }
+$ .win .tab { position: absolute; top: 10px; height: 48px; border-radius: 12px 12px 0 0; display: flex; align-items: center; gap: 12px; padding: 0 22px; font: 600 21px "Mona Sans", sans-serif; color: ${P.navy}; white-space: nowrap; }
+$ .win .tab b { width: 15px; height: 15px; border-radius: 4px; background: ${P.cobalt}; flex: none; }
+$ .win .tab.on { background: #fff; }
+$ .win .tool { position: absolute; left: 0; right: 0; top: 58px; height: 54px; background: #fff; border-bottom: 1px solid ${P.line}; }
+$ .win .nav { position: absolute; left: 22px; top: 13px; display: flex; gap: 18px; }
+$ .win .url { position: absolute; top: 7px; height: 40px; right: 22px; border-radius: 20px; background: ${P.sky}; display: flex; align-items: center; gap: 10px; padding: 0 18px; font: 500 21px "Mona Sans", sans-serif; color: ${P.navy}; white-space: nowrap; overflow: hidden; }
+$ .win .url .u { position: relative; }
+$ .win .url .ul { position: absolute; left: 0; right: 0; bottom: -5px; height: 4px; border-radius: 2px; background: ${P.acc}; transform-origin: 0 50%; }
+$ .win .vp { position: absolute; left: 0; right: 0; top: ${BAR}px; bottom: 0; overflow: hidden; background: #fff; }
+$ .ic { display: block; flex: none; }
+$ .doc { position: absolute; left: 50%; top: ${DOC_TOP}px; width: ${COL}px; margin-left: -${COL / 2}px; font-family: "Spectral", serif; font-weight: 400; font-size: 30px; line-height: 1.55; color: ${P.navy}; }
+$ .doc h3 { margin: 0 0 16px; font: 700 34px/1.2 "Mona Sans", sans-serif; letter-spacing: -0.01em; color: ${P.navy}; }
+$ .doc p { margin: 0 0 22px; }
+$ .doc.sm { top: 92px; width: 800px; margin-left: -400px; font-size: 23px; }
+$ .doc.sm h3 { font-size: 26px; margin-bottom: 12px; }
+$ .doc.sm p { margin-bottom: 16px; }
+$ .hit { border-radius: 3px; padding: 0 3px; margin: 0 -3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+$ .fb { position: absolute; background: #fff; display: flex; align-items: center; font-family: "Mona Sans", sans-serif; font-weight: 600; color: ${P.navy}; box-shadow: 0 14px 34px -10px rgba(10,26,92,.42), 0 0 0 1px ${P.line}; }
+$ .fb .q { flex: 1; display: flex; align-items: center; white-space: nowrap; }
+$ .fb .car { display: inline-block; width: 2px; height: 1.05em; background: ${P.navy}; margin-left: 2px; }
+$ .fb .ns { position: relative; height: 1.2em; width: 3em; }
+$ .fb .n { position: absolute; right: 0; top: 0; line-height: 1.2em; font-weight: 700; white-space: nowrap; }
+$ .fb .n.z { color: ${P.acc}; }
+$ .fb .sep { width: 1px; align-self: stretch; background: ${P.line}; }
+$ .fb .ring { position: absolute; border-style: solid; border-color: ${P.acc}; pointer-events: none; }`;
+
+// a browser window: tabs (24 and 25, either on), toolbar, URL; the viewport (vp) gets the page
+function win(id, { x, y, w, h }, on, vp, { small = false } = {}) {
+  const tabW = small ? 380 : 420, tab0 = small ? 96 : 112;
+  const tabs = [24, 25].map((n, i) => `<div class="tab${n === on ? " on" : ""}" id="${id}-t${n}" style="left:${tab0 + i * (tabW + 6)}px; width:${tabW}px;${small ? " font-size:20px; gap:10px; padding:0 18px;" : ""}"><b></b>${TAB[n]}</div>`).join("");
+  const urlLeft = small ? 22 : 160;
+  const url = [24, 25].map((n) => `<span class="u" id="${id}-u${n}"${n === on ? "" : ' style="display:none"'}>${URLS[n][0]}<span class="up" id="${id}-up${n}" style="position:relative">${URLS[n][1]}<i class="ul" id="${id}-ul${n}" style="transform:scaleX(0)"></i></span></span>`).join("");
+  return `<div class="win" id="${id}" style="left:${x}px; top:${y}px; width:${w}px; height:${h}px;">
+  <div class="strip"><div class="dots"><i></i><i></i><i></i></div>${tabs}</div>
+  <div class="tool">${small ? "" : `<div class="nav">${icon(ICON.back, 28)}${icon(ICON.fwd, 28)}${icon(ICON.reload, 28)}</div>`}
+    <div class="url" style="left:${urlLeft}px;${small ? " font-size:20px; gap:8px; padding:0 14px;" : ""}">${lock(small ? 18 : 20)}${url}</div></div>
+  <div class="vp" id="${id}-vp">${vp}</div>
+</div>`;
+}
+
+// the find bar; k scales every dimension (the A3 bar is the big one at K3, so the A2 → A3 match cut lines up)
+function findBar(id, q, counts, { k = 1, right, top }) {
+  const s = (v) => +(v * k).toFixed(2);
+  return `<div class="fb" id="${id}" style="right:${right}px; top:${top}px; width:${s(FB.w)}px; height:${s(FB.h)}px; border-radius:${s(FB.r)}px; padding:0 ${s(14)}px 0 ${s(22)}px; gap:${s(14)}px; font-size:${s(FB.fs)}px;">
+  <span class="q"><span id="${id}-q">${q}</span><i class="car" id="${id}-c"></i></span>
+  <span class="ns">${counts.map(([cid, txt, z]) => `<span class="n${z ? " z" : ""}" id="${id}-${cid}">${txt}</span>`).join("")}</span>
+  <span class="sep"></span>${icon(ICON.up, s(30))}${icon(ICON.down, s(30))}${icon(ICON.x, s(30))}
+  <i class="ring" id="${id}-ring" style="left:${s(-4)}px; top:${s(-4)}px; right:${s(-4)}px; bottom:${s(-4)}px; border-width:${s(4)}px; border-radius:${s(FB.r + 4)}px; opacity:0;"></i>
+</div>`;
+}
+const FB_RIGHT = 22, FB_TOP = BAR + 10;
+
+// FY2024 Item 1A (A1, A4): the Flight 1282 sentence and its two hits on the page
+const ITEM1A_24 = (p) => `<h3>Item 1A. Risk Factors</h3>
+<p id="${p}-pre">…${PRE24}</p>
+<p id="${p}-para">${S24.replace("Flight 1282", `<span class="hit" id="${p}-h1">Flight 1282</span>`)} ${POST24.replace("Flight 1282", `<span class="hit" id="${p}-h2">Flight 1282</span>`)}</p>`;
+// FY2025 Item 1A: the same place in the latest filing (A2, A5, A7 and the split's page)
+const ITEM1A_25 = (p, extra = "") => `<h3>Item 1A. Risk Factors${extra}</h3>
+<p id="${p}-pa">…${IA25}</p>
+<p id="${p}-pb">${IB25}</p>`;
+const NOTE23 = (p) => `<h3 id="${p}-nh"><span id="${p}-n23">Note 23</span> – Legal Proceedings</h3>
+<p>…${N23PRE}</p>
+<p><span class="hl" id="${p}-key">${N23A}<span class="hit" id="${p}-dp">door plug</span>${N23B}</span> ${N23POST}</p>`;
+
+// the warm-lit airliner kept from r4 (generic, no livery, no damage); the lit panel is the door-plug position.
+// As a sticker: a white die-cut edge (the same shapes stroked white underneath) and a real shadow.
+const PLANE_SHAPES = (fill1, fill2, stroke, sw) => `
+    <path d="M850 140 L952 132 L968 146 L868 151 Z" fill="${fill2}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+    <path d="M40 168 C40 146 78 128 140 124 L790 118 L880 30 L930 26 L950 120 C970 126 982 136 984 146 L966 160 C900 172 820 182 760 186 L150 192 C88 192 40 186 40 168 Z" fill="${fill1}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+    <path d="M360 176 L560 172 L650 214 L612 219 L420 190 Z" fill="${fill2}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+    <rect x="378" y="188" width="128" height="42" rx="20" fill="${fill2}" stroke="${stroke}" stroke-width="${sw}"/>`;
+const PLANE = (id, w) => `<svg viewBox="0 0 1000 260" width="${w}" height="${Math.round(w * 0.26)}" style="overflow:visible">
   <defs>
-    <linearGradient id="s02-lit" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#3A1A0C"/><stop offset=".42" stop-color="#D9541A"/><stop offset=".75" stop-color="#FF9A3A"/><stop offset="1" stop-color="#FFD58A"/></linearGradient>
-    <linearGradient id="s02-lit2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2410"/><stop offset="1" stop-color="#E8722A"/></linearGradient>
-    <filter id="s02-glowf" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="14"/></filter>
+    <linearGradient id="${id}-lit" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#3A1A0C"/><stop offset=".42" stop-color="#D9541A"/><stop offset=".75" stop-color="#FF9A3A"/><stop offset="1" stop-color="#FFD58A"/></linearGradient>
+    <linearGradient id="${id}-lit2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2410"/><stop offset="1" stop-color="#E8722A"/></linearGradient>
+    <filter id="${id}-glowf" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="14"/></filter>
   </defs>
-  <g id="s02-body">
-    <path d="M850 140 L952 132 L968 146 L868 151 Z" fill="url(#s02-lit2)" stroke="#F1E6D4" stroke-width="3"/>
-    <path d="M40 168 C40 146 78 128 140 124 L790 118 L880 30 L930 26 L950 120 C970 126 982 136 984 146 L966 160 C900 172 820 182 760 186 L150 192 C88 192 40 186 40 168 Z" fill="url(#s02-lit)" stroke="#F1E6D4" stroke-width="3"/>
-    <path d="M360 176 L560 172 L650 214 L612 219 L420 190 Z" fill="url(#s02-lit2)" stroke="#F1E6D4" stroke-width="3"/>
-    <rect x="378" y="188" width="128" height="42" rx="20" fill="url(#s02-lit2)" stroke="#F1E6D4" stroke-width="3"/>
+  <g>${PLANE_SHAPES("#fff", "#fff", "#fff", 22)}</g>
+  <g>${PLANE_SHAPES(`url(#${id}-lit)`, `url(#${id}-lit2)`, "#FFFFFF", 2)}
     <path d="M68 147 L98 138 L108 146 L76 153 Z" fill="#1A0E08"/>
     ${Array.from({ length: 27 }, (_, i) => 168 + i * 22).filter((x) => x < 590 || x > 640).map((x) => `<rect x="${x}" y="137" width="9" height="13" rx="4" fill="#2A1208" opacity=".55"/>`).join("")}
   </g>
-  <rect id="s02-plugglow" x="586" y="116" width="46" height="64" rx="14" fill="#FFE7A0" filter="url(#s02-glowf)"/>
-  <rect id="s02-plug" x="601" y="130" width="17" height="34" rx="5" fill="#FFF4CF" stroke="#16130F" stroke-width="2"/>
+  <rect id="${id}-plugglow" x="586" y="116" width="46" height="64" rx="14" fill="#FFE7A0" filter="url(#${id}-glowf)" opacity="0"/>
+  <rect x="601" y="130" width="17" height="34" rx="5" fill="#FFF4CF" stroke="${P.navy}" stroke-width="2"/>
 </svg>`;
 
-// the cobalt light flare: a four-point star with concave sides, sweeping in from the left edge
-const FLARE = `<svg viewBox="0 0 1000 1000" width="1500" height="1500">
-  <defs>
-    <radialGradient id="s02-fg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E6F0FF"/><stop offset=".18" stop-color="#6FA0FF"/><stop offset=".5" stop-color="#2D5BF0"/><stop offset="1" stop-color="${C.cobalt}"/></radialGradient>
-    <filter id="s02-fb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
-  </defs>
-  <path d="M500 40 Q500 500 1000 500 Q500 500 500 960 Q500 500 0 500 Q500 500 500 40 Z" fill="#3FC6FF" opacity=".75" filter="url(#s02-fb)" transform="translate(500 500) scale(1.04) translate(-500 -500)"/>
-  <path d="M500 40 Q500 500 1000 500 Q500 500 500 960 Q500 500 0 500 Q500 500 500 40 Z" fill="url(#s02-fg)"/>
-</svg>`;
-
-// shared script pieces: hard cuts and a stepped gate weave (±1.3 px, 15 steps a second)
-const CUTS_JS = `
-${HASH_JS}
-const cut = (sel, t0, t1) => { tl.set(sel, { opacity: 0 }, 0); tl.set(sel, { opacity: 1 }, at(t0)); if (t1 != null) tl.set(sel, { opacity: 0 }, at(t1)); };
-const weave = (sel, t0, t1, seed) => { let k = 0; for (let t = t0; t < t1 - 1e-6; t += 2 / 30, k++) tl.set(sel, { x: +(hh(k, seed) * 1.3).toFixed(2), y: +(hh(k, seed + 5) * 1.0).toFixed(2) }, at(t)); tl.set(sel, { x: 0, y: 0 }, at(t1)); };
-const slam = (sel, t, from = 1.32) => { tl.fromTo(sel, { scale: from, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.13, ease: "power4.out" }, at(t)); };
-const shake = (sel, t, amp = 9) => { tl.fromTo(sel, { x: 0 }, { keyframes: [ { x: amp, duration: 0.03 }, { x: -amp * 0.6, duration: 0.04 }, { x: amp * 0.3, duration: 0.04 }, { x: 0, duration: 0.05 } ] }, at(t)); };
-const bob = (sel, t0, t1, dx, dy, rot) => tl.fromTo(sel, { x: 0, y: 0, rotation: 0 }, { x: dx, y: dy, rotation: rot, duration: +(t1 - t0).toFixed(3), ease: "sine.inOut" }, at(t0));
-const popIn = (sel, t, rot = 0) => tl.fromTo(sel, { scale: 0.2, opacity: 0, rotation: rot - 14 }, { scale: 1, opacity: 1, rotation: rot, duration: 0.42, ease: "back.out(2.2)" }, at(t));
-const blinkCur = (sel, t0, t1) => { for (let t = t0, on = true; t < t1 - 1e-6; t += 0.28, on = !on) tl.set(sel, { opacity: on ? 1 : 0 }, at(t)); };`;
+// shared script helpers (scene time via at(); seek-safe sets only)
+const JS_HELPERS = `
+// show each element only inside its window [t0, t1)
+function only(list) { list.forEach(([sel, t0, t1]) => { tl.set(sel, { autoAlpha: 0 }, 0); tl.set(sel, { autoAlpha: 1 }, at(t0)); if (t1 != null) tl.set(sel, { autoAlpha: 0 }, at(t1)); }); }
+function hitOn(sel, t, cur) { tl.set(sel, { backgroundColor: "rgba(0,0,0,0)", color: "${P.navy}" }, 0); tl.set(sel, { backgroundColor: cur ? "${P.acc}" : "${P.tint}", color: "${P.navy}" }, at(t)); }
+function caret(sel, t0, t1) { tl.set(sel, { opacity: 0 }, 0); for (let t = t0, on = true; t < t1 - 0.01; t += 0.5, on = !on) tl.set(sel, { opacity: on ? 1 : 0 }, at(t)); tl.set(sel, { opacity: 0 }, at(t1)); }
+// layout is measured on probe()'s off-screen clone (the scene is display:none while it builds), in frame px
+const PR = probe(), PR0 = PR.getBoundingClientRect();
+function rect(sel) { const r = PR.querySelector(sel).getBoundingClientRect(); return { x: r.left - PR0.left, y: r.top - PR0.top, w: r.width, h: r.height }; }`;
 
 export const INTRO = [
-  // 01 · amber card ("In January") → paper, the redaction bar ("Boeing dropped") → paper, a tiny typed line ringed in red pen
+  // A1–A4 · 0–11.45
   {
     id: "s01",
     async: true,
-    css: `${GROUND_CSS}
-$ .perf { position: absolute; left: -20px; right: -20px; height: 0; border-top: 4px dashed rgba(22,19,15,.6); }
-$ #s01-in { left: 172px; top: 300px; font-weight: 600; font-size: 46px; color: ${A4.ink}; }
-$ #s01-jan { left: 0; right: 0; top: 352px; text-align: center; font-weight: 800; font-size: 412px; line-height: 1; letter-spacing: -0.06em; color: ${A4.ink}; white-space: nowrap; transform-origin: 50% 55%; }
-$ #s01-big { left: 118px; top: 372px; font-weight: 800; font-size: 236px; line-height: 1; letter-spacing: -0.05em; color: ${A4.ink}; white-space: nowrap; }
-$ #s01-red { position: relative; display: inline-block; }
-$ #s01-bar { position: absolute; left: -22px; top: 22px; width: 2400px; height: 238px; background: #110F0D; }
-$ #s01-rtag { left: -16px; top: -54px; font-size: 19px; letter-spacing: .14em; color: ${A4.pen}; }
-$ #s01-item { left: 758px; top: 500px; font-weight: 600; font-size: 40px; color: ${A4.ink}; white-space: nowrap; }
-$ #s01-co { left: 0; right: 0; top: 418px; text-align: center; font-size: 16px; }`,
+    css: `${BROWSER_CSS}
+$ #s01-ground { position: absolute; inset: -40px; background: ${P.sky}; }
+$ #s01-a3 { position: absolute; inset: 0; }
+$ #s01-a3g { position: absolute; inset: -40px; background: ${P.cobalt}; }
+$ .lab { position: absolute; top: 76px; font: 700 30px "Mona Sans", sans-serif; letter-spacing: .04em; color: #fff; white-space: nowrap; }
+$ #s01-tick { display: inline-block; width: 5px; height: 1.1em; border-radius: 2px; background: ${P.acc}; vertical-align: -0.2em; margin: 0 8px 0 4px; }
+$ #s01-stk { position: absolute; left: 330px; top: 486px; transform-origin: 50% 50%; filter: drop-shadow(0 22px 22px rgba(10,26,92,.38)); }
+$ #s01-tag { position: absolute; left: 980px; top: 812px; padding: 12px 24px 14px; border-radius: 10px; background: ${P.cobalt}; color: #fff; font: 700 34px "Mona Sans", sans-serif; letter-spacing: -0.005em; white-space: nowrap; box-shadow: 0 14px 26px -12px rgba(10,26,92,.6); transform-origin: 0 50%; }`,
     html: `
-<div class="sh amber" id="s01-a">
-  <i class="perf" style="top:150px;"></i><i class="perf" style="top:872px;"></i>
-  <p class="abs tag" style="right:150px; top:94px;">FY2025 · FILED 30 JAN 2026</p>
-  <p class="abs tag" id="s01-pre" style="left:592px; top:528px; font-size:22px; color:rgba(22,19,15,.8);"><span id="s01-pret"></span><i class="cur" id="s01-precur"></i></p>
-  <p class="abs" id="s01-in">In</p>
-  <p class="abs" id="s01-jan">January</p>
-</div>
-<div class="sh paper" id="s01-b">
-  <p class="abs tag" style="left:150px; top:94px;">FY2024 10-K · ITEM 1A · RISK FACTORS</p>
-  <div class="abs" id="s01-big"><span>Multiple </span><span id="s01-red">legal actions were initiated<i id="s01-bar"></i>
-    <span class="abs tag" id="s01-rtag">GONE FROM FY2025</span>
-    <svg class="abs" style="left:0; top:0; overflow:visible;" width="10" height="10"><defs>${ROUGH("s01-r1")}</defs>
-      <path class="ink s01-sc" filter="url(#s01-r1)" style="stroke-width:4.5" d="${penLine([[-4, 250], [-52, 268], [-48, 306], [40, 326], [330, 306], [640, 296], [930, 304]], 3, 6)}"/>
-      <path class="ink s01-sc" filter="url(#s01-r1)" style="stroke-width:3" d="${penLine([[700, 340], [880, 328], [1060, 334]], 9, 5)}"/>
-    </svg></span></div>
-</div>
-<div class="sh paper" id="s01-c"><div class="full" id="s01-cc">
-  <p class="abs tag" id="s01-co"><span id="s01-cot"></span></p>
-  <p class="abs" id="s01-item"><span id="s01-it"></span><i class="cur" id="s01-cur"></i></p>
-  <div class="full" id="s01-brk">
-    <i class="brk" style="left:722px; top:476px; border-top-width:4px; border-left-width:4px;"></i>
-    <i class="brk" style="left:1164px; top:476px; border-top-width:4px; border-right-width:4px;"></i>
-    <i class="brk" style="left:722px; top:572px; border-bottom-width:4px; border-left-width:4px;"></i>
-    <i class="brk" style="left:1164px; top:572px; border-bottom-width:4px; border-right-width:4px;"></i>
+<div id="s01-ground"></div>
+<div id="s01-pz" style="position:absolute; inset:0; transform-origin:0 0;">
+${win("s01-b", WIN, 24, `<div class="doc" id="s01-d24">${ITEM1A_24("s01")}</div><div class="doc" id="s01-d25" style="top:${DOC_TOP + 300}px;"><h3>Item 1A. Risk Factors</h3><p>…On May 29, 2025, Boeing and the Department of Justice (the Department) entered into a non-prosecution agreement…</p></div>`)}
+  <div class="abs" style="left:${WIN.x}px; top:${WIN.y}px; width:${WIN.w}px; height:${WIN.h}px;">
+${findBar("s01-fb", "", [["n13", "1/3"], ["n00", "0/0", true]], { right: FB_RIGHT, top: FB_TOP })}
   </div>
-  <svg class="full" viewBox="0 0 1920 1080"><defs>${ROUGH("s01-r2")}</defs>
-    <path class="pen" id="s01-loop" filter="url(#s01-r2)" d="${penLoop({ cx: 1052, cy: 526, rx: 142, ry: 54, turns: 1.32, seed: 21, start: -2.2 })}"/>
-    <path class="pen" id="s01-arrow" filter="url(#s01-r2)" style="stroke-width:4" d="${penLine([[1290, 688], [1226, 660], [1160, 606]], 5, 3)} M1160 606 L1182 610 M1160 606 L1164 628"/>
-  </svg>
-  <div class="abs" id="s01-hw" style="left:1300px; top:660px; width:330px; height:90px; overflow:hidden;"><p class="abs hand" style="left:4px; top:0; font-size:60px; transform:rotate(-4deg);">annual report</p></div>
-</div></div>`,
-    js: `${CUTS_JS}
-// shot A · amber card (0 – 1.883): "In" types small, "January" slams in full width
-cut("#s01-a", 0, 1.883);
-tl.fromTo(".perf", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power2.out", stagger: 0.12 }, 0.05);
-// frame 0: a tiny typed line in the middle of the card (the scale "January" then slams over)
-typeText($("#s01-pret"), "THE BOEING COMPANY · ANNUAL REPORT ON FORM 10-K", 0.04, 0.62);
-blinkCur("#s01-precur", 0.7, 1.14);
-tl.set("#s01-pre", { opacity: 0 }, at(1.14));
-tl.set("#s01-in", { opacity: 0 }, 0); tl.set("#s01-in", { opacity: 1 }, at(0.9));
-slam("#s01-jan", 1.14, 1.4);
-shake("#s01-a", 1.16, 10);
-tl.fromTo("#s01-jan", { x: 0 }, { x: -18, duration: 0.6, ease: "none", immediateRender: false }, at(1.28));
-// shot B · paper (1.883 – 2.997): the risk sentence's first words, huge; the redaction bar slams in on "dropped"
-cut("#s01-b", 1.883, 2.997);
-tl.fromTo("#s01-big", { x: 0 }, { x: -46, duration: 1.12, ease: "none" }, at(1.883));
-tl.fromTo("#s01-bar", { x: 2300 }, { x: 0, duration: 0.11, ease: "expo.out" }, at(2.44));
-tl.set("#s01-bar", { x: 2300 }, 0);
-shake("#s01-b", 2.5, 7);
-draw(".s01-sc", 2.53, 0.38, "power2.out", 0.16);
-tl.fromTo("#s01-rtag", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, at(2.7));
-// shot C · paper (2.997 – 6.34): a tiny typed line in a big empty frame; brackets on "risk", a red pen loop on "factors"
-cut("#s01-c", 2.997, 6.34);
-tl.fromTo("#s01-cc", { scale: 1 }, { scale: 1.045, transformOrigin: "960px 540px", duration: at(6.34) - at(2.997), ease: "sine.inOut" }, at(2.997));
-typeText($("#s01-it"), "Item 1A. Risk Factors", 3.02, 0.48);
-blinkCur("#s01-cur", 3.55, 6.34);
-tl.fromTo("#s01-brk .brk", { scale: 1.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "power3.out", stagger: 0.025 }, at(3.68));
-draw("#s01-loop", 4.0, 0.42, "power1.inOut");
-typeText($("#s01-cot"), "THE BOEING COMPANY · ANNUAL REPORT ON FORM 10-K · FY2024", 4.72, 0.5);
-draw("#s01-arrow", 5.0, 0.25, "power2.out");
-tl.fromTo("#s01-hw", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power1.inOut" }, at(5.12));
-weave("#s01-mv", 0, 6.34, 3);`,
+</div>
+<div id="s01-stk">${PLANE("s01p", 1200)}</div>
+<div id="s01-tag">Alaska Airlines Flight 1282 · January 5, 2024</div>
+<div id="s01-a3">
+  <div id="s01-a3g"></div>
+  <div id="s01-a3c" style="position:absolute; inset:0; transform-origin:0 0;">
+    <div id="s01-wl" style="position:absolute; inset:0;">
+      <p class="lab" style="left:${W3.l + 4}px;">FY2024 · FILED 3 FEB 2025</p>
+${win("s01-L", { x: W3.l, y: W3.y, w: W3.w, h: W3.h }, 24, `<div class="doc sm"><h3 id="s01-Lh">Item 1A. Risk Factors</h3><p>…In light of the Court’s ruling, Boeing and the Department are currently engaged in discussions regarding potential resolution of this matter.</p><p><span class="hit" style="background:${P.tint}">${S24}</span> ${POST24}</p></div>`, { small: true })}
+      <div class="abs" style="left:${W3.l}px; top:${W3.y}px; width:${W3.w}px; height:${W3.h}px;">${findBar("s01-Lfb", "Flight 1282", [["n", "1/3"]], { k: K3, right: 16, top: BAR + 8 }).replace('<i class="car"', '<i class="car" style="display:none"')}</div>
+    </div>
+    <div id="s01-wr" style="position:absolute; inset:0;">
+      <p class="lab" style="left:${W3.r + 4}px;">FY2025 · FILED 30 JAN 2026</p>
+${win("s01-R", { x: W3.r, y: W3.y, w: W3.w, h: W3.h }, 25, `<div class="doc sm"><h3 id="s01-Rh">Item 1A. Risk Factors</h3><p>…based on the results of investigations.<i id="s01-tick"></i>On May 29, 2025, Boeing and the Department of Justice (the Department) entered into a non-prosecution agreement…</p></div>`, { small: true })}
+      <div class="abs" style="left:${W3.r}px; top:${W3.y}px; width:${W3.w}px; height:${W3.h}px;">${findBar("s01-Rfb", "Flight 1282", [["n", "0/0", true]], { k: K3, right: 16, top: BAR + 8 }).replace('<i class="car"', '<i class="car" style="display:none"').replace("opacity:0;", "opacity:1;")}</div>
+    </div>
+  </div>
+</div>`,
+    js: `${JS_HELPERS}
+// ---- A1 · 0–2.18: FY2024, the find bar types "Flight 1282" from frame 0; 1/3 at 0.83
+typeText($("#s01-fb-q"), "Flight 1282", 0.04, 0.78);
+caret("#s01-fb-c", 0, 2.5);
+only([["#s01-fb-n13", 0.83, 2.18], ["#s01-fb-n00", 2.5, 6.34]]);
+tl.set("#s01-fb-n13", { autoAlpha: 1 }, at(6.34));
+// the big browser sleeps under the two-window shot
+tl.set("#s01-pz", { autoAlpha: 1 }, 0); tl.set("#s01-pz", { autoAlpha: 0 }, at(3.4)); tl.set("#s01-pz", { autoAlpha: 1 }, at(6.34));
+hitOn("#s01-h1", 0.83, true); hitOn("#s01-h2", 0.83, false);
+// a screen recorder's slow drift
+tl.fromTo("#s01-cam", { scale: 1, transformOrigin: "960px 540px" }, { scale: 1.015, duration: at(2.5), ease: "sine.inOut" }, 0);
+tl.set("#s01-cam", { scale: 1 }, at(2.5));
+// ---- A2 · 2.18 "Boeing": Ctrl+Tab to the FY2025 filing; 2.50 "dropped": the find re-runs, 0/0, punch-zoom
+only([["#s01-d24", 0, 2.18], ["#s01-d25", 2.18, 6.34]]);
+tl.set("#s01-d24", { autoAlpha: 1 }, at(6.34));
+tl.set("#s01-b-t24", { backgroundColor: "#fff" }, 0); tl.set("#s01-b-t25", { backgroundColor: "rgba(255,255,255,0)" }, 0);
+tl.set("#s01-b-t24", { backgroundColor: "rgba(255,255,255,0)" }, at(2.18)); tl.set("#s01-b-t25", { backgroundColor: "#fff" }, at(2.18));
+tl.set("#s01-b-t24", { backgroundColor: "#fff" }, at(6.34)); tl.set("#s01-b-t25", { backgroundColor: "rgba(255,255,255,0)" }, at(6.34));
+tl.set("#s01-b-u24", { display: "inline" }, 0); tl.set("#s01-b-u25", { display: "none" }, 0);
+tl.set("#s01-b-u24", { display: "none" }, at(2.18)); tl.set("#s01-b-u25", { display: "inline" }, at(2.18));
+tl.set("#s01-b-u24", { display: "inline" }, at(6.34)); tl.set("#s01-b-u25", { display: "none" }, at(6.34));
+tl.set("#s01-fb-ring", { opacity: 0 }, 0); tl.set("#s01-fb-ring", { opacity: 1 }, at(2.5)); tl.set("#s01-fb-ring", { opacity: 0 }, at(6.34));
+const PZ = ${PUNCH}, FX = ${FB_C[0]}, FY = ${FB_C[1]}, TX = ${PUNCH_AT[0]} - FX * PZ, TY = ${PUNCH_AT[1]} - FY * PZ;
+tl.fromTo("#s01-pz", { x: 0, y: 0, scale: 1 }, { x: TX, y: TY + 6, scale: PZ, duration: 0.133, ease: "expo.out" }, at(2.5));
+tl.to("#s01-pz", { y: TY, duration: 0.2, ease: "power2.out" }, at(2.633));
+tl.set("#s01-pz", { x: 0, y: 0, scale: 1 }, at(3.4));
+// ---- A3 · 3.4–6.34: match cut on the find bar (the A3 bar is the same bar at ${K3}), pull back to both filings on cobalt
+only([["#s01-a3", 3.4, 6.34]]);
+const r = ${JSON.stringify({ x: W3.r, y: W3.y, w: W3.w })}, k = ${K3}, fbw = ${FB.w} * k, fbh = ${FB.h} * k;
+const cx = r.x + r.w - 16 - fbw / 2, cy = r.y + ${BAR + 8} + fbh / 2, Z3 = PZ / k;
+tl.fromTo("#s01-a3c", { x: ${PUNCH_AT[0]} - cx * Z3, y: ${PUNCH_AT[1]} - cy * Z3, scale: Z3 }, { x: 0, y: 0, scale: 1, duration: 0.5, ease: "power3.inOut" }, at(3.4));
+tl.fromTo("#s01-wl", { x: -70 }, { x: 0, duration: 0.62, ease: "power3.out" }, at(3.42));
+// "risk factors" (3.70): the Item 1A headings tick in
+tl.fromTo(["#s01-Lh", "#s01-Rh"], { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out", stagger: 0.08 }, at(3.7));
+tl.fromTo("#s01-tick", { scaleY: 0 }, { scaleY: 1, duration: 0.25, ease: "power3.out" }, at(4.02));
+// ---- A4 · 6.34–11.45: hard cut on the bed's beat back to the FY2024 page; the sticker slaps on "lawsuits" (6.82)
+const para = rect("#s01-para");
+tl.set("#s01-d24", { y: 0 }, 0);
+tl.set("#s01-d24", { y: -(para.y - ${WIN.y + BAR + DOC_TOP}) }, at(6.34));
+// the lines scrolled above the hit paragraph would sit under the find bar: the page shows only the paragraph
+tl.set(["#s01-pre", "#s01-d24 h3"], { autoAlpha: 1 }, 0); tl.set(["#s01-pre", "#s01-d24 h3"], { autoAlpha: 0 }, at(6.34));
+tl.fromTo("#s01-cam", { scale: 1.03 }, { scale: 1, duration: 0.6, ease: "power2.out", immediateRender: false }, at(6.34));
+tl.to("#s01-cam", { keyframes: [{ scale: 1.008, duration: 2.2, ease: "sine.inOut" }, { scale: 1, duration: 2.2, ease: "sine.inOut" }] }, at(7.0));
+only([["#s01-stk", 6.82, 11.3], ["#s01-tag", 8.1, 11.3]]);
+tl.fromTo("#s01-stk", { scale: 1.08, rotation: 0, x: 0 }, { scale: 1, rotation: -4, x: 0, duration: 0.16, ease: "power3.out" }, at(6.82));
+tl.to("#s01-stk", { x: 40, duration: at(11.0) - at(6.98), ease: "none" }, at(6.98));
+tl.fromTo("#s01-tag", { scale: 0.7, rotation: 0, y: 10 }, { scale: 1, rotation: 2, y: 0, duration: 0.32, ease: "back.out(2)" }, at(8.1));
+tl.to("#s01-tag", { x: 24, duration: at(11.0) - at(8.42), ease: "none" }, at(8.42));
+// "Flight" (9.06): the door-plug position glows
+tl.fromTo("#s01p-plugglow", { opacity: 0 }, { keyframes: [{ opacity: 1, duration: 0.25, ease: "power2.out" }, { opacity: 0.75, duration: 1.4, ease: "sine.inOut" }] }, at(9.06));
+// peeled off before the tab switch (11.38)
+tl.to("#s01-stk", { y: -40, scale: 1.04, opacity: 0, duration: 0.24, ease: "power2.in" }, at(11.02));
+tl.to("#s01-tag", { y: -30, opacity: 0, duration: 0.2, ease: "power2.in" }, at(11.02));
+PR.remove();`,
   },
 
-  // 02 · dark: the airliner cut-out lit warm, objects drifting, the cobalt flare on the bed's drop (9.68) → crimson card:
-  // the sentence typed tiny → staccato words, dark/crimson on the 8th-note grid
+  // A5–A6 · 11.4–17.45: "door plug" 1/9 … 9/9 into Note 23 on "away"; the punch-in on Note 23; back to Item 1A
   {
     id: "s02",
     async: true,
-    css: `${GROUND_CSS}
-$ #s02-glow { background: radial-gradient(ellipse 1000px 560px at 1230px 520px, rgba(255,120,40,.55), rgba(255,86,20,.16) 48%, rgba(0,0,0,0) 72%); }
-$ #s02-plane { left: 650px; top: 330px; width: 1150px; height: 299px; }
-$ #s02-w1 { left: 150px; top: 296px; font-weight: 700; font-size: 74px; letter-spacing: -0.02em; color: #FFF8EC; white-space: nowrap; }
-$ #s02-lbl { left: 960px; top: 676px; font-size: 22px; }
-$ #s02-flare { left: -810px; top: -210px; width: 1500px; height: 1500px; }
-$ #s02-wash { background: radial-gradient(ellipse 900px 700px at 0px 540px, rgba(60,120,255,.28), rgba(0,0,0,0) 70%); }
-$ #s02-sent { left: 470px; top: 482px; width: 980px; font-weight: 500; font-size: 34px; line-height: 1.42; color: #FFF8EC; }
-$ .stw { left: 760px; top: 432px; font-weight: 800; font-size: 136px; line-height: 1; letter-spacing: -0.045em; color: #FFF8EC; white-space: nowrap; }
-$ .sto { left: 470px; top: 410px; width: 210px; height: 210px; }`,
+    css: `${BROWSER_CSS}
+$ #s02-ground { position: absolute; inset: -40px; background: ${P.sky}; }
+$ #s02-roll { position: absolute; left: 0; top: 0; width: 100%; }
+$ #s02-roll .doc { position: relative; left: 50%; top: 0; }
+$ .fill { font-family: "Spectral", serif; }
+$ #s02-key { background-image: linear-gradient(${P.acc}, ${P.acc}); background-repeat: no-repeat; background-size: 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 4px; margin: 0 -4px; border-radius: 3px; }
+$ #s02-n23 { background-image: linear-gradient(${P.tint}, ${P.tint}); background-repeat: no-repeat; background-position: 0 92%; background-size: 0% 30%; }`,
     html: `
-<div class="sh dark" id="s02-a"><div class="full" id="s02-ac">
-  <div class="full" id="s02-glow"></div>
-  <div class="abs" id="s02-plane">${PLANE}</div>
-  <div class="obj" id="s02-o1" style="left:470px; top:150px; width:150px; height:150px;">${OBJ.doc}</div>
-  <div class="obj" id="s02-o2" style="left:1560px; top:120px; width:180px; height:180px;">${OBJ.gavel}</div>
-  <div class="obj" id="s02-o3" style="left:1470px; top:700px; width:120px; height:120px;">${OBJ.coin}</div>
-  <div class="obj" id="s02-o4" style="left:300px; top:640px; width:140px; height:140px;">${OBJ.stamp}</div>
-  <p class="abs" id="s02-w1"><span id="s02-w1t"></span><i class="cur" id="s02-c1"></i></p>
-  <p class="abs tag w" id="s02-lbl"><span id="s02-lblt"></span></p>
-  <div class="full" id="s02-wash"></div>
-  <div class="abs" id="s02-flare">${FLARE}</div>
-</div></div>
-<div class="sh crimson" id="s02-b">
-  <p class="abs tag w" style="left:470px; top:430px;">FY2024 10-K · ITEM 1A · RISK FACTORS</p>
-  <p class="abs" id="s02-sent"><span id="s02-st"></span><i class="cur" id="s02-c2"></i></p>
-</div>
-<div class="sh dark" id="s02-k1"><div class="obj sto" id="s02-k1o">${OBJ.doc}</div><p class="abs stw">Those.<i class="cur s02-kc"></i></p></div>
-<div class="sh crimson" id="s02-k2"><div class="obj sto" id="s02-k2o">${OBJ.gavel}</div><p class="abs stw">lawsuits.<i class="cur s02-kc"></i></p></div>
-<div class="sh dark" id="s02-k3"><div class="obj sto" id="s02-k3o">${OBJ.stamp}</div><p class="abs stw">didn’t<i class="cur s02-kc"></i></p></div>
-<div class="sh crimson" id="s02-k4"><div class="obj sto" id="s02-k4o">${OBJ.coin}</div><p class="abs stw">go away.<i class="cur s02-kc" id="s02-k4c"></i></p>
-  <svg class="full" viewBox="0 0 1920 1080"><defs>${ROUGH("s02-r1")}</defs><path class="ink" id="s02-strike" filter="url(#s02-r1)" style="stroke-width:12; stroke:#110F0D" d="${penLine([[736, 520], [960, 506], [1200, 514], [1390, 498]], 12, 8)}"/></svg>
+<div id="s02-ground"></div>
+<div id="s02-pz" style="position:absolute; inset:0; transform-origin:0 0;">
+${win("s02-b", WIN, 25, `<div id="s02-roll" style="top:${DOC_TOP}px;">
+  <div class="doc" id="s02-top">${ITEM1A_25("s02")}</div>
+  <div class="doc fill" style="margin-top:420px;">${[0, 1, 2, 3].map((i) => `<p>${RISK.slice(200 + i * 900, 200 + i * 900 + 820)}…</p>`).join("")}</div>
+  <div class="doc" id="s02-note" style="margin-top:520px; padding-top:100px;">${NOTE23("s02")}</div>
+  <div style="height:900px"></div>
+</div>`)}
+  <div class="abs" style="left:${WIN.x}px; top:${WIN.y}px; width:${WIN.w}px; height:${WIN.h}px;">
+${findBar("s02-fb", "", [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => ["n" + i, i + "/9"]), { right: FB_RIGHT, top: FB_TOP })}
+  </div>
 </div>`,
-    js: `${CUTS_JS}
-// shot D · dark (6.34 – 10.24)
-cut("#s02-a", 6.34, 10.24);
-tl.fromTo("#s02-glow", { opacity: 0.15 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, at(6.36));
-tl.fromTo("#s02-plane", { x: 60, y: 6 }, { x: -40, y: -6, duration: at(10.24) - at(6.34), ease: "none" }, at(6.34));
-tl.fromTo("#s02-body", { opacity: 0.25 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, at(6.36));
-tl.set(["#s02-plug", "#s02-plugglow"], { opacity: 0 }, 0);
-tl.set("#s02-plug", { opacity: 1 }, at(9.06));
-tl.fromTo("#s02-plugglow", { opacity: 0 }, { keyframes: [ { opacity: 1, duration: 0.12 }, { opacity: 0.55, duration: 0.5 }, { opacity: 0.95, duration: 0.5 }, { opacity: 0.6, duration: 0.5 } ] }, at(9.06));
-typeText($("#s02-w1t"), "lawsuits.", 6.8, 0.22);
-blinkCur("#s02-c1", 7.05, 10.24);
-typeText($("#s02-lblt"), "ALASKA AIRLINES FLIGHT 1282 · JAN 5, 2024", 8.08, 0.6);
-// objects drift at different depths (parallax: near ones travel further)
-[["#s02-o1", 6.95, -6, 40, -26, -12], ["#s02-o2", 7.6, 12, -50, 18, 10], ["#s02-o3", 8.55, 0, -60, -14, 16], ["#s02-o4", 7.25, -10, 70, 20, -8]].forEach(([s, t, r0, dx, dy, rr]) => { popIn(s, t, r0); tl.fromTo(s + " svg", { x: 0, y: 0, rotation: 0 }, { x: dx, y: dy, rotation: rr, duration: at(10.24) - at(t), ease: "none" }, at(t)); });
-// the bed drops at 9.683: the cobalt flare sweeps in from the left edge
-tl.set(["#s02-flare", "#s02-wash"], { opacity: 0 }, 0);
-tl.set("#s02-flare", { opacity: 1 }, at(9.6));
-tl.fromTo("#s02-flare", { x: -700, scaleX: 0.5, scaleY: 0.8 }, { x: 0, scaleX: 1, scaleY: 1, duration: 0.32, ease: "expo.out" }, at(9.6));
-tl.to("#s02-flare", { x: 40, rotation: 4, duration: 0.3, ease: "none" }, at(9.92));
-tl.fromTo("#s02-wash", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, at(9.62));
-tl.fromTo("#s02-ac", { scale: 1 }, { scale: 1.03, transformOrigin: "1100px 500px", duration: at(10.24) - at(6.34), ease: "none" }, at(6.34));
-// shot E · crimson (10.24 – 11.378): the real FY2024 sentence, typed tiny in a big field
-cut("#s02-b", 10.24, 11.378);
-typeText($("#s02-st"), ${JSON.stringify(SENT24)}, 10.26, 0.72);
-blinkCur("#s02-c2", 11.0, 11.378);
-// shots F–I · staccato: one word a cut, each with its object and a blinking bar
-const K = [["#s02-k1", 11.378, 11.657], ["#s02-k2", 11.657, 12.214], ["#s02-k3", 12.214, 12.49], ["#s02-k4", 12.49, 13.63]];
-K.forEach(([s, t0, t1], i) => { cut(s, t0, t1); tl.fromTo(s + " .stw", { x: -14 }, { x: 8, duration: t1 - t0, ease: "none" }, at(t0)); tl.fromTo(s + "o", { rotation: -8 + i * 5, y: 10 }, { rotation: 4 - i * 3, y: -12, duration: t1 - t0, ease: "none" }, at(t0)); });
-blinkCur("#s02-k4c", 12.9, 13.63);
-draw("#s02-strike", 12.76, 0.2, "power2.out");
-weave("#s02-mv", 6.34, 13.63, 11);`,
+    js: `${JS_HELPERS}
+// ---- A5 · "Those lawsuits" (11.38): the FY2025 tab, find "door plug"
+typeText($("#s02-fb-q"), "door plug", 11.5, 0.64);
+caret("#s02-fb-c", 11.4, 12.2);
+const N = 9, T0 = 12.26, T9 = 12.74, step = (T9 - T0) / 8;
+only([["#s02-fb-n1", 12.15, T0], ...Array.from({ length: 8 }, (_, i) => ["#s02-fb-n" + (i + 2), +(T0 + i * step).toFixed(3), i < 7 ? +(T0 + (i + 1) * step).toFixed(3) : 14.76])]);
+hitOn("#s02-dp", T9, true);
+// "didn't" (12.26) → "away" (12.74): the hits step with the scroll and land in Note 23
+const top0 = rect("#s02-roll").y, noteY = rect("#s02-note").y;
+const SCR = -(noteY - top0);
+tl.fromTo("#s02-roll", { y: 0 }, { y: SCR, duration: T9 - T0, ease: "power2.inOut" }, at(T0));
+MB("#s02-roll", "up", at(T0), T9 - T0);
+// the find bar closes (Esc) and the page goes back up to Item 1A, the place the latest report leaves alone
+tl.to("#s02-fb", { y: -14, opacity: 0, duration: 0.14, ease: "power2.in" }, at(14.62));
+tl.to("#s02-roll", { y: 0, duration: 0.42, ease: "power3.inOut" }, at(16.86));
+MB("#s02-roll", "down", at(16.86), 0.42);
+// the recorder's drift, back to rest before the hand-off to s03
+tl.fromTo("#s02-cam", { scale: 1, transformOrigin: "960px 540px" }, { scale: 1.012, duration: at(14.85), ease: "sine.inOut" }, 0);
+tl.to("#s02-cam", { scale: 1, duration: 0.3, ease: "power3.inOut" }, at(15.95));
+// ---- A6 · "Note" (14.90): punch-in ×1.7 on Note 23; the sentence fills accent; "23": the heading's tint underline
+const key = rect("#s02-key"), nh = rect("#s02-nh");
+const ZP = 1.7, nhY = nh.y + SCR;                           // the heading's top after the scroll
+const PX = 960 - 960 * ZP, PY = 150 - nhY * ZP;             // heading at y 150; the find bar and chrome above the frame
+tl.fromTo("#s02-pz", { x: 0, y: 0, scale: 1 }, { x: PX + 15, y: PY, scale: ZP, duration: 0.3, ease: "expo.out" }, at(14.9));
+tl.to("#s02-pz", { x: PX - 15, duration: at(15.95) - at(15.2), ease: "sine.inOut" }, at(15.2));
+tl.to("#s02-pz", { x: 0, y: 0, scale: 1, duration: 0.3, ease: "power3.inOut" }, at(15.95));
+tl.set("#s02-key", { backgroundImage: "none" }, 0); tl.set("#s02-key", { backgroundImage: "linear-gradient(${P.acc}, ${P.acc})" }, at(14.92));
+tl.fromTo("#s02-key", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.45, ease: "power2.inOut" }, at(14.92));
+tl.set("#s02-n23", { backgroundImage: "none" }, 0); tl.set("#s02-n23", { backgroundImage: "linear-gradient(${P.tint}, ${P.tint})" }, at(15.14));
+tl.fromTo("#s02-n23", { backgroundSize: "0% 30%" }, { backgroundSize: "100% 30%", duration: 0.3, ease: "power2.out" }, at(15.14));
+// "same filing" (16.10): the URL's FY2025 path underlines
+tl.fromTo("#s02-b-ul25", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power2.out" }, at(16.12));
+tl.fromTo("#s02-b-up25", { backgroundColor: "rgba(255,216,191,0)" }, { backgroundColor: "rgba(255,216,191,1)", duration: 0.2, ease: "power2.out" }, at(16.12));
+tl.to("#s02-b-up25", { backgroundColor: "rgba(255,216,191,0)", duration: 0.25, ease: "power2.in" }, at(16.62));
+tl.to("#s02-b-ul25", { scaleX: 0, transformOrigin: "100% 50%", duration: 0.2, ease: "power2.in" }, at(16.62));
+PR.remove();`,
   },
 
-  // 03 · paper: N O T E 2 3 drift and assemble on "Note"; a red loop on "same"; a brush stroke carries the cut →
-  // the latest report, bracketed and read → "never." → the paragraph is torn out; its hole opens into cobalt (22.0)
+  // A7 · 17.4–17.85: the chrome falls away, the page stays; S1–S4 · the reading rule, the hairline, the split; 22.0 hand-off
   {
     id: "s03",
     async: true,
-    css: `${GROUND_CSS}
-$ #s03-note { left: 0; right: 0; top: 372px; text-align: center; font-weight: 800; font-size: 250px; line-height: 1; letter-spacing: -0.05em; color: ${A4.ink}; white-space: nowrap; }
-$ #s03-note .lt { display: inline-block; }
-$ #s03-lab { left: 0; right: 0; top: 284px; text-align: center; }
-$ #s03-q { left: 470px; top: 690px; width: 980px; font-weight: 500; font-size: 26px; line-height: 1.45; color: rgba(22,19,15,.86); text-align: center; }
-$ #s03-pg { position: absolute; left: ${P3.x}px; top: ${P3.y}px; width: ${P3.w}px; height: ${P3.h}px; background: #FBF9F3; box-shadow: 0 2px 0 rgba(22,19,15,.08), 0 40px 70px -46px rgba(22,19,15,.6); }
-$ .p3-head { position: absolute; left: 44px; right: 44px; top: 34px; display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .07em; color: #6A6358; padding-bottom: 9px; border-bottom: 1px solid #DDD7CB; }
-$ .p3-h { position: absolute; left: 44px; top: 74px; margin: 0; font-family: "Spectral", serif; font-weight: 400; font-size: 24px; color: ${A4.ink}; }
-$ .p3-t { position: absolute; left: 44px; width: ${P3.w - 88}px; margin: 0; overflow: hidden; font-family: "Spectral", serif; font-weight: 300; font-size: 15.5px; line-height: 23px; color: rgba(22,19,15,.55); text-align: justify; hyphens: auto; }
-$ #s03-strip { position: absolute; left: 30px; top: ${P3.scar - 34}px; width: ${P3.w - 60}px; height: 68px; background: #FBF9F3; overflow: hidden; transform-origin: 30% 50%; }
-$ #s03-strip .p3-t { left: 14px; top: 10px; width: ${P3.w - 88}px; height: 46px; }
-$ #s03-dash { position: absolute; left: 30px; top: ${P3.scar - 34}px; width: ${P3.w - 60}px; height: 68px; border: 3px dashed ${A4.pen}; box-sizing: border-box; }
-$ #s03-scan { position: absolute; left: 34px; top: 0; width: ${P3.w - 68}px; height: 30px; background: rgba(239,180,67,.5); mix-blend-mode: multiply; }
-$ #s03-clear { background: ${C.cobalt}; }
-$ #s03-never { left: 0; right: 0; top: 440px; text-align: center; font-weight: 800; font-size: 150px; line-height: 1; letter-spacing: -0.045em; color: #FFF8EC; }`,
+    css: `${BROWSER_CSS}
+$ .sky { position: absolute; left: -40px; right: -40px; background: ${P.sky}; }
+$ #s03-k { position: absolute; inset: 0; transform-origin: 960px 540px; }
+$ #s03-card { position: absolute; left: 0; top: 0; width: ${CARD.w}px; transform-origin: 0 0; }
+$ .half { position: absolute; left: 0; width: ${CARD.w}px; overflow: hidden; background: #fff; }
+$ .half .doc { position: absolute; left: ${CARD.pad}px; top: 0; margin-left: 0; }
+$ #s03-read { position: absolute; left: 0; width: ${CARD.w}px; top: 0; height: 100px; background: rgba(30,60,200,.07); transform-origin: 0 0; }
+$ #s03-rule { position: absolute; left: 0; top: 0; width: 100px; height: 10px; background: ${P.cobalt}; transform-origin: 0 0; }
+$ #s03-fy { opacity: 0; }`,
     html: `
-<div class="sh paper" id="s03-a"><div class="full" id="s03-ac">
-  <p class="abs tag" id="s03-lab"><span id="s03-labt"></span></p>
-  <p class="abs" id="s03-note">${["N", "o", "t", "e", " ", "2", "3"].map((c, i) => c === " " ? `<span class="lt" style="width:.26em;"></span>` : `<span class="lt" id="s03-l${i}">${c}</span>`).join("")}</p>
-  <p class="abs" id="s03-q"><span id="s03-qt"></span></p>
-  <svg class="full" viewBox="0 0 1920 1080"><defs>${ROUGH("s03-r1")}</defs>
-    <path class="pen" id="s03-loop" filter="url(#s03-r1)" d="${penLoop({ cx: 962, cy: 490, rx: 560, ry: 140, turns: 2.15, seed: 8, start: -2.9, wob: 0.08, grow: 0.08, n: 22 })}"/>
-    <path class="pen" id="s03-ul" filter="url(#s03-r1)" style="stroke-width:4" d="${penLine([[962, 314], [1040, 311], [1120, 315]], 4, 3)}"/>
-  </svg>
-  <svg class="full" viewBox="0 0 1920 1080"><defs><mask id="s03-bm" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="s03-bmp" d="${penLine([[-160, 620], [500, 560], [1200, 590], [2100, 520]], 2, 0)}" fill="none" stroke="#fff" stroke-width="460" stroke-linecap="round"/></mask></defs>
-    <g id="s03-brush" mask="url(#s03-bm)" fill="#110F0D">${dryBrush([[-160, 620], [500, 566], [1200, 590], [2060, 524]], 330, 6, 11).map((d) => `<path d="${d}"/>`).join("")}</g>
-  </svg>
-</div></div>
-<div class="sh paper" id="s03-b">
-  <p class="abs tag" style="left:0; right:0; top:84px; text-align:center;">THE LATEST REPORT · FY2025 10-K · FILED 30 JAN 2026</p>
-  <div id="s03-pg" data-layout-allow-overlap>
-    <div class="p3-head"><span>THE BOEING COMPANY · FY2025 10-K</span><span>ITEM 1A</span></div>
-    <p class="p3-h">Item 1A. Risk Factors</p>
-    <p class="p3-t" style="top:124px; height:${P3.scar - 34 - 124}px;">${RISK.slice(1300, 2120)}</p>
-    <p class="p3-t" style="top:${P3.scar + 44}px; height:${P3.h - P3.scar - 100}px;">${RISK.slice(2300, 3600)}</p>
-    <div class="p3-foot" style="position:absolute; left:44px; right:44px; bottom:26px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.06em; color:#6A6358; padding-top:8px; border-top:1px solid #DDD7CB;">Item 1A · the latest report</div>
-    <div id="s03-scan"></div>
-    <div id="s03-hole" style="position:absolute; left:30px; top:${P3.scar - 34}px; width:${P3.w - 60}px; height:68px; background:${C.cobalt};"></div>
-    <div id="s03-strip"><p class="p3-t">${RISK.slice(2120, 2300)}</p></div>
-    <div id="s03-dash"></div>
+<div class="sky" id="s03-skyT" style="top:-40px; height:${LINE0.y + 41}px;"></div>
+<div class="sky" id="s03-skyB" style="top:${LINE0.y - 1}px; height:${1080 - LINE0.y + 41}px;"></div>
+${win("s03-b", WIN, 25, "")}
+<div id="s03-k">
+  <div id="s03-card">
+    <div class="half" id="s03-top"><div id="s03-read"></div><div class="doc" id="s03-dt">${ITEM1A_25("s03t", `<span id="s03-fy"> · FY2025 10-K</span>`)}</div></div>
+    <div class="half" id="s03-bot"><div class="doc" id="s03-db">${ITEM1A_25("s03b", `<span style="opacity:0"> · FY2025 10-K</span>`)}</div></div>
+    <div id="s03-rule"></div>
   </div>
-  <div class="full" id="s03-brk">
-    <i class="brk" style="left:${P3.x - 26}px; top:${P3.y - 26}px; border-top-width:5px; border-left-width:5px;"></i>
-    <i class="brk" style="left:${P3.x + P3.w - 8}px; top:${P3.y - 26}px; border-top-width:5px; border-right-width:5px;"></i>
-    <i class="brk" style="left:${P3.x - 26}px; top:${P3.y + P3.h - 8}px; border-bottom-width:5px; border-left-width:5px;"></i>
-    <i class="brk" style="left:${P3.x + P3.w - 8}px; top:${P3.y + P3.h - 8}px; border-bottom-width:5px; border-right-width:5px;"></i>
-  </div>
-  <svg class="full" viewBox="0 0 1920 1080"><defs>${ROUGH("s03-r2")}</defs>
-    <path class="pen" id="s03-arr" filter="url(#s03-r2)" style="stroke-width:4" d="${penLine([[1420, 300], [1350, 236], [1282, 214]], 7, 3)} M1282 214 L1302 206 M1282 214 L1296 230"/>
-  </svg>
-  <div class="abs" id="s03-hw" style="left:1400px; top:282px; width:240px; height:96px; overflow:hidden;"><p class="abs hand" style="left:6px; top:0; font-size:70px; transform:rotate(-6deg);">latest</p></div>
-  <div id="s03-clear" class="full"></div>
-  <svg class="full" viewBox="0 0 1920 1080"><line id="s03-line" x1="${LINE0.x1}" x2="${LINE0.x2}" y1="${LINE0.y}" y2="${LINE0.y}" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
-</div>
-<div class="sh dark" id="s03-c"><p class="abs" id="s03-never">never.<i class="cur" id="s03-nc"></i></p></div>`,
-    js: `${CUTS_JS}
-// shot J · paper (13.63 – 17.6): scattered letters drift, then assemble into "Note 23"
-cut("#s03-a", 13.63, 17.6);
-tl.fromTo("#s03-ac", { scale: 1.02 }, { scale: 1, transformOrigin: "960px 500px", duration: at(17.6) - at(13.63), ease: "sine.out" }, at(13.63));
-const SC = { 0: [-340, -250, -24], 1: [740, 200, 30], 2: [-180, 290, -40], 3: [610, -240, 18], 5: [-290, -300, 50], 6: [-80, 330, -28] };
-const ASM = { 0: 14.9, 1: 14.96, 2: 15.0, 3: 15.04, 5: 15.12, 6: 15.18 };
-Object.entries(SC).forEach(([i, [dx, dy, r]]) => {
-  const el = "#s03-l" + i;
-  tl.fromTo(el, { x: dx, y: dy, rotation: r, scale: 0.26 }, { x: dx * 0.86 + (i % 2 ? 30 : -30), y: dy * 0.86 + 24, rotation: r * 1.5, scale: 0.26, duration: at(ASM[i]) - at(13.63), ease: "none" }, at(13.63));
-  tl.to(el, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.3, ease: "power4.out" }, at(ASM[i]));
-});
-typeText($("#s03-labt"), "THE BOEING COMPANY · FY2025 10-K · ITEM 8", 14.3, 0.45);
-typeText($("#s03-qt"), ${JSON.stringify(NOTE23)}, 15.3, 0.75);
-draw("#s03-loop", 16.08, 0.55, "power1.inOut");
-draw("#s03-ul", 16.42, 0.2, "power2.out");
-draw("#s03-bmp", 17.04, 0.42, "power2.in");
-tl.set("#s03-brush", { opacity: 0 }, 0); tl.set("#s03-brush", { opacity: 1 }, at(17.04));
-// shot K · paper (17.6 – 19.876): the latest report, whole; brackets on "only", "latest" handwritten, a highlighter reads it
-cut("#s03-b", 17.6, 19.876);
-tl.set("#s03-b", { opacity: 1 }, at(20.434));
-tl.set(["#s03-hole", "#s03-dash", "#s03-clear", "#s03-line"], { opacity: 0 }, 0);
-tl.fromTo("#s03-brk .brk", { scale: 2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "power3.out", stagger: 0.03 }, at(17.84));
-tl.to("#s03-brk", { opacity: 0, duration: 0.01 }, at(19.876));
-draw("#s03-arr", 18.46, 0.22, "power2.out");
-tl.fromTo("#s03-hw", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.42, ease: "power1.inOut" }, at(18.5));
-tl.to(["#s03-hw", "#s03-arr"], { opacity: 0, duration: 0.01 }, at(19.876));
-tl.set("#s03-scan", { opacity: 0 }, 0);
-tl.set("#s03-scan", { opacity: 1 }, at(18.56));
-tl.fromTo("#s03-scan", { y: 118 }, { y: ${P3.h - 100}, duration: at(19.8) - at(18.56), ease: "power1.inOut" }, at(18.56));
-tl.set("#s03-scan", { opacity: 0 }, at(19.876));
-// shot L · dark (19.876 – 20.434): "never."
-cut("#s03-c", 19.876, 20.434);
-blinkCur("#s03-nc", 19.9, 20.434);
-// shot M · paper (20.434 – 22.4): the paragraph is outlined, torn out on "taken"; its hole is cobalt; on "so" it opens
-tl.set("#s03-dash", { opacity: 1 }, at(20.434));
-tl.fromTo("#s03-dash", { scale: 1.08 }, { scale: 1, duration: 0.15, ease: "power3.out" }, at(20.434));
-tl.set("#s03-hole", { opacity: 1 }, at(20.8));
-tl.fromTo("#s03-strip", { boxShadow: "0 0 0 rgba(0,0,0,0)" }, { boxShadow: "0 30px 40px -20px rgba(22,19,15,.6)", duration: 0.1 }, at(20.8));
-tl.to("#s03-strip", { keyframes: [ { y: -26, rotation: -3, scale: 1.04, duration: 0.12, ease: "power2.out" }, { x: 560, y: -700, rotation: -26, duration: 0.42, ease: "power2.in" } ] }, at(20.8));
-tl.to("#s03-dash", { opacity: 0, duration: 0.01 }, at(20.8));
-shake("#s03-pg", 20.84, 5);
-tl.set("#s03-line", { opacity: 1 }, at(21.55));
-tl.fromTo("#s03-line", { attr: { x2: ${LINE0.x1} } }, { attr: { x2: ${LINE0.x2} }, duration: 0.35, ease: "power2.inOut" }, at(21.55));
-// the clear: the hole opens to the whole frame (the clean product world), the line stays (s04 takes it at 22.0)
-// (explicit from/to strings with four distinct values: a computed inset() with equal sides serialises shorter)
-tl.set("#s03-clear", { opacity: 1, clipPath: "inset(${HOLE.t}px ${1920 - HOLE.r + 0.5}px ${1080 - HOLE.b + 0.25}px ${HOLE.l}px)" }, at(21.98));
-tl.fromTo("#s03-clear", { clipPath: "inset(${HOLE.t}px ${1920 - HOLE.r + 0.5}px ${1080 - HOLE.b + 0.25}px ${HOLE.l}px)" }, { clipPath: "inset(0px 0.5px 0.25px 0px)", duration: 0.42, ease: "power3.inOut", immediateRender: false }, at(22.0));
-tl.set("#s03-pg", { opacity: 0 }, at(22.42));
-weave("#s03-mv", 13.63, 22.0, 17);`,
+</div>`,
+    js: `${JS_HELPERS}
+// ---- layout, measured: the paragraph break is the seam
+const pa = rect("#s03t-pa"), pb = rect("#s03t-pb"), dt = rect("#s03-dt");
+const TOPP = ${CARD.top};                                    // card padding above the heading
+const seamD = (pa.y + pa.h + pb.y) / 2 - dt.y;               // seam, doc px from the heading's top
+const endD = pb.y + pb.h - dt.y;
+const SEAM = TOPP + seamD, H = TOPP + endD + 60;             // card px
+const docTop = (sel) => tl.set(sel, { top: TOPP }, 0);
+// the halves: two copies of the card, cut at the seam
+tl.set("#s03-top", { top: 0, height: SEAM }, 0); tl.set("#s03-bot", { top: SEAM, height: H - SEAM }, 0);
+docTop("#s03-dt"); tl.set("#s03-db", { top: TOPP - SEAM }, 0);
+// the browser pose: the card's text column sits exactly on the browser's (s02 at 17.4)
+const COLX = ${WIN.x} + (${WIN.w} - ${COL}) / 2, COLY = ${WIN.y + BAR + DOC_TOP};
+const B0 = { x: COLX - ${CARD.pad}, y: COLY - TOPP };
+// the card pose: 0.8, 40 px right of centre; its seam lands on s04's line at the end of the camera move
+const CS = ${CARD.s}, KS = ${CAM_END.s};
+const seamPage = 540 + (${LINE0.y} - 540) / KS;              // with the camera's y at 0
+const C1 = { x: 960 + 40 - (${CARD.w} * CS) / 2, y: seamPage - SEAM * CS };
+tl.set("#s03-card", { x: B0.x, y: B0.y, scale: 1 }, 0);
+tl.set(["#s03-top", "#s03-bot"], { boxShadow: "0 0 0 0 rgba(10,26,92,0)" }, 0);
+// ---- A7 · 17.5: the window frame scales up and fades, the page stays and becomes a sheet
+tl.fromTo("#s03-b", { scale: 1, opacity: 1, transformOrigin: "960px 540px" }, { scale: 1.06, opacity: 0, duration: 0.35, ease: "power2.in" }, at(17.5));
+tl.to("#s03-card", { x: C1.x, y: C1.y, scale: CS, duration: 0.62, ease: "power3.inOut" }, at(17.52));
+tl.to(["#s03-top", "#s03-bot"], { boxShadow: "0 30px 60px -30px rgba(10,26,92,.42)", duration: 0.5, ease: "power2.out" }, at(17.6));
+tl.to("#s03-fy", { opacity: 1, duration: 0.3, ease: "power2.out" }, at(17.95));
+// ---- S1–S4 · the camera: pan 40 → −100, zoom 1.00 → 1.18 (one move, 17.5 → 21.9)
+tl.fromTo("#s03-k", { x: 0, scale: 1 }, { x: ${CAM_END.x}, scale: KS, duration: at(21.9) - at(17.5), ease: "sine.inOut" }, at(17.5));
+// the reading rule scans down the latest report (it all reads complete) and stops dead on the paragraph break, "never"
+const RX = 40, RW = ${CARD.w} - 80, RY0 = TOPP - 14;
+// the rule is a 100 × 10 box moved and sized by transforms only: x, y, scaleX (width / 100), scaleY (height / 10)
+const R = (x, y, w, h) => ({ x, y, scaleX: w / 100, scaleY: h / 10 });
+tl.set("#s03-rule", { ...R(RX, RY0, RW, 3.6), opacity: 0 }, 0);
+tl.set("#s03-read", { y: RY0, scaleY: 0 }, 0);
+tl.to("#s03-rule", { opacity: 1, duration: 0.2 }, at(17.95));
+tl.to("#s03-rule", { y: SEAM + 6, duration: at(19.78) - at(18.05), ease: "power1.inOut" }, at(18.05));
+tl.to("#s03-read", { scaleY: (SEAM - RY0) / 100, duration: at(19.78) - at(18.05), ease: "power1.inOut" }, at(18.05));
+tl.to("#s03-rule", { y: SEAM - 1.8, duration: 0.067, ease: "power2.out" }, at(19.78));
+tl.to("#s03-rule", { backgroundColor: "${P.acc}", duration: 0.1, ease: "none" }, at(19.78));
+tl.to("#s03-read", { opacity: 0, duration: 0.4, ease: "power1.out" }, at(20.3));
+// "taken out" (20.82): the page splits at the break; the accent line runs the full frame through the gap
+tl.to("#s03-top", { y: -50, rotation: -1, transformOrigin: "50% 100%", duration: 0.35, ease: "expo.out" }, at(20.82));
+tl.to("#s03-bot", { y: 50, rotation: 1, transformOrigin: "50% 0%", duration: 0.35, ease: "expo.out" }, at(20.82));
+tl.to("#s03-rule", { ...R(-2400, SEAM - 2.1, ${CARD.w} + 4800, 4.2), duration: 0.35, ease: "expo.out" }, at(20.82));
+// the halves drift wide
+tl.to("#s03-top", { y: -90, rotation: -2, duration: at(21.88) - at(21.17), ease: "sine.inOut" }, at(21.17));
+tl.to("#s03-bot", { y: 90, rotation: 2, duration: at(21.88) - at(21.17), ease: "sine.inOut" }, at(21.17));
+// "so" (22.0): the line retracts to s04's line, the halves and the sky leave up and down, cobalt opens from the line
+const toCard = (sx, sy) => { const px = (sx - 960 - ${CAM_END.x}) / KS + 960, py = (sy - 540) / KS + 540; return [(px - C1.x) / CS, (py - C1.y) / CS]; };
+const [lx1, ly] = toCard(${LINE0.x1}, ${LINE0.y}), [lx2] = toCard(${LINE0.x2}, ${LINE0.y});
+const th = 3 / (CS * KS);
+tl.to("#s03-rule", { ...R(lx1, ly - th / 2, lx2 - lx1, th), duration: 0.36, ease: "power3.inOut" }, at(21.62));
+tl.to("#s03-rule", { backgroundColor: "#ffffff", duration: 0.1, ease: "none" }, at(21.92));
+tl.to("#s03-top", { y: -1400, duration: 0.42, ease: "power2.in" }, at(21.86));
+tl.to("#s03-bot", { y: 1400, duration: 0.42, ease: "power2.in" }, at(21.86));
+tl.to("#s03-skyT", { y: -${LINE0.y + 60}, duration: 0.42, ease: "power2.in" }, at(21.86));
+tl.to("#s03-skyB", { y: ${1080 - LINE0.y + 60}, duration: 0.42, ease: "power2.in" }, at(21.86));
+tl.set("#s03-rule", { opacity: 0 }, at(22.05));
+PR.remove();`,
   },
 ];

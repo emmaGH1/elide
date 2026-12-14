@@ -8,7 +8,6 @@ import { C, SLOTS, FONTS, scene } from "./lib.mjs";
 import { A } from "./scenes-a.mjs";
 import { B } from "./scenes-b.mjs";
 import { INTRO, GROUNDS, A4 } from "./scenes-intro.mjs";
-import { NOISE_TILE } from "./analog.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const out = (p, s) => { fs.mkdirSync(path.dirname(path.join(ROOT, p)), { recursive: true }); fs.writeFileSync(path.join(ROOT, p), s); };
@@ -205,10 +204,8 @@ ${capJs}          tl.to({}, { duration: 0.01 }, ${LEN - 0.01});
 out("compositions/captions.html", captions);
 
 // ---------- grain: one static film-grain layer over everything ----------
-// r4: over the analog intro (0–22.0 s) a heavier film grain boils (light and dark specks, their tiles stepped to a
-// new hashed offset 15 times a second by the timeline) under a warm vignette; both clear with the paper at 22.0–22.4.
+// r5: the r4 analog intro's boiling grain and warm vignette are gone with that intro; only the static layer stays.
 const NOISE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E";
-const ANALOG_END = 22.0;
 out("compositions/grain.html", `<!doctype html>
 <html lang="en">
   <head><meta charset="UTF-8" /></head>
@@ -217,23 +214,11 @@ out("compositions/grain.html", `<!doctype html>
       <style>
 #root { position: absolute; inset: 0; pointer-events: none; }
 #grain-layer { position: absolute; inset: 0; opacity: .1; mix-blend-mode: overlay; background-image: url("${NOISE}"); }
-#ga { position: absolute; inset: 0; }
-#ga-w { position: absolute; inset: 0; opacity: .16; mix-blend-mode: screen; background-image: url("${NOISE_TILE(7, 0.82, 1, 2.6, -1.25)}"); background-size: 320px 320px; }
-#ga-k { position: absolute; inset: 0; opacity: .22; mix-blend-mode: multiply; background-image: url("${NOISE_TILE(19, 0.7, 0, 2.6, -1.2)}"); background-size: 320px 320px; }
-#ga-v { position: absolute; inset: 0; mix-blend-mode: multiply; background: radial-gradient(ellipse 72% 78% at 50% 48%, rgba(255,255,255,0) 52%, rgba(70,52,34,.30) 82%, rgba(40,28,18,.55) 100%); }
       </style>
-      <div id="root" data-composition-id="grain" data-width="1920" data-height="1080"><div id="grain-layer" data-layout-ignore></div><div id="ga" data-layout-ignore><div id="ga-v"></div><div id="ga-k"></div><div id="ga-w"></div></div></div>
+      <div id="root" data-composition-id="grain" data-width="1920" data-height="1080"><div id="grain-layer" data-layout-ignore></div></div>
       <script>
         (function () {
           const tl = gsap.timeline({ paused: true });
-          const hh = (n, s) => { const x = Math.sin(n * 127.1 + s * 311.7) * 43758.5453; return (x - Math.floor(x)); };
-          let k = 0;
-          for (let t = 0; t < ${ANALOG_END + 0.4}; t += 2 / 30, k++) {
-            tl.set("#ga-w", { backgroundPosition: Math.round(hh(k, 1) * 320) + "px " + Math.round(hh(k, 2) * 320) + "px" }, +t.toFixed(3));
-            tl.set("#ga-k", { backgroundPosition: Math.round(hh(k, 3) * 320) + "px " + Math.round(hh(k, 4) * 320) + "px" }, +t.toFixed(3));
-          }
-          tl.to("#ga", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, ${ANALOG_END});
-          tl.set("#ga", { opacity: 0 }, ${ANALOG_END + 0.4});
           tl.to({}, { duration: 0.01 }, ${LEN - 0.01});
           window.__timelines["grain"] = tl;
         })();
@@ -313,7 +298,7 @@ ${audio.join("\n")}
 const ids = Object.keys(SLOTS).filter((k) => k !== "world");
 const seams = ids.slice(1).map((id, i) => ({ from: ids[i], to: id, start: SLOTS[id][0], end: SLOTS[ids[i]][1] }));
 const MOVES = {
-  "s01>s02": "hard cut on the beat: paper to the dark airliner shot", "s02>s03": "hard cut on the beat: crimson to paper, the letters of Note 23", "s03>s04": "the torn-out paragraph's hole opens into clean cobalt; its line becomes the mark",
+  "s01>s02": "tab switch to FY2025 on 'Those' (identical browser frame)", "s02>s03": "identical browser frame; the chrome then falls away (17.5)", "s03>s04": "the split page's halves leave on 'so'; cobalt opens from the line, which becomes the mark",
   "s04>s05": "the lockup shrinks up into the header over the real input", "s05>s06": "a paper disc grows out of Run the audit", "s06>s07": "the five covers gather into one stack",
   "s07>s08": "the fan closes and the stack is handed to SubQ Savant", "s08>s09": "the SubQ Savant disc grows into the cobalt field", "s09>s10": "the stroke becomes the progress track; the view wipes down",
   "s10>s11": "the finished bar splits the frame open onto the result", "s11>s12": "push up (scroll) to the card", "s12>s13": "card pulls back into its place among three",
@@ -326,7 +311,6 @@ const cues = {
   length: LEN,
   silence: [{ start: 81.62, end: 82.15, why: "true silence before the flood (music envelope goes to 0)" }],
   hero: [
-    { t: 2.47, name: "strike", beat: "s01", what: "the redaction bar slams across the risk sentence on 'dropped'" },
     { t: 23.1, name: "mark-lock", beat: "s04", what: "the mark locks and 'Elide' slides out; one ring" },
     { t: 27.42, name: "press", beat: "s05", what: "Run the audit pressed on 'Elide'; the disc grows" },
     { t: 42.84, name: "zero", beat: "s09", what: "the odometer locks on 423,050 ('thousand')" },
@@ -334,8 +318,8 @@ const cues = {
     { t: 143.2, name: "mark-lock", beat: "s21", what: "the mark locks as 'Elide' is said" },
   ],
   seams: seams.map((s) => ({ ...s, move: MOVES[`${s.from}>${s.to}`] })),
-  // no whoosh into the flood: that seam is the 0.5 s of silence, then the flood hit itself
-  whoosh: seams.filter((s) => !["s15>s16", "s01>s02", "s02>s03"].includes(`${s.from}>${s.to}`)).map((s) => ({ t: s.start, dur: +(s.end - s.start).toFixed(2), move: MOVES[`${s.from}>${s.to}`] })),
+  // no whoosh into the flood: that seam is the 0.5 s of silence, then the flood hit itself. r5: none in the intro either.
+  whoosh: seams.filter((s) => !["s15>s16", "s01>s02", "s02>s03", "s03>s04"].includes(`${s.from}>${s.to}`)).map((s) => ({ t: s.start, dur: +(s.end - s.start).toFixed(2), move: MOVES[`${s.from}>${s.to}`] })),
   keys: [
     { t: 25.3, dur: 0.25, what: "B, then A, typed into the real input" },
     { t: 76.15, dur: 3.2, what: "follow-up question typed into the real box" },
@@ -359,24 +343,21 @@ const cues = {
     { t: 40.4, dur: 2.44, what: "odometer ticks digit by digit to 423,050" },
     { t: 82.25, dur: 1.8, what: "the stopwatch fast-forwards to 10.8 s" },
   ],
-  // r4: effects on the analog intro's cuts and marks, and on the payoff's watch, pointer and empty dollar field
+  // effects with their own gain: the r5 intro, and r4's payoff (watch, pointer, empty dollar field)
   fx: [
-    [0.04, "keys", -16, "the card's tiny line types from frame 0"], [1.14, "impact", -7, "'January' slams onto the amber card"], [1.883, "paper", -14, "cut to paper"], [2.53, "paper", -12, "the ink scribble chases the bar"],
-    [3.02, "keys", -15, "'Item 1A. Risk Factors' types"], [3.68, "press", -16, "selection brackets snap"], [4.0, "paper", -12, "red pen loop on 'factors'"],
-    [4.72, "keys", -17, "the filing line types"], [5.12, "paper", -14, "'annual report' handwritten"], [6.34, "whoosh-b", -12, "hard cut to the dark airliner shot"],
-    [6.8, "keys", -16, "'lawsuits.' types"], [8.08, "keys", -18, "the flight line types"], [9.6, "whoosh-a", -6, "the cobalt flare sweeps in on the bed's drop"],
-    [10.24, "impact", -12, "cut to the crimson card"], [10.26, "keys", -15, "the FY2024 sentence types"], [11.378, "press", -9, "staccato cut: Those."],
-    [11.657, "press", -9, "staccato cut: lawsuits."], [12.214, "press", -9, "staccato cut: didn't"], [12.49, "press", -9, "staccato cut: go away."],
-    [12.76, "strike", -10, "ink strike through 'go away.'"], [13.63, "paper", -12, "cut to paper; letters drift"], [14.9, "card-spin", -12, "the letters assemble into Note 23"],
-    [15.14, "impact", -10, "'23' lands"], [15.3, "keys", -17, "the Note 23 sentence types"], [16.08, "paper", -11, "red pen loops Note 23"],
-    [17.04, "whoosh-b", -8, "the brush stroke sweeps the frame"], [17.6, "paper", -14, "cut to the latest report"], [17.84, "press", -16, "brackets snap on the page"],
-    [18.5, "paper", -14, "'latest' handwritten"], [19.876, "press", -10, "cut to 'never.'"], [20.434, "press", -12, "cut back to the page"],
-    [20.8, "paper", -5, "the paragraph is torn out"],
+    // r5 intro (Ctrl+F): real keys, one dry enter, a paper slap, a marker, a tick, a quieter tear. No whooshes or slams.
+    [0.0, "key-run", -12, "the find bar types 'Flight 1282' from frame 0"], [2.16, "key-enter", -20, "Ctrl+Tab to the FY2025 filing ('Boeing')"],
+    [2.48, "key-enter", -8, "enter: the find re-runs, 0/0 ('dropped')"], [3.42, "press", -24, "the FY2024 window rides in"], [3.62, "press", -26, "the FY2025 window settles"],
+    [6.8, "paper-slap", -9, "the airliner sticker slaps on ('lawsuits')"], [11.36, "key-enter", -20, "Ctrl+Tab back to FY2025 ('Those')"],
+    [11.46, "key-run", -13, "the find bar types 'door plug'"],
+    ...[12.26, 12.32, 12.38, 12.44, 12.5, 12.56, 12.62, 12.68, 12.74].map((t, i) => [t, "tick", i === 8 ? -16 : -26, i === 8 ? "9/9 in Note 23 ('away')" : "find next: " + (i + 2) + "/9"]),
+    [14.9, "marker", -13, "the Note 23 sentence fills accent ('Note')"], [14.6, "key-enter", -22, "Esc: the find bar closes"],
+    [19.76, "tick", -12, "the reading rule stops on the paragraph break ('never')"], [20.8, "tear", -14, "the page splits at the break ('taken out')"],
     [84.06, "mark-lock", -9, "the watch locks on 10.8 s ('later')"], [84.86, "whoosh-b", -14, "the needle's pointer draws to Note 23"], [85.18, "paper", -14, "the answer unfurls from the pointer's tip"],
     [89.6, "press", -14, "the empty dollar field"], [90.38, "strike", -9, "NOT STATED"],
   ].map(([t, name, gain, what]) => ({ t, name, gain, what })),
   stroke: [
-    { t: 2.53, what: "ink scribble chases the redaction bar" }, { t: 16.08, what: "red pen loops Note 23" }, { t: 22.05, what: "the gap's line docks and draws the mark" },
+    { t: 14.92, what: "the Note 23 sentence fills accent" }, { t: 20.82, what: "the split's line runs the full frame" }, { t: 22.05, what: "the split's line docks and draws the mark" },
     { t: 26.15, what: "white stroke under the tickers" }, { t: 46.85, what: "white stroke under 'Nothing chunked.', becomes the track" }, { t: 58.3, what: "removed quote struck" }, { t: 64.35, what: "strike draws, then back at 65.0" },
     { t: 85.45, what: "Note 23 highlight" }, { t: 112.56, what: "stroke underlines 'Elide never fills a gap'" }, { t: 128.6, what: "the five cards fold into the mark's stroke" },
     { t: 141.95, what: "outro stroke races across and loops into the mark" },
