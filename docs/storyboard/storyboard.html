@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Elide film storyboard v4: one take</title>
+<title>Elide film storyboard v5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
 <script src="text.js"></script>
 <style>
-  :root { --ink:#0A1020; --muted:#4A5468; --accent:#1E3CC8; --deep:#172FA3; --pale:#C9D3F5; --light:#8FA3F5; --surface:#F1F3F8; --ground:#E8ECF6; --amber:#F2C14E; }
+  :root { --ink:#0A1020; --muted:#4A5468; --accent:#1E3CC8; --deep:#172FA3; --pale:#C9D3F5; --light:#8FA3F5; --surface:#F1F3F8; --ground:#E8ECF6; --line:#DCE1EC; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { background:#2a2f3a; font-family:"Mona Sans",sans-serif; color:var(--ink); }
   .f { width:1920px; height:1080px; position:relative; overflow:hidden; margin:0 0 40px; isolation:isolate; }
@@ -20,17 +20,18 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .serif { font-family:"Spectral",serif; font-weight:300; }
   .mono { font-family:"IBM Plex Mono",monospace; }
-  .h { font-weight:600; letter-spacing:-.035em; line-height:.92; }
+  .h { font-weight:600; letter-spacing:-.03em; line-height:.95; }
+  .lbl { font-weight:500; font-size:54px; letter-spacing:-.015em; }
   .land { position:absolute; left:-10%; width:120%; overflow:hidden; background:var(--ground); perspective:520px; perspective-origin:50% -40px; }
   .plane { position:absolute; left:-30%; width:160%; font-family:"Spectral",serif; font-weight:300; color:rgba(10,16,32,.55); text-align:justify; }
   .dof { position:absolute; left:0; right:0; pointer-events:none; }
-  .sub { position:absolute; left:0; right:0; top:90%; transform:translateY(-50%); text-align:center; font-weight:600; font-size:42px; letter-spacing:-.005em; z-index:40; }
+  .sub { position:absolute; left:0; right:0; top:90%; transform:translateY(-50%); text-align:center; font-weight:600; font-size:40px; letter-spacing:-.005em; z-index:40; }
   .sub.l .n { color:rgba(10,16,32,.34); } .sub.l .s { color:var(--ink); } .sub.l .a { color:var(--accent); }
   .sub.d .n { color:rgba(255,255,255,.42); } .sub.d .s { color:#fff; }
   .sub.d .a { color:#fff; text-decoration:underline; text-decoration-color:var(--light); text-decoration-thickness:3px; text-underline-offset:10px; }
-  .strike { text-decoration:line-through; text-decoration-color:var(--accent); text-decoration-thickness:5px; }
+  .shot { position:absolute; overflow:hidden; }
+  .shot img { position:absolute; display:block; }
   .pill { position:absolute; display:flex; align-items:center; border-radius:999px; background:#fff; color:var(--ink); }
-  .btn { border-radius:999px; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:500; }
 </style>
 </head>
 <body>
@@ -43,11 +44,11 @@
   <filter id="mby2" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="2 70"/></filter>
 </svg>
 
-<!-- F1 · 0:00 HOOK. Low skim over the 10-K landscape; the line is struck as it lifts off the ground -->
+<!-- 01 · 0:00 HOOK -->
 <section class="f sky" id="f1">
-  <p class="abs h" style="left:-170px; top:-70px; font-size:360px; filter:blur(18px); opacity:.55;">Boeing</p>
-  <p class="abs h" style="left:560px; top:120px; font-size:200px;">deleted</p>
-  <p class="abs h" style="left:1440px; top:200px; font-size:96px; filter:blur(5px); opacity:.5;">this.</p>
+  <p class="abs h" style="left:-120px; top:20px; font-size:250px; filter:blur(16px); opacity:.5;">Boeing</p>
+  <p class="abs h" style="left:640px; top:170px; font-size:150px;">deleted</p>
+  <p class="abs h" style="left:1300px; top:220px; font-size:70px; filter:blur(4px); opacity:.5;">this.</p>
   <div class="land" style="top:470px; height:700px; border-radius:50% 50% 0 0 / 70px 70px 0 0;">
     <div class="plane fill" data-src="risk" data-n="40000" style="bottom:0; height:3200px; font-size:30px; line-height:1.6; transform:rotateX(70deg); transform-origin:50% 100%;"></div>
     <div class="dof" style="top:0; height:120px; backdrop-filter:blur(3px); -webkit-mask-image:linear-gradient(#000,transparent);"></div>
@@ -61,167 +62,202 @@
       <path d="M860 137 H1180" stroke="#1E3CC8" stroke-width="12" stroke-linecap="round" opacity=".55" filter="url(#mbx)"/>
     </svg>
   </div>
-  <p class="sub l"><span class="s">In January, Boeing </span><span class="a">deleted</span><span class="n"> this warning.</span></p>
+  <p class="sub l"><span class="s">In January, Boeing dropped a warning from the </span><span class="a">risk</span><span class="n"> factors…</span></p>
 </section>
 
-<!-- F2 · 0:06 Camera cranes up through the loop of the stroke; the gap left in the ground -->
+<!-- 02 · 0:07 The stroke runs on as a thread, down to the back of the filing: Note 23 -->
 <section class="f sky" id="f2">
-  <div class="land" style="top:330px; height:900px; border-radius:50% 50% 0 0 / 150px 150px 0 0;">
-    <div class="plane" style="bottom:0; height:3200px; font-size:24px; line-height:1.6; transform:rotateX(58deg) rotateZ(-6deg); transform-origin:50% 100%;">
-      <span class="fill" data-src="risk" data-n="16000"></span>
-      <span style="display:block; margin:14px 0; color:rgba(30,60,200,.22); font-size:26px;" class="strike">Multiple legal actions were initiated as a result of the January 5, 2024, Alaska Airlines Flight 1282 accident. We are also subject to multiple governmental and regulatory investigations and inquiries relating to the Alaska Airlines Flight 1282 accident.</span>
-      <span class="fill" data-src="risk" data-n="16000"></span>
-    </div>
-    <div class="dof" style="top:0; height:200px; backdrop-filter:blur(4px); -webkit-mask-image:linear-gradient(#000,transparent);"></div>
+  <svg class="abs" style="left:-380px; top:-300px; filter:blur(22px);" width="1100" height="1300" viewBox="0 0 1100 1300" fill="none"><path d="M1000 1300 C1100 800 860 380 560 380 C290 380 150 640 290 860" stroke="#172FA3" stroke-width="160" stroke-linecap="round"/></svg>
+  <svg class="abs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><path d="M520 300 H900 C1010 300 1060 340 1060 420 V470" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="1060" cy="474" r="9" fill="#fff"/></svg>
+  <p class="abs lbl" style="left:150px; top:250px;">Still in Note 23.</p>
+  <p class="abs mono" style="left:152px; top:330px; font-size:22px; color:var(--pale);">FY2025 10-K · filed 2026-01-30 · p. 114</p>
+  <div class="abs" style="left:640px; top:430px; width:1500px; height:430px; background:#fff; transform:perspective(1600px) rotateX(18deg) rotateY(-14deg); transform-origin:0 0; box-shadow:0 40px 80px -30px rgba(0,0,0,.4); padding:56px 70px;">
+    <p class="mono" style="font-size:20px; color:var(--muted); margin-bottom:20px;">NOTE 23 · LEGAL PROCEEDINGS</p>
+    <p class="serif" id="n23" style="font-size:34px; line-height:1.6; color:rgba(10,16,32,.5); width:1300px;"></p>
   </div>
-  <p class="abs h" style="left:720px; top:96px; font-size:170px;">Still pending.</p>
-  <p class="abs mono" style="left:730px; top:282px; font-size:26px; color:var(--pale); filter:blur(2.5px); opacity:.8;">Note 23 · p. 114 · FY2025 10-K</p>
-  <svg class="abs" style="left:-420px; top:-260px; filter:blur(20px);" width="1300" height="1500" viewBox="0 0 1300 1500" fill="none">
-    <path d="M1180 1500 C1300 900 1000 420 640 420 C330 420 170 700 330 960 C470 1180 900 1100 1150 820" stroke="#172FA3" stroke-width="170" stroke-linecap="round"/>
-  </svg>
-  <p class="sub l"><span class="s">The lawsuits behind it are still </span><span class="a">pending.</span></p>
+  <p class="sub d"><span class="s">Those lawsuits didn't go away. They're still listed in </span><span class="a">Note</span><span class="n"> 23…</span></p>
 </section>
 
-<!-- F3 · 0:13 The search pill descends; the 0 drops onto the ground on the downbeat -->
+<!-- 03 · 0:13 Search the latest filing: 0 -->
 <section class="f sky" id="f3">
   <div class="land" style="top:600px; height:600px; border-radius:50% 50% 0 0 / 90px 90px 0 0;">
     <div class="plane fill" data-src="risk" data-n="40000" style="bottom:0; height:3200px; font-size:26px; line-height:1.6; transform:rotateX(68deg); transform-origin:50% 100%;"></div>
-    <div class="dof" style="top:0; height:140px; backdrop-filter:blur(3px); -webkit-mask-image:linear-gradient(#000,transparent);"></div>
   </div>
-  <div class="pill" style="left:330px; top:150px; width:1260px; height:118px; padding:0 34px 0 40px; gap:26px;">
-    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4A5468" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16 L22 22" stroke-linecap="round"/></svg>
-    <span style="font-size:46px; font-weight:500;">Alaska Airlines Flight 1282<span style="display:inline-block;width:3px;height:46px;background:var(--ink);margin-left:6px;vertical-align:-7px;"></span></span>
-    <span class="mono" style="margin-left:auto; font-size:22px; color:var(--muted);">Boeing 10-K · FY2025</span>
+  <div class="pill" style="left:420px; top:170px; width:1080px; height:100px; padding:0 30px 0 36px; gap:22px; filter:blur(1px);">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4A5468" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16 L22 22" stroke-linecap="round"/></svg>
+    <span style="font-size:38px; font-weight:500;">Alaska Airlines Flight 1282</span>
+    <span class="mono" style="margin-left:auto; font-size:20px; color:var(--muted);">Item 1A · FY2025</span>
   </div>
-  <p class="abs h" style="left:620px; top:300px; font-size:560px; line-height:.8; transform:scaleY(1.06); transform-origin:50% 100%; filter:url(#mbys);">0</p>
-  <p class="abs h" style="left:1000px; top:560px; font-size:130px;">results</p>
-  <svg class="abs" style="left:-520px; top:-520px; filter:blur(24px);" width="900" height="900" viewBox="0 0 900 900" fill="none" opacity=".9">
-    <path d="M820 900 C900 500 640 260 380 300" stroke="#172FA3" stroke-width="170" stroke-linecap="round"/>
-  </svg>
-  <p class="sub l"><span class="s">Search this year's filing, and you get </span><span class="a">nothing.</span></p>
+  <p class="abs h" style="left:760px; top:330px; font-size:340px; line-height:.8; transform:scaleY(1.06); transform-origin:50% 100%; filter:url(#mbys);">0</p>
+  <p class="abs lbl" style="left:1000px; top:500px;">results</p>
+  <p class="sub l"><span class="s">If you only read the latest report, you never see what was </span><span class="a">taken</span><span class="n"> out…</span></p>
 </section>
 
-<!-- F4 · 0:21 Orbit. The 0 sinks into the ground; BA is typed and Run the audit clicks on the downbeat -->
+<!-- 04 · 0:19 "so we built Elide": the stroke draws the mark -->
 <section class="f sky" id="f4">
-  <div class="land" style="top:700px; height:600px; border-radius:50% 50% 0 0 / 80px 80px 0 0; transform:rotate(-3deg);">
-    <div class="plane fill" data-src="risk" data-n="40000" style="bottom:0; height:3200px; font-size:26px; line-height:1.6; transform:rotateX(70deg) rotateZ(4deg); transform-origin:50% 100%;"></div>
+  <div class="land" style="top:760px; height:500px; border-radius:50% 50% 0 0 / 120px 120px 0 0;">
+    <div class="plane fill" data-src="risk" data-n="40000" style="bottom:0; height:3200px; font-size:22px; line-height:1.6; transform:rotateX(70deg); transform-origin:50% 100%;"></div>
   </div>
-  <p class="abs h" style="left:60px; top:520px; font-size:420px; line-height:.8; filter:blur(10px); opacity:.55; color:#fff; transform:rotate(-3deg);">0</p>
-  <p class="abs h" style="left:150px; top:110px; font-size:120px;">Any US <span style="filter:blur(4px); opacity:.55; display:inline-block;">ticker.</span></p>
-  <p class="abs" style="left:420px; top:330px; font-size:26px; font-weight:500; color:var(--pale);">US stock ticker</p>
-  <div class="pill" style="left:420px; top:374px; width:1080px; height:124px; padding:0 8px 0 44px;">
-    <span style="font-size:52px; font-weight:500; letter-spacing:.06em;">BA</span>
-    <div class="btn" style="margin-left:auto; width:300px; height:106px; font-size:34px; background:var(--deep); transform:scale(.97);">Run the audit</div>
-  </div>
-  <svg class="abs" style="left:1340px; top:452px;" width="52" height="72" viewBox="0 0 22 30"><path d="M1 1 L1 23 L7 17.5 L11 27 L15 25.3 L11 16 L19 16 Z" fill="#fff" stroke="#0A1020" stroke-width="1.6" stroke-linejoin="round"/></svg>
-  <p class="abs" style="left:420px; top:530px; font-size:28px; color:var(--pale);">Or try</p>
-  <p class="abs mono" style="left:1580px; top:150px; font-size:96px; filter:blur(12px); opacity:.6;">NVDA</p>
-  <p class="abs mono" style="left:1660px; top:430px; font-size:44px; filter:blur(3px); opacity:.7;">TSLA</p>
-  <p class="abs mono" style="left:560px; top:540px; font-size:30px; opacity:.85; text-decoration:underline; text-underline-offset:6px;">SMCI</p>
-  <p class="abs mono" style="left:700px; top:540px; font-size:30px; opacity:.85; text-decoration:underline; text-underline-offset:6px;">META</p>
-  <p class="sub l"><span class="s">Elide reads every year. Type any US </span><span class="a">ticker.</span></p>
-</section>
-
-<!-- F5 · 0:28 Dive. The camera falls through the surface; five filings open below as strata -->
-<section class="f paper" id="f5">
-  <div class="abs fill serif" data-src="risk" data-n="7000" style="inset:-200px; font-size:30px; line-height:1.6; color:rgba(10,16,32,.5); background:var(--ground); padding:40px; transform:scale(1.25); filter:blur(4px);"></div>
-  <div class="abs fill serif" data-src="risk" data-n="7000" style="inset:-200px; font-size:30px; line-height:1.6; color:rgba(10,16,32,.22); padding:40px; transform:scale(1.42); filter:blur(10px); opacity:.6;"></div>
-  <div class="abs" id="shaft" style="left:150px; top:200px; width:1620px; height:470px; border-radius:50%; overflow:hidden; background:var(--ink);"></div>
-  <svg class="abs" style="left:1560px; top:300px;" width="300" height="200" viewBox="0 0 300 200" fill="none"><path d="M0 150 C80 150 150 118 150 72 C150 36 118 22 94 40 C68 60 80 116 128 136 C158 148 200 150 290 142" stroke="#1E3CC8" stroke-width="12" stroke-linecap="round"/></svg>
-  <div class="abs" style="left:-260px; top:-190px; width:1300px; height:330px; border-radius:999px; background:#fff; filter:blur(28px); opacity:.85;"></div>
-  <p class="abs h" style="left:150px; top:720px; font-size:170px; color:var(--ink); font-variant-numeric:tabular-nums;">312,604</p>
-  <p class="abs mono" style="left:930px; top:770px; font-size:28px; color:var(--muted); line-height:1.5;">tokens<br>5 complete 10-Ks</p>
-  <p class="sub l"><span class="s">Five annual reports. Every page, every </span><span class="a">footnote.</span></p>
-</section>
-
-<!-- F6 · 0:36 Descent through the strata. The count lands -->
-<section class="f paper" id="f6">
-  <div class="abs" id="strata6" style="left:0; right:0; top:-90px; bottom:0;"></div>
-  <div class="abs" style="left:0; right:0; top:0; height:150px; background:linear-gradient(#fff,rgba(255,255,255,0));"></div>
-  <p class="abs h" style="right:110px; top:370px; font-size:200px; text-align:right; font-variant-numeric:tabular-nums;">423,050</p>
-  <p class="abs mono" style="right:116px; top:570px; font-size:30px; color:var(--accent); text-align:right;">tokens · 0% trimmed · 1 call to SubQ Savant</p>
-  <p class="sub l"><span class="s">One call. Nothing </span><span class="a">trimmed.</span></p>
-</section>
-
-<!-- F7 · 0:46 The result, read in the strata: printed through FY2024, gone in FY2025 -->
-<section class="f paper" id="f7">
-  <div class="abs" id="strata7" style="left:0; right:0; top:330px; bottom:0;"></div>
-  <p class="abs h" style="left:150px; top:84px; font-size:118px;">Boeing quietly dropped</p>
-  <p class="abs h" style="left:150px; top:200px; font-size:118px; filter:blur(8px); opacity:.4; transform:translateY(24px) scale(1.04); transform-origin:0 0;">3 risk warnings.</p>
-  <p class="sub l"><span class="s">Printed through 2024. </span><span class="a">Gone</span><span class="n"> in January.</span></p>
-</section>
-
-<!-- F8 · 0:58 Payoff. Truck along FY2025 to the back of the filing: Note 23. Cobalt floods from the line -->
-<section class="f paper" id="f8">
-  <div class="abs serif fill" data-src="risk" data-n="1400" style="left:-300px; top:0; width:900px; height:1080px; font-size:34px; line-height:1.7; color:rgba(10,16,32,.5); filter:url(#mbx2); background:var(--surface);"></div>
-  <div id="note8a" class="abs" style="left:520px; top:0; width:980px; padding-top:200px;"></div>
-  <div id="note8b" class="abs" style="left:520px; top:0; width:1400px; height:1080px; padding-top:200px; padding-right:420px; background:var(--accent); clip-path:circle(480px at 1440px 700px);"></div>
-  <p class="abs h" style="left:1540px; top:600px; font-size:92px; color:#fff;">Still in<br>Note 23.</p>
-  <p class="sub l"><span class="s">The lawsuits are still </span><span class="a">pending.</span></p>
-</section>
-
-<!-- F9 · 1:12 Tilt down off the flood: a moved warning slides aside; the receipt prints -->
-<section class="f surface" id="f9">
-  <div class="abs" style="left:-100px; right:-100px; top:-200px; height:400px; background:var(--accent); filter:url(#mby2);"></div>
-  <p class="abs mono" style="left:150px; top:300px; font-size:24px; color:var(--accent); letter-spacing:.06em;">MOVED, NOT DELETED</p>
-  <p class="abs serif" style="left:150px; top:340px; font-size:46px; width:900px; filter:url(#mbs); opacity:.75; white-space:nowrap;">737 production rates need FAA concurrence.</p>
-  <p class="abs mono" style="left:150px; top:410px; font-size:22px; color:var(--muted);">Item 1A → Item 1 Business and Item 7</p>
-  <p class="abs h" style="left:140px; top:560px; font-size:210px;">4.5 cents.</p>
-  <div class="abs mono" style="left:1140px; top:150px; width:560px; height:1000px; background:#fff; box-shadow:0 30px 60px -30px rgba(10,16,32,.25); padding:56px 48px; font-size:24px; line-height:2; color:var(--ink);
-       -webkit-mask-image:radial-gradient(circle at 10px 0, transparent 9px, #000 10px); -webkit-mask-size:20px 100%; -webkit-mask-position:0 0;">
-    <p style="letter-spacing:.12em; font-weight:500;">NO-RATIONING RECEIPT</p>
-    <p style="color:var(--muted);">Boeing Co · BA</p>
-    <p style="margin-top:20px; display:flex; justify-content:space-between;"><span>Model</span><span>subq-savant-1.4</span></p>
-    <p style="display:flex; justify-content:space-between;"><span>Filings read</span><span>5 complete</span></p>
-    <p style="display:flex; justify-content:space-between;"><span>Input tokens</span><span>423,050</span></p>
-    <p style="display:flex; justify-content:space-between;"><span>Trimmed</span><span>0%</span></p>
-    <p style="display:flex; justify-content:space-between;"><span>Calls</span><span>1</span></p>
-    <p style="margin-top:22px; display:flex; justify-content:space-between; font-size:44px; font-weight:500;"><span>Cost</span><span style="color:var(--accent);">$0.045</span></p>
-    <p style="display:flex; justify-content:space-between; color:var(--muted); font-size:20px;"><span>Same tokens, Claude Haiku 5.5, est.</span><span>$1.12</span></p>
-  </div>
-  <p class="sub l"><span class="s">The whole read cost four and a half </span><span class="a">cents.</span></p>
-</section>
-
-<!-- F10 · 1:26 The turn. Below the strata it goes dark: no read, no answer -->
-<section class="f ink" id="f10">
-  <div class="abs" style="left:1100px; top:-60px; width:620px; height:180px; background:#fff; filter:url(#mby); opacity:.9;
-       -webkit-mask-image:radial-gradient(circle at 10px 100%, transparent 9px, #000 10px); -webkit-mask-size:20px 100%;"></div>
-  <p class="abs mono" style="left:150px; top:330px; font-size:26px; color:var(--light);">SubQ Savant unavailable · audit stopped</p>
-  <p class="abs h" style="left:150px; top:390px; font-size:170px;">Nothing shown.</p>
-  <p class="abs h" style="left:150px; top:570px; font-size:170px; filter:blur(7px); opacity:.35; transform:translateY(30px);">Not a guess.</p>
-  <svg class="abs" style="left:140px; top:790px;" width="1300" height="60" viewBox="0 0 1300 60" fill="none">
-    <path d="M10 30 H520" stroke="#8FA3F5" stroke-width="10" stroke-linecap="round"/>
-    <path d="M520 30 H900" stroke="#8FA3F5" stroke-width="12" stroke-linecap="round" opacity=".45" filter="url(#mbx)"/>
+  <p class="abs h" style="left:820px; top:700px; font-size:240px; line-height:.8; filter:blur(12px); opacity:.35;">0</p>
+  <svg class="abs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+    <g transform="translate(640 380) scale(9)"><path d="M2 14 H12 C17 14 21 11 21 6.5 C21 3 18 1.8 15.8 3.4 C13.4 5.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <path d="M778 400 C770 420 780 470 812 490" stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".4" filter="url(#mbys)"/>
   </svg>
-  <p class="sub d"><span class="s">You get nothing. Not a </span><span class="a">guess.</span></p>
+  <p class="abs h" style="left:920px; top:395px; font-size:120px;">Eli<span style="display:inline-block;width:6px;height:96px;background:#fff;margin-left:8px;vertical-align:-6px;"></span></p>
+  <p class="sub l"><span class="s">…so we built </span><span class="a">Elide.</span></p>
 </section>
 
-<!-- F11 · 1:40 Surface and rise: five companies' deletions marked on the landscape -->
-<section class="f sky" id="f11">
-  <div class="land" style="top:250px; height:1000px; border-radius:50% 50% 0 0 / 160px 160px 0 0;">
-    <div id="wall" class="plane" style="bottom:0; height:3200px; font-size:30px; line-height:1.55; transform:rotateX(52deg); transform-origin:50% 100%;"></div>
-    <div class="dof" style="top:0; height:260px; backdrop-filter:blur(3px); -webkit-mask-image:linear-gradient(#000,transparent);"></div>
+<!-- 05 · 0:22 Rolling chip: any company -->
+<section class="f sky" id="f5">
+  <p class="abs lbl" style="left:420px; top:500px;">Audit any company</p>
+  <div class="abs" style="left:950px; top:330px; width:600px; height:420px; overflow:hidden; -webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);">
+    <div class="pill" style="left:0; top:30px; height:96px; padding:0 34px; gap:18px; filter:url(#mbys); opacity:.5;"><span class="mono" style="font-size:28px; color:var(--accent);">NVDA</span><span style="font-size:46px; font-weight:500;">Nvidia</span></div>
+    <div class="pill" style="left:0; top:160px; height:96px; padding:0 34px; gap:18px;"><span class="mono" style="font-size:28px; color:var(--accent);">BA</span><span style="font-size:46px; font-weight:500;">Boeing</span></div>
+    <div class="pill" style="left:0; top:290px; height:96px; padding:0 34px; gap:18px; filter:url(#mbys); opacity:.5;"><span class="mono" style="font-size:28px; color:var(--accent);">TSLA</span><span style="font-size:46px; font-weight:500;">Tesla</span></div>
   </div>
-  <p class="abs h" style="left:150px; top:40px; font-size:230px;">15<span style="color:var(--pale);">/15</span></p>
-  <p class="abs" style="left:780px; top:96px; font-size:34px; font-weight:500; color:var(--pale); width:560px; line-height:1.25;">deleted warnings, each found in an earlier SEC filing</p>
-  <div class="abs" style="left:-100px; right:-100px; bottom:-150px; height:260px; background:var(--ink); filter:url(#mby2); opacity:.95;"></div>
-  <p class="sub d"><span class="s">Every one </span><span class="a">confirmed</span><span class="n"> in the SEC record.</span></p>
+  <p class="sub d"><span class="s">You type in any US </span><span class="a">ticker,</span><span class="n"> and Elide pulls…</span></p>
 </section>
 
-<!-- F12 · 2:08 Pull back to the hero of the site. The struck lines lift into the mark -->
-<section class="f sky" id="f12">
+<!-- 06 · 0:25 The chip lands in the real app's input (live site, 14 Dec run) -->
+<section class="f sky" id="f6">
+  <div class="shot" style="left:0; top:0; width:1920px; height:1080px;"><img src="ui/live/01-hero-ba.png" style="left:-1630px; top:-380px; width:3700px;"></div>
+  <div class="abs" style="left:-200px; top:0; width:420px; height:1080px; background:var(--accent); filter:url(#mbx2); opacity:.8;"></div>
+  <svg class="abs" style="left:1600px; top:530px;" width="52" height="72" viewBox="0 0 22 30"><path d="M1 1 L1 23 L7 17.5 L11 27 L15 25.3 L11 16 L19 16 Z" fill="#fff" stroke="#0A1020" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  <p class="sub d"><span class="s">…that company's last five annual </span><span class="a">reports</span></p>
+</section>
+
+<!-- 07 · 0:28 Hero press: Run the audit fills the frame -->
+<section class="f paper" id="f7">
+  <div class="abs" style="left:250px; top:300px; width:1420px; height:400px; border-radius:999px; background:var(--deep); transform:scale(.965); display:flex; align-items:center; justify-content:center;">
+    <span style="font-size:150px; font-weight:500; color:#fff; letter-spacing:-.02em;">Run the audit</span>
+  </div>
+  <div class="abs" style="left:225px; top:275px; width:1470px; height:450px; border-radius:999px; border:3px solid rgba(30,60,200,.25);"></div>
+  <svg class="abs" style="left:1230px; top:560px;" width="96" height="132" viewBox="0 0 22 30"><path d="M1 1 L1 23 L7 17.5 L11 27 L15 25.3 L11 16 L19 16 Z" fill="#fff" stroke="#0A1020" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <p class="abs mono" style="left:150px; top:110px; font-size:44px; letter-spacing:.06em; filter:blur(3px); opacity:.45;">BA</p>
+</section>
+
+<!-- 08 · 0:31 Sources: the thread branches to the five real SEC filings -->
+<section class="f paper" id="f8">
+  <svg class="abs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" id="tree"></svg>
+  <p class="abs mono" style="left:150px; top:150px; font-size:22px; color:var(--muted);">SEC EDGAR · Boeing Co · CIK 12927</p>
+  <p class="abs lbl" style="left:150px; top:190px;">Every page, every footnote.</p>
+  <p class="sub l"><span class="s">straight from the SEC, every page and every </span><span class="a">footnote,</span></p>
+</section>
+
+<!-- 09 · 0:37 The five branches merge into one call -->
+<section class="f paper" id="f9">
+  <svg class="abs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" id="merge"></svg>
+  <p class="abs mono" style="left:1270px; top:420px; font-size:24px; color:var(--muted);">SubQ Savant · one call</p>
+  <p class="abs h" style="left:1268px; top:460px; font-size:120px; font-variant-numeric:tabular-nums;">312,604</p>
+  <p class="abs mono" style="left:1270px; top:590px; font-size:24px; color:var(--accent);">tokens · 0% trimmed</p>
+  <p class="sub l"><span class="s">and hands all of it to SubQ Savant in a single </span><span class="a">call.</span></p>
+</section>
+
+<!-- 10 · 0:43 The merged line becomes the real progress bar (real run, 57 s, shown faster) -->
+<section class="f surface" id="f10">
+  <div class="shot" style="left:0; top:120px; width:1920px; height:700px;"><img src="ui/live/02-progress-35s.png" style="left:-60px; top:-150px; width:2080px;"></div>
+  <div class="abs" style="left:-100px; top:0; right:-100px; height:120px; background:var(--surface);"></div>
+    <p class="abs mono" style="right:110px; top:860px; font-size:22px; color:var(--muted);">Live run, 14 Dec 2026 · 57 s, shown 4×</p>
+  <p class="sub l"><span class="s">For Boeing that's four hundred and twenty-three thousand </span><span class="a">tokens,</span></p>
+</section>
+
+<!-- 11 · 0:50 The real result heading arrives as the progress view lifts away -->
+<section class="f surface" id="f11">
+  <div class="shot" style="left:0; top:-180px; width:1920px; height:400px; filter:url(#mby); opacity:.3;"><img src="ui/live/02-progress-35s.png" style="left:-60px; top:-150px; width:2080px;"></div>
+  <div class="shot" style="left:60px; top:330px; width:1800px; height:290px;"><img src="ui/live/03-report-head.png" style="left:0; top:0; width:1800px;"></div>
+  <p class="sub l"><span class="s">with nothing trimmed and nothing </span><span class="a">chunked.</span></p>
+</section>
+
+<!-- 12 · 0:55 Real deleted-risk card, cropped big; the stroke strikes the quote -->
+<section class="f paper" id="f12">
+  <div class="shot" style="left:140px; top:60px; width:1640px; height:860px;"><img src="ui/live/04-card-2.png" style="left:-10px; top:0; width:1660px;"></div>
+  <svg class="abs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><path d="M200 463 H1640" stroke="#1E3CC8" stroke-width="6" stroke-linecap="round"/><path d="M200 526 H1100" stroke="#1E3CC8" stroke-width="6" stroke-linecap="round"/><path d="M1000 526 H1260" stroke="#1E3CC8" stroke-width="8" opacity=".5" filter="url(#mbx)"/></svg>
+  <p class="sub l"><span class="s">printed year after year, then quietly </span><span class="a">disappeared.</span></p>
+</section>
+
+<!-- 13 · 1:02 The three real cards in depth, passing the lens -->
+<section class="f surface" id="f13">
+  <div class="shot" style="left:-260px; top:120px; width:1100px; height:840px; filter:blur(9px); opacity:.8; transform:scale(1.15);"><img src="ui/live/04-card-1.png" style="left:0; top:0; width:1100px;"></div>
+  <div class="shot" style="left:640px; top:170px; width:820px; height:640px; box-shadow:0 40px 80px -40px rgba(10,16,32,.35);"><img src="ui/live/04-card-2.png" style="left:0; top:0; width:820px;"></div>
+  <div class="shot" style="left:1500px; top:300px; width:560px; height:430px; filter:blur(3px); opacity:.85;"><img src="ui/live/04-card-3.png" style="left:0; top:0; width:560px;"></div>
+  <p class="sub l"><span class="s">In this run it found three for </span><span class="a">Boeing,</span></p>
+</section>
+
+<!-- 14 · 1:07 Moved, not deleted: the strike draws back -->
+<section class="f paper" id="f14">
+  <div class="shot" style="left:600px; top:60px; width:760px; height:860px;"><img src="ui/live/06-moved.png" style="left:0; top:0; width:760px;"></div>
+  <div class="shot" style="left:-500px; top:200px; width:900px; height:700px; filter:url(#mbx); opacity:.45;"><img src="ui/live/04-card-3.png" style="left:0; top:0; width:900px;"></div>
+  <svg class="abs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><path d="M640 335 H930" stroke="#1E3CC8" stroke-width="6" stroke-linecap="round"/><path d="M930 335 H1080" stroke="#1E3CC8" stroke-width="7" opacity=".4" filter="url(#mbx)"/></svg>
+  <p class="sub l"><span class="s">and when a warning was only moved, it says </span><span class="a">so,</span></p>
+</section>
+
+<!-- 15 · 1:13 Ask the same filings again: the hook's question, typed for real -->
+<section class="f surface" id="f15">
+  <div class="shot" style="left:560px; top:120px; width:800px; height:720px;"><img src="ui/live/08-followup.png" style="left:0; top:-130px; width:800px;"></div>
+  <p class="abs mono" style="left:150px; top:200px; font-size:22px; color:var(--muted); width:340px; line-height:1.5;">All five filings stay cached. The follow-up doesn't resend them.</p>
+  <p class="sub l"><span class="s">so we asked where the latest report still mentions the Flight 1282 </span><span class="a">lawsuits.</span></p>
+</section>
+
+<!-- 16 · 1:20 PAYOFF: the real answer, Note 23, from cache in 10.3 s -->
+<section class="f paper" id="f16">
+  <div class="abs" style="left:150px; top:110px; width:1180px;">
+    <p class="mono" style="font-size:22px; color:var(--muted); margin-bottom:24px;">SAVANT · FOLLOW-UP · 422,912 of 423,093 tokens from cache · 10.3 s</p>
+    <p class="serif" style="font-size:44px; line-height:1.5; color:rgba(10,16,32,.6);">In the latest 10-K, filed 2026-01-30, the Flight 1282 door plug lawsuits are still mentioned in Note 23, Legal Proceedings. Note 23 states that <span style="color:#0A1020; font-weight:400; background:rgba(242,193,78,.55); padding:0 4px; -webkit-box-decoration-break:clone;">“multiple investigations and legal actions, including securities lawsuits, were also initiated as a result of the January 2024 737-9 door plug accident,”</span> and that Boeing cannot reasonably estimate a range of loss…</p>
+  </div>
+  <div class="abs" style="left:0; top:0; width:1920px; height:1080px; background:var(--accent); clip-path:circle(380px at 1800px 700px);"></div>
+  <p class="abs lbl" style="left:1500px; top:600px; color:#fff; line-height:1.1;">10.3 s<br><span style="font-size:30px; font-weight:400; color:var(--pale);">from cache</span></p>
+  <p class="sub l"><span class="s">Ten seconds later, Savant pointed to Note 23 and </span><span class="a">quoted</span><span class="n"> it.</span></p>
+</section>
+
+<!-- 17 · 1:27 The real receipt prints as the flood rolls up -->
+<section class="f surface" id="f17">
+  <div class="abs" style="left:-100px; right:-100px; top:-220px; height:400px; background:var(--accent); filter:url(#mby2);"></div>
+  <div class="shot" style="left:1180px; top:150px; width:600px; height:780px; box-shadow:0 30px 60px -30px rgba(10,16,32,.25);"><img src="ui/live/05-receipt.png" style="left:0; top:-40px; width:600px;"></div>
+  <p class="abs h" style="left:150px; top:470px; font-size:150px;">$0.0440</p>
+  <p class="abs mono" style="left:156px; top:630px; font-size:26px; color:var(--muted);">Claude Haiku 5.5, same tokens: $1.0993</p>
+  <p class="sub l"><span class="s">The whole read cost about four </span><span class="a">cents,</span></p>
+</section>
+
+<!-- 18 · 1:33 The real proof card, as an object -->
+<section class="f ink" id="f18">
+  <div class="abs" style="left:-80px; top:-200px; width:900px; height:260px; background:#fff; filter:url(#mby2); opacity:.22;"></div>
+  <img class="abs" src="ui/live/07-proof-card.png" style="left:470px; top:250px; width:1100px; transform:perspective(1800px) rotateY(-24deg) rotateX(10deg) rotateZ(-2deg); box-shadow:0 60px 120px -40px rgba(0,0,0,.7); border-radius:14px;">
+  <p class="abs mono" style="left:150px; top:880px; font-size:22px; color:var(--light);">Download proof card · 1200 × 675 PNG</p>
+  <p class="sub d"><span class="s">and every run gives you a proof card you can </span><span class="a">share.</span></p>
+</section>
+
+<!-- 19 · 1:40 The turn: Savant can't finish, nothing is shown (the app's own copy) -->
+<section class="f ink" id="f19">
+  <img class="abs" src="ui/live/07-proof-card.png" style="left:1300px; top:-200px; width:900px; transform:perspective(1800px) rotateY(-40deg) rotateX(20deg); filter:blur(14px); opacity:.5;">
+  <p class="abs h" style="left:150px; top:380px; font-size:110px;">The audit stopped.<br>Nothing was shown.</p>
+  <p class="abs" style="left:154px; top:640px; font-size:32px; color:var(--pale);">Elide never fills a gap with a made-up or partial answer.</p>
+  <svg class="abs" style="left:140px; top:740px;" width="1300" height="60" viewBox="0 0 1300 60" fill="none"><path d="M10 30 H420" stroke="#8FA3F5" stroke-width="8" stroke-linecap="round"/><path d="M420 30 H760" stroke="#8FA3F5" stroke-width="10" stroke-linecap="round" opacity=".45" filter="url(#mbx)"/></svg>
+  <p class="sub d"><span class="s">rather than a partial answer or a </span><span class="a">guess.</span></p>
+</section>
+
+<!-- 20 · 1:48 Benefits: the chip rolls through all five; the counts land -->
+<section class="f paper" id="f20">
+  <p class="abs lbl" style="left:150px; top:150px;">Five companies</p>
+  <div id="five" class="abs" style="left:150px; top:290px; width:1620px;"></div>
+  <p class="abs h" style="left:150px; top:640px; font-size:180px;">15<span style="color:var(--line);">/</span>15</p>
+  <p class="abs" style="left:560px; top:670px; font-size:30px; color:var(--muted); width:460px; line-height:1.3;">deleted warnings, each confirmed in an earlier SEC filing</p>
+  <p class="abs" style="left:1100px; top:670px; font-size:30px; color:var(--muted); width:600px; line-height:1.3;"><b style="color:var(--ink); font-weight:600;">0/15</b> found by searching the latest filing · <b style="color:var(--ink); font-weight:600;">$0.16</b> for all five</p>
+  <p class="sub l"><span class="s">and every one checks out against the earlier SEC </span><span class="a">filings.</span></p>
+</section>
+
+<!-- 21 · 2:08 Pull back to the site's own hero -->
+<section class="f sky" id="f21">
   <div class="land" style="top:760px; height:500px; border-radius:50% 50% 0 0 / 120px 120px 0 0;">
     <div class="plane fill" data-src="mix" data-n="40000" style="bottom:0; height:3200px; font-size:22px; line-height:1.6; transform:rotateX(70deg); transform-origin:50% 100%;"></div>
   </div>
   <svg class="abs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
-    <g opacity=".5" filter="url(#mby)"><path d="M300 900 C420 760 520 640 600 540" stroke="#fff" stroke-width="6"/><path d="M1500 920 C1200 760 900 640 780 560" stroke="#fff" stroke-width="6"/><path d="M960 1000 C900 820 860 700 760 600" stroke="#fff" stroke-width="5"/></g>
-    <g transform="translate(470 330) scale(15)"><path d="M2 14 H12 C17 14 21 11 21 6.5 C21 3 18 1.8 15.8 3.4 C13.4 5.2 14.6 10.4 19 12.4 C21.5 13.5 24 13.6 26.5 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g transform="translate(560 380) scale(11)"><path d="M2 14 H12 C17 14 21 11 21 6.5 C21 3 18 1.8 15.8 3.4 C13.4 5.2 14.6 10.4 19 12.4 C21.5 13.5 24 13.6 26.5 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
   </svg>
-  <p class="abs h" style="left:920px; top:330px; font-size:230px;">Elid<span style="display:inline-block;width:8px;height:170px;background:#fff;margin-left:10px;vertical-align:-10px;"></span></p>
-  <p class="abs mono" style="left:930px; top:600px; font-size:42px;">elide-sec.vercel.app</p>
-  <p class="abs" style="left:930px; top:666px; font-size:28px; color:var(--pale);">Built on SubQ Savant</p>
+  <p class="abs h" style="left:900px; top:390px; font-size:150px;">Elide</p>
+  <p class="abs mono" style="left:906px; top:570px; font-size:36px;">elide-sec.vercel.app</p>
+  <p class="abs" style="left:906px; top:625px; font-size:26px; color:var(--pale);">Built on SubQ Savant</p>
   <svg class="abs" style="left:1280px; top:742px;" width="22" height="46" viewBox="0 0 11 23"><circle cx="5.5" cy="3" r="2.6" fill="#0A1020"/><path d="M2.5 7 H8.5 V16 H7.3 V23 H3.7 V16 H2.5 Z" fill="#0A1020"/></svg>
-  <p class="sub l"><span class="s">Elide. Read </span><span class="a">everything.</span></p>
+  <p class="sub l"><span class="s">Try it on a company you </span><span class="a">own.</span></p>
 </section>
 
 <script>
@@ -230,61 +266,32 @@ const src = { risk: T.risk, note: T.note, mix };
 const rep = (s,n)=>{ let o=""; while(o.length<n) o+=s+" "; return o.slice(0,n); };
 document.querySelectorAll(".fill").forEach(el => el.textContent = rep(src[el.dataset.src], +el.dataset.n));
 
-// strata: five annual reports, newest on top
-const years = [["FY2025","filed 2026-01-30"],["FY2024","filed 2025-02-03"],["FY2023","filed 2024-01-31"],["FY2022","filed 2023-01-27"],["FY2021","filed 2022-01-31"]];
-const tones = ["#FFFFFF","#F1F3F8","#E8ECF6","#DFE5F3","#D5DDF0"];
-function strata(el, h, fs, opts={}) {
-  years.forEach(([y,d],i) => {
-    const b = document.createElement("div");
-    b.style.cssText = `position:absolute;left:0;right:0;top:${i*h}px;height:${h}px;background:${tones[i]};overflow:hidden;`;
-    const t = document.createElement("div");
-    t.className = "serif"; t.textContent = rep(T.risk.slice(i*400), 2600);
-    t.style.cssText = `position:absolute;left:${opts.textLeft||330}px;right:-200px;top:14px;font-size:${fs}px;line-height:1.55;color:rgba(10,16,32,${opts.alpha||.42});text-align:justify;`;
-    b.appendChild(t);
-    const l = document.createElement("p");
-    l.className = "mono"; l.innerHTML = `<b style="font-weight:500;color:#0A1020">${y}</b><br><span style="color:#4A5468">${d}</span>`;
-    l.style.cssText = `position:absolute;left:${opts.labelLeft||150}px;top:${Math.max(10,h/2-(opts.each?44:30))}px;font-size:${opts.lfs||22}px;line-height:1.4;`;
-    b.appendChild(l);
-    if (opts.each) opts.each(b, i, h);
-    el.appendChild(b);
-  });
-}
-{ const sh=document.getElementById("shaft"); const hs=[150,104,74,54,40], ws=[1,.86,.75,.66,.59], tn=["#FFFFFF","#E8ECF6","#C9D3F5","#8FA3F5","#4A5FC0"]; let y=34;
-  years.forEach(([yr,d],i)=>{ const w=1620*ws[i], x=(1620-w)/2, b=document.createElement("div");
-    b.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${hs[i]-6}px;background:${tn[i]};overflow:hidden;`;
-    b.innerHTML=`<p class="serif" style="position:absolute;left:${200*ws[i]}px;right:0;top:6px;font-size:${18*ws[i]**2}px;line-height:1.5;color:rgba(10,16,32,.4);text-align:justify;">${rep(T.risk.slice(i*300),1400)}</p><p class="mono" style="position:absolute;left:${w*0.12}px;top:${hs[i]/2-14*ws[i]}px;font-size:${24*ws[i]**1.5}px;font-weight:500;color:#0A1020;">${yr}</p>`;
-    sh.appendChild(b); y+=hs[i]; }); }
-strata(document.getElementById("strata6"), 216, 24, { alpha:.2 });
-const sentence = "Multiple legal actions were initiated as a result of the January 5, 2024, Alaska Airlines Flight 1282 accident.";
-strata(document.getElementById("strata7"), 120, 20, { alpha:.22, textLeft:420, each(b,i,h){
-  if (i>1) return;
-  const y=h/2-22, gone = i===0;
-  b.insertAdjacentHTML("beforeend", `<div style="position:absolute;left:400px;top:${y}px;height:44px;width:1480px;background:${tones[i]};"></div>
-    <p class="serif" style="position:absolute;left:420px;top:${y}px;font-size:28px;line-height:44px;white-space:nowrap;${gone?'color:rgba(30,60,200,.3);':'color:#0A1020;font-weight:400;'}">${sentence}</p>
-    <p class="mono" style="position:absolute;left:150px;top:${h/2+30}px;font-size:20px;font-weight:500;color:${gone?'#1E3CC8':'#0A1020'};">${gone?'gone':'last printed'}</p>`);
-  if (gone) { const p=b.querySelectorAll("p.serif"); }
-}});
-document.querySelectorAll("#strata7 > div").forEach((b,i)=>{ if(i) return; const ps=[...b.querySelectorAll("p.serif")]; const p=ps[ps.length-1]; const W=p.getBoundingClientRect().width+10;
-  b.insertAdjacentHTML("beforeend", `<svg style="position:absolute;left:410px;top:${120/2-40}px" width="${W+140}" height="80" viewBox="0 0 ${W+140} 80" fill="none"><path d="M0 40 H${W} C${W+40} 40 ${W+68} 30 ${W+68} 16 C${W+68} 6 ${W+59} 2 ${W+52} 7 C${W+45} 12 ${W+48} 28 ${W+61} 34 C${W+70} 38 ${W+84} 38 ${W+110} 36" stroke="#1E3CC8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`); });
+// Note 23, real text; the door plug sentence highlighted
+const N = T.note, key = "Multiple investigations and legal actions, including securities lawsuits, were also initiated as a result of the January 2024 737-9 door plug accident.";
+const k0 = N.indexOf(key), c0 = N.indexOf("In addition, securities lawsuits are pending");
+document.getElementById("n23").innerHTML = N.slice(c0,k0) + `<span style="color:#0A1020;font-weight:400;background:rgba(242,193,78,.55);padding:0 4px;-webkit-box-decoration-break:clone;">${key}</span> Given the status of these legal actions…`;
 
-// five companies' deleted lines, laid on the ground
-const wall = document.getElementById("wall");
-let html = "";
-for (let k=0;k<12;k++) T.quotes.forEach(([t,q]) => {
-  html += `<span class="mono" style="font-size:24px;color:#1E3CC8;font-weight:500;margin-right:12px;">${t}</span><span class="strike" style="color:rgba(10,16,32,.7);">${q}</span> <span style="color:rgba(10,16,32,.3)">${rep(T.risk.slice(k*300+q.length%500),260)}</span> `;
+// the five real Boeing filings (SEC EDGAR accession numbers)
+const F = [["FY2025","0001628280-26-004357"],["FY2024","0000012927-25-000015"],["FY2023","0000012927-24-000010"],["FY2022","0000012927-23-000007"],["FY2021","0000012927-22-000010"]];
+const tree = document.getElementById("tree"); let t = `<path d="M-20 560 H420" stroke="#1E3CC8" stroke-width="5" stroke-linecap="round"/>`;
+F.forEach(([y,a],i)=>{ const ny = 360 + i*110, drawn = i<3;
+  t += `<path d="M420 560 C560 560 560 ${ny} 720 ${ny} H${drawn?1060:860}" stroke="#1E3CC8" stroke-width="3" stroke-linecap="round" ${drawn?'':'opacity=".5"'}/>`;
+  if (drawn) t += `<circle cx="1066" cy="${ny}" r="9" fill="#1E3CC8"/><text x="1096" y="${ny-6}" font-family="Mona Sans" font-weight="500" font-size="34" fill="#0A1020">${y} 10-K</text><text x="1096" y="${ny+26}" font-family="IBM Plex Mono" font-size="20" fill="#4A5468">${a}</text>`;
+  else t += `<circle cx="864" cy="${ny}" r="9" fill="#1E3CC8" opacity=".6"/>`;
 });
-wall.innerHTML = html;
+tree.innerHTML = t;
+const merge = document.getElementById("merge"); let m = "";
+F.forEach(([y],i)=>{ const ny = 300 + i*120;
+  m += `<text x="150" y="${ny+8}" font-family="IBM Plex Mono" font-size="22" fill="#4A5468">${y}</text><path d="M280 ${ny} H520 C780 ${ny} 860 540 1140 540" stroke="#1E3CC8" stroke-width="3" opacity="${.35+i*.12}"/>`; });
+m += `<path d="M1140 540 H1240" stroke="#1E3CC8" stroke-width="9" stroke-linecap="round"/><circle cx="1240" cy="540" r="14" fill="#1E3CC8"/>`;
+merge.innerHTML = m;
 
-// Note 23, real text from the FY2025 10-K. The deleted sentence's twin is highlighted.
-const N = T.note; const est = "we cannot reasonably estimate a range of loss";
-const key = "Multiple investigations and legal actions, including securities lawsuits, were also initiated as a result of the January 2024 737-9 door plug accident.";
-const k0 = N.indexOf(key);
-const c0 = N.indexOf("In addition, securities lawsuits are pending"); const pre = N.slice(c0, k0), post = N.slice(k0+key.length, N.indexOf(est)+est.length)+", if any,";
-const noteHTML = (light) => `
-  <p class="mono" style="font-size:24px;letter-spacing:.04em;color:${light?'#C9D3F5':'#4A5468'};margin-bottom:26px;">NOTE 23 · LEGAL PROCEEDINGS · p. 114 · BOEING 10-K, FY2025</p>
-  <p class="serif" style="font-size:42px;line-height:1.55;color:${light?'rgba(255,255,255,.22)':'rgba(10,16,32,.55)'};">${pre}<span style="color:${light?'rgba(255,255,255,.4)':'#0A1020'};font-weight:400;background:${light?'rgba(242,193,78,.18)':'rgba(242,193,78,.55)'};-webkit-box-decoration-break:clone;padding:0 4px;">${key}</span>${post.replace(est, `<span style="color:${light?'rgba(255,255,255,.4)':'#0A1020'};font-weight:400;">${est}</span>`)} …</p>`;
-document.getElementById("note8a").innerHTML = noteHTML(false);
-document.getElementById("note8b").innerHTML = noteHTML(true);
+// five companies, real tickers and run counts
+const five = [["BA","Boeing"],["NVDA","Nvidia"],["TSLA","Tesla"],["SMCI","Supermicro"],["META","Meta"]];
+document.getElementById("five").innerHTML = `<div style="display:flex;gap:22px;flex-wrap:wrap;">` + five.map(([t,n],i)=>
+  `<div style="display:flex;align-items:center;gap:16px;height:88px;padding:0 30px;border-radius:999px;background:${i===4?'#1E3CC8':'#F1F3F8'};color:${i===4?'#fff':'#0A1020'};${i===4?'transform:translateY(-6px);':''}">
+     <span class="mono" style="font-size:24px;${i===4?'color:#C9D3F5':'color:#1E3CC8'}">${t}</span><span style="font-size:40px;font-weight:500;">${n}</span><span class="mono" style="font-size:22px;opacity:.7;">3 deleted</span></div>`).join("") + `</div>`
+  + `<p class="serif" style="margin-top:44px;font-size:34px;line-height:1.5;color:rgba(10,16,32,.55);"><span style="text-decoration:line-through;text-decoration-color:#1E3CC8;text-decoration-thickness:4px;">${T.quotes[12][1]}</span></p>`;
 </script>
 </body>
 </html>

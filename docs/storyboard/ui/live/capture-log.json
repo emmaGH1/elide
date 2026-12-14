@@ -1,0 +1,18 @@
+{
+ "at": "2026-12-14T06:48:58.566Z",
+ "topics": [
+  "Pending Spirit AeroSystems acquisition risk factor",
+  "Customer financing portfolio concentration risk",
+  "COVID-19 pandemic risk section"
+ ],
+ "api": [
+  [
+   "https://elide-sec.vercel.app/api/audit",
+   200
+  ],
+  [
+   "https://elide-sec.vercel.app/api/followup",
+   200
+  ]
+ ]
+}

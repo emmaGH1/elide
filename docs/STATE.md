@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- Film storyboard v4 (one take through the 10-K landscape, 12 overlapping keyframes, SEC-verified Flight 1282 / Note 23 hook) is in `docs/FILM.md` and `docs/storyboard/`. `GATE film` re-proposed: wait for the human's `approve`, (voice decided: ElevenLabs library voice Anne `nGEQDWp629ZOfm5BWYUs`, eleven_v4; music + SFX: ElevenLabs via MCP; v4 vs v5 still open). After approval: music, then beat grid, then voice, then subtitles, then the HyperFrames build. Freeze at 2026-12-15T04:53Z.
+- Film storyboard v5 (21 beats, real UI from a live BA run on 2026-12-14 in `docs/storyboard/ui/live/`, stroke as the thread, follow-up payoff, proof card) is in `docs/FILM.md` + `docs/storyboard/`. `GATE film` re-proposed. Voice decided (ElevenLabs Anne `nGEQDWp629ZOfm5BWYUs`, eleven_v4, stability 0.85, founder read); music and effects from ElevenLabs. After approval: music, beat grid, voice, SFX, fix the raw-markdown follow-up answer (needs `allow:` to deploy), then record and build. Freeze at 2026-12-15T04:53Z.
 
 ## later (parked: moves no journey step yet)
 
