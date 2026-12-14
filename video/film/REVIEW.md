@@ -317,3 +317,72 @@ Sound: the cue times that moved (the fold into the mark 128.95 → 128.6; the do
 - 1 fps contact sheet of the whole film: `video/renders/elide-film-review-r3-sheet-1fps.jpg` (12 × 13). A 2 fps sheet of the draft render was checked frame by frame for crops before the final render.
 - Flash scan on the 1080p render (160 × 90 grey, every frame): 0 A→B→A flash events. At most 2 big luminance changes in any 1 s window (limit 3). The largest jumps are the designed seams: 82.27 s (71.3, the cut to the dark proof-card scene), 122.0 s (60.1, dark to white for "Five companies") and 106.63 s (52.4).
 - Removed to make room: `elide-film-review-r1-1080.mp4` and the r3 draft render.
+
+## r4: the analog intro and the payoff as motion graphics (2026-12-14)
+
+The human's r3 verdict: the first 17 s were "poor … very much AI slop". They made a 20 s intro themselves to show the bar (`d8c875d9-…-mp4.mp4`, 4:3; contact sheets `/data/home/.tmp/ref2/open.jpg`, `rest.jpg`). They also called the "Eleven seconds later" transition at ~1:22 weak, with an entrance that did not feel like motion graphics. Everything else (voice, timeline, music, caption system and position, other beats) stays as it was.
+
+**Structure.** The problem is analog and messy; the product is clean. From 0 to 22.0 s the film is paper, saturated cards, grain and hand-made marks, cut hard on the bed's beat grid. On "so" (22.0) the hole left by the torn-out paragraph opens into cobalt, and the grain and vignette clear (22.0–22.4). The Elide mark then draws on that clean field exactly as in r3 (s04 unchanged), and the rest of the film keeps its digital look.
+
+### Intro shot list (all cuts are hard cuts; times in film seconds)
+
+Beat grid: bed F has a 16th-note pulse from 0.07 s and its kick enters at 9.683 s; the quarter-note grid is 0.768 + 0.5572·k (8th notes halfway between). Each cut sits on a beat or an 8th.
+
+| # | Time | Ground | Voice | What is on screen | Reference device |
+|---|---|---|---|---|---|
+| A | 0.00–1.883 | amber card | "In January" | The FILED 30 JAN 2026 / FORM 10-K tags and two dashed perforation lines draw across. A small "In" appears on "In" (0.90). On "January" (1.14) the word slams in at 412 px, full width (scale 1.4 → 1 in 0.13 s, the card shakes). | Giant word on a saturated card with a perforation line ("how" on yellow) |
+| B | 1.883–2.997 | paper | "Boeing dropped" | The real FY2024 risk sentence's first words at 236 px, deliberately running off the right edge, drifting left. On "dropped" (2.44) a black redaction bar slams in from the right over "legal actions were initiated" (0.11 s, expo.out, the frame shakes). An ink scribble chases out from under it (2.53), and a crimson tag reads GONE FROM FY2025. | The redaction bar plus the hand-drawn line ("how█████") |
+| C | 2.997–6.34 | paper | "a warning from the risk factors in its annual report" | A tiny typed line, "Item 1A. Risk Factors", in a big empty frame, with a blinking bar. Selection brackets snap on "risk" (3.68). A red pen loop circles "Risk Factors" on "factors" (4.0). The filing line types above (4.72), and "annual report" is handwritten in red with an arrow (5.0–5.6). A slow 4.5 % push. | Tiny typed sentence in an empty frame; brackets; red pen; handwriting |
+| D | 6.34–10.24 | dark | "the lawsuits that followed the Alaska Airlines Flight 1282 accident" | A generic narrow-body airliner in profile (no livery, no damage, no people), cut out with a paper edge and lit by a warm gradient that rises (6.36). "lawsuits." types on "lawsuits" with a bar. A document, gavel, coin and court stamp pop in and drift at different depths. The flight line types on "Alaska" (8.08). The door-plug position lights on "Flight" (9.06). On the bed's kick (9.60–9.92) a cobalt four-point flare sweeps in from the left edge and washes the frame. | Silhouette cut-out lit warm; illustrated objects with parallax; sharp blue light-flare from the edge |
+| E | 10.24–11.378 | crimson card | (breath) | The real FY2024 sentence, typed tiny in white in a big crimson field: "Multiple legal actions were initiated as a result of the January 5, 2024, Alaska Airlines Flight 1282 accident." | Tiny type in a big field, colour card |
+| F–I | 11.378 / 11.657 / 12.214 / 12.49–13.63 | dark / crimson / dark / crimson | "Those lawsuits didn't go away." | Staccato single words, each with a blinking bar and its object: "Those." (document), "lawsuits." (gavel), "didn't" (stamp), "go away." (coin). An ink strike runs through "go away." on "away" (12.76). | Staccato words with a cursor bar ("action. \|") |
+| J | 13.63–17.6 | paper | "They're still listed in Note 23 of the same filing." | The letters N o t e 2 3, small and rotated, drift across the paper. On "Note" (14.90–15.18) they fly into "Note 23" at 250 px; "23" lands on "23". THE BOEING COMPANY · FY2025 10-K · ITEM 8 types on "listed". The real Note 23 sentence types small underneath (15.3). On "same" (16.08) a red pen loops "Note 23" twice, and "FY2025 10-K" is underlined on "filing" (16.42). At 17.04 a dry-brush ink stroke sweeps across the frame into the cut. | Scattered letters assembling into a word that gets a red scribble; brush stroke |
+| K | 17.6–19.876 | paper | "If you only read the latest report," | The latest Item 1A page, whole. Brackets snap round it on "only" (17.84). "latest" is handwritten in red with an arrow (18.5). An amber highlighter band reads down the page (18.56–19.8). | Brackets, handwriting, marker |
+| L | 19.876–20.434 | dark | "you never" | "never." with a blinking bar. | Staccato word |
+| M | 20.434–22.42 | paper → cobalt | "see what was taken out, so…" | The same page. The paragraph that was taken out is outlined in red dashes. On "taken" (20.8) it is torn out: it lifts, then flies off, and the page shakes. The hole left behind is cobalt. A white line draws across the hole (21.55). On "so" (22.0) the hole opens to the whole frame (clip, 0.42 s), and the grain and vignette clear: the product world. | Before/after split |
+| — | 22.0–25.6 | cobalt | "so we built Elide." | Unchanged s04: the line docks as the mark's stem, the mark draws, and "Elide" slides out on "Elide" (23.1). | |
+
+Truth: the struck sentence (B, E) is the verbatim FY2024 Item 1A sentence. The Note 23 sentence (J) is verbatim from the FY2025 10-K, Item 8, Note 23. The filing dates are the filings' own. The page texture in K/M is real Boeing Item 1A text. The airliner is generic, with no airline marks.
+
+**Texture and marks (seek-safe).**
+- Paper and cards: a static, seeded `feTurbulence` fibre tile plus large blotches, multiplied over the ground colour.
+- Film grain: two seeded noise tiles (light specks in screen mode, dark specks in multiply). The timeline steps them to a hashed offset 15 times a second (`compositions/grain.html`), under a warm multiply vignette. All of it fades out at 22.0–22.4. The older static grain stays for the whole film, as before.
+- Gate weave: each intro scene's frame is stepped ±1.3 px by a hash, 15 times a second.
+- Pen loops, pen lines and brushes: generated at build time with a seeded PRNG (`tools/analog.mjs`) and roughened by a fixed-seed displacement filter. The dry brush is a tapered body plus 11 bristle streaks, drawn on through a mask.
+- There is no `Math.random`, `Date.now` or CSS animation. The registry's `grain-overlay`, `vignette`, `hw-callout-circle` and `marker-highlight` were installed and read. The grain overlay drives its texture with an infinite CSS animation, so its look was rebuilt as timeline-stepped tiles. The pen loop follows hw-callout-circle's boiled-ellipse idea.
+
+**Captions.** The style follows the ground under most of the group. On paper and amber, ink words sit on a paper pill (`p`, active word crimson). On dark and crimson, warm-white words sit on an ink pill (`k`, amber underline). After 22.0 the r3 rules apply. The position is unchanged (top 935, baseline ≈ 991).
+
+**Flash budget.** Light↔dark cuts are rare and spaced: 1.883 (amber→paper, small), 6.34, 13.63, 19.876 and 20.434. The fast staccato alternates dark with crimson, never with white: at most 3 cuts in any 1 s window.
+
+### Payoff (80.4–93.0), rebuilt
+
+| Time | What happens |
+|---|---|
+| 80.55 | On the press (s15's own click and ripple, unchanged), a small stopwatch and its count ("0.0 s") start beside Ask Savant. They run in real time through the 0.5 s of silence. |
+| 82.2 | Cobalt floods out of the button (as before). The watch grows into a 580 px dial (60 ticks, 0–11, a sweep arc, a needle), and the count grows into the 220 px readout beside it. The count fast-forwards 1.7 → 10.8 s, accelerating (power1.in), with a tick run underneath. ANSWER TIME · SPED UP, "answered from cache" and "423,040 of 423,086 tokens from cache" settle in. |
+| 84.06 | On "later" the needle locks on 10.8, and the ring pulses once (mark-lock). |
+| 84.3 | The flood folds into the right-hand panel, and the dial, the readout and the token line ride into it. |
+| 84.86 | On "pointed" an amber line leaves the needle's tip along the needle, arcs over and lands on "Note 23" in the answer (measured from the laid-out text). |
+| 85.18 | The answer card unfurls from the pointer's tip (a circle clip centred on Note 23). The pointer then retracts into Note 23 as its amber highlight lands (85.54). |
+| 86.78 / 89.58 | The quote, then the dollar sentence, highlight word by word (unchanged). |
+| 89.55–90.38 | "no dollar figure": in the panel, DOLLAR FIGURE FOR THE LAWSUITS, a "$", an empty dashed slot and a waiting cursor. On "figure" a crimson NOT STATED tag slams on. This is true to the answer ("No separate dollar figure is stated for those lawsuits in the latest 10-K"). |
+| 92.2 | Push up into s17, as before. |
+
+The s16 slot now starts at 80.4, over s15's last 2.5 s, so the watch can start on the press. Nothing else in s15 changed.
+
+### Sound
+
+`cues.json` has a new `fx` list (time, effect, gain), and `video/tools/master.py` places it:
+- the impact on "January";
+- paper on each cut to paper;
+- the strike on the bar (2.42);
+- keys on every typed line;
+- presses on the brackets and the staccato cuts;
+- the whoosh on the flare (9.6) and on the brush (17.04);
+- the tear (20.8);
+- the card-spin on the letters assembling;
+- an impact on "23";
+- the payoff: ticks (82.25), mark-lock (84.06), a whoosh on the pointer, paper on the unfurl, a press and a strike on the dollar field.
+
+The old intro paper cues and the two intro seam whooshes were removed. The master was rebuilt with `master.py bed-f 0`.

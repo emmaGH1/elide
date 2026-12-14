@@ -347,6 +347,12 @@
  ],
  "fx": [
   {
+   "t": 0.04,
+   "name": "keys",
+   "gain": -16,
+   "what": "the card's tiny line types from frame 0"
+  },
+  {
    "t": 1.14,
    "name": "impact",
    "gain": -7,

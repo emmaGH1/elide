@@ -361,7 +361,7 @@ const cues = {
   ],
   // r4: effects on the analog intro's cuts and marks, and on the payoff's watch, pointer and empty dollar field
   fx: [
-    [1.14, "impact", -7, "'January' slams onto the amber card"], [1.883, "paper", -14, "cut to paper"], [2.53, "paper", -12, "the ink scribble chases the bar"],
+    [0.04, "keys", -16, "the card's tiny line types from frame 0"], [1.14, "impact", -7, "'January' slams onto the amber card"], [1.883, "paper", -14, "cut to paper"], [2.53, "paper", -12, "the ink scribble chases the bar"],
     [3.02, "keys", -15, "'Item 1A. Risk Factors' types"], [3.68, "press", -16, "selection brackets snap"], [4.0, "paper", -12, "red pen loop on 'factors'"],
     [4.72, "keys", -17, "the filing line types"], [5.12, "paper", -14, "'annual report' handwritten"], [6.34, "whoosh-b", -12, "hard cut to the dark airliner shot"],
     [6.8, "keys", -16, "'lawsuits.' types"], [8.08, "keys", -18, "the flight line types"], [9.6, "whoosh-a", -6, "the cobalt flare sweeps in on the bed's drop"],

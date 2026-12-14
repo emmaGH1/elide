@@ -30,10 +30,10 @@ const LINE0 = { x1: P3.x + 30, x2: P3.x + P3.w - 30, y: P3.y + P3.scar - 1.5 };
 const GROUND_CSS = `
 $ .sh { position: absolute; inset: 0; overflow: hidden; }
 $ .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-$ .paper { background-color: ${A4.paper}; background-image: url("${PAPER_FIBRE}"), url("${PAPER_BLOTCH}"); background-size: 480px 480px, 1920px 1080px; }
-$ .amber { background-color: ${A4.amber}; background-image: url("${PAPER_FIBRE}"), url("${PAPER_BLOTCH}"); background-size: 480px 480px, 1920px 1080px; }
-$ .crimson { background-color: ${A4.crimson}; background-image: url("${PAPER_FIBRE}"), radial-gradient(ellipse 1300px 800px at 50% 45%, rgba(255,90,60,.18), rgba(0,0,0,0) 70%); background-size: 480px 480px, 100% 100%; }
-$ .dark { background-color: ${A4.dark}; background-image: radial-gradient(ellipse 1400px 900px at 50% 50%, #1D1A17, ${A4.dark} 70%); }
+$ .paper { box-shadow: 0 0 0 60px ${A4.paper}; background-color: ${A4.paper}; background-image: url("${PAPER_FIBRE}"), url("${PAPER_BLOTCH}"); background-size: 480px 480px, 1920px 1080px; }
+$ .amber { box-shadow: 0 0 0 60px ${A4.amber}; background-color: ${A4.amber}; background-image: url("${PAPER_FIBRE}"), url("${PAPER_BLOTCH}"); background-size: 480px 480px, 1920px 1080px; }
+$ .crimson { box-shadow: 0 0 0 60px ${A4.crimson}; background-color: ${A4.crimson}; background-image: url("${PAPER_FIBRE}"), radial-gradient(ellipse 1300px 800px at 50% 45%, rgba(255,90,60,.18), rgba(0,0,0,0) 70%); background-size: 480px 480px, 100% 100%; }
+$ .dark { box-shadow: 0 0 0 60px ${A4.dark}; background-color: ${A4.dark}; background-image: radial-gradient(ellipse 1400px 900px at 50% 50%, #1D1A17, ${A4.dark} 70%); }
 $ .tag { font-family: "IBM Plex Mono", monospace; font-size: 20px; letter-spacing: .14em; color: rgba(22,19,15,.62); white-space: nowrap; }
 $ .tag.w { color: rgba(255,248,236,.86); }
 $ .cur { display: inline-block; width: .085em; height: .78em; margin-left: .12em; background: currentColor; vertical-align: -0.04em; }
@@ -114,8 +114,8 @@ $ #s01-co { left: 0; right: 0; top: 418px; text-align: center; font-size: 16px; 
     html: `
 <div class="sh amber" id="s01-a">
   <i class="perf" style="top:150px;"></i><i class="perf" style="top:872px;"></i>
-  <p class="abs tag" style="left:150px; top:94px;">THE BOEING COMPANY · FORM 10-K</p>
   <p class="abs tag" style="right:150px; top:94px;">FY2025 · FILED 30 JAN 2026</p>
+  <p class="abs tag" id="s01-pre" style="left:592px; top:528px; font-size:22px; color:rgba(22,19,15,.8);"><span id="s01-pret"></span><i class="cur" id="s01-precur"></i></p>
   <p class="abs" id="s01-in">In</p>
   <p class="abs" id="s01-jan">January</p>
 </div>
@@ -147,6 +147,10 @@ $ #s01-co { left: 0; right: 0; top: 418px; text-align: center; font-size: 16px; 
 // shot A · amber card (0 – 1.883): "In" types small, "January" slams in full width
 cut("#s01-a", 0, 1.883);
 tl.fromTo(".perf", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power2.out", stagger: 0.12 }, 0.05);
+// frame 0: a tiny typed line in the middle of the card (the scale "January" then slams over)
+typeText($("#s01-pret"), "THE BOEING COMPANY · ANNUAL REPORT ON FORM 10-K", 0.04, 0.62);
+blinkCur("#s01-precur", 0.7, 1.14);
+tl.set("#s01-pre", { opacity: 0 }, at(1.14));
 tl.set("#s01-in", { opacity: 0 }, 0); tl.set("#s01-in", { opacity: 1 }, at(0.9));
 slam("#s01-jan", 1.14, 1.4);
 shake("#s01-a", 1.16, 10);
