@@ -12,3 +12,8 @@ __pycache__/
 .env*
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# film: large or regenerable media
+video/assets/**/*.webm
+video/assets/mix/
+video/renders/

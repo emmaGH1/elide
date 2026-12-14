@@ -1,0 +1,99 @@
+{
+ "at": "2026-12-14T07:15:26.461Z",
+ "url": "https://elide-sec.vercel.app",
+ "viewport": [
+  1280,
+  720,
+  2
+ ],
+ "events": [
+  {
+   "name": "loaded",
+   "t": 1.58
+  },
+  {
+   "name": "type-start",
+   "t": 3.72
+  },
+  {
+   "name": "press",
+   "t": 5.19
+  },
+  {
+   "name": "result",
+   "t": 67.65
+  },
+  {
+   "name": "card-1",
+   "t": 72.09
+  },
+  {
+   "name": "card-2",
+   "t": 74.89
+  },
+  {
+   "name": "card-3",
+   "t": 76.89
+  },
+  {
+   "name": "moved",
+   "t": 79.09
+  },
+  {
+   "name": "receipt",
+   "t": 80.84
+  },
+  {
+   "name": "proof-card",
+   "t": 81.98
+  },
+  {
+   "name": "followup-type",
+   "t": 83.89
+  },
+  {
+   "name": "followup-send",
+   "t": 88.11
+  },
+  {
+   "name": "followup-answer",
+   "t": 100.19
+  },
+  {
+   "name": "end",
+   "t": 109.68
+  }
+ ],
+ "api": [
+  [
+   "https://elide-sec.vercel.app/api/audit",
+   200
+  ],
+  [
+   "https://elide-sec.vercel.app/api/followup",
+   200
+  ]
+ ],
+ "headText": "Boeing quietly dropped 3 risk warnings. 1 still sits in the footnotes.Live run, 14 December 2026. 423,050 tokens from 5 complete 10-K filings, read in one SubQ Savant call with nothing trimmed.FY2025 10-KFY2024 10-KFY2023 10-KFY2022 10-KFY2021 10-K",
+ "topics": [
+  "Pending Spirit AeroSystems acquisition risks (completion, integration, assumed net debt)",
+  "Concentration of the customer financing portfolio among certain customers and aircraft types",
+  "COVID-19 pandemic risks to operations, liquidity and customer demand"
+ ],
+ "cardText": [
+  "Last printed FY2024, 3 Feb 2025. Gone by FY2025, 30 Jan 2026. Medium severity.\n\nPending Spirit AeroSystems acquisition risks (completion, integration, assumed net debt)\nRemoved from Item 1A\n“On June 30, 2024, we entered into an Agreement and Plan of Merger (Merger Agreement) to acquire Spirit in an all-stock transaction that will include the assumption of Spirit's net debt at closing.”\n\nResolved or reworded\nNote 2 / Item 7\n\nNote 2 records that the acquisition closed December 8, 2025 at total consideration of $8,371 million, including $948 million of Spirit debt repaid and $3,279 million of long-term debt assumed, with provisional goodwill of $9,997 million and $1,065 million of off-market contract liabilities. Item 7 confirms Spirit (approximately 15,000 employees) is now consolidated, so the standalone 'pending acquisition' risk no longer appears in Item 1A.\n\nWhy it matters. The deal-closing and integration uncertainty has shifted from a contingent risk factor to an actual balance-sheet exposure (goodwill and assumed debt) that investors can only see in Note 2.\n\nSeen in FY2024 10-K, 0000012927-25-000015\nMissing from FY2025 10-K, 0001628280-26-004357",
+  "Last printed FY2024, 3 Feb 2025. Gone by FY2025, 30 Jan 2026. High severity.\n\nConcentration of the customer financing portfolio among certain customers and aircraft types\nRemoved from Item 1A\n“A significant portion of our customer financing portfolio, which is comprised of financing receivables and operating lease equipment, is concentrated among certain customers and in distinct geographic regions.”\n\nStill in the footnotes\nNote 11 / Note 15\n\nNote 11 shows the portfolio has shrunk to $241 million of operating lease equipment (depreciation of $60 million) with leases of one to four years, and financing receivables fully collected in 2025. Note 15 still lists $15,229 million of aircraft financing commitments, of which $11,904 million relates to customers believed to have less than investment-grade credit, with no reserve concluded as required because of collateralization and interest rates.\n\nWhy it matters. The $15.2 billion of financing commitments, mostly to sub-investment-grade customers, remains a live liquidity and credit exposure even though the concentration risk factor was dropped from Item 1A.\n\nSeen in FY2024 10-K, 0000012927-25-000015\nMissing from FY2025 10-K, 0001628280-26-004357",
+  "Last printed FY2021, 31 Jan 2022. Gone by FY2025, 30 Jan 2026. Medium severity.\n\nCOVID-19 pandemic risks to operations, liquidity and customer demand\nRemoved from Item 1A\n“We face significant risks related to the spread of the COVID-19 virus and developments surrounding the global pandemic have had, and will continue to have, significant effects on our business”\n\nGone from the filing entirely\nItem 7 / Note 1\n\nItem 7 for 2025 attributes revenue and margin movements to deliveries, the $5,283 million combined 777X and 767 reach-forward losses, and BDS fixed-price charges rather than pandemic disruption, and no COVID-related charge, accrual or valuation allowance is separately identified in Note 1, Note 6 or Note 15.\n\nWhy it matters. A former standalone risk section has been fully absorbed with no residual disclosure, so readers cannot see how past pandemic-driven costs and impairment judgments were resolved.\n\nSeen in FY2021 10-K, 0000012927-22-000010\nMissing from FY2025 10-K, 0001628280-26-004357"
+ ],
+ "receiptText": "No-rationing receiptSavant read every filing whole, in one call.Input tokens423,050Trimmed0% trimmedComplete 10-K filings5SEC data loaded2.03 MBRetrieval or chunkingNoneOutput tokens4,780Time61.4 sCost on Savant$0.0066Claude Haiku 5.5$1.1174, 169× moreGemini 3.1 / Hydrogen$1.3229, 200× moreClaude Sonnet 5.5$0.8939, 135× moreResponse chatcmpl-mxmxs17x_pk2fmd, tag live-1797232415381Download proof card",
+ "followup": {
+  "seconds": 15.4,
+  "answer": "The latest 10-K, filed 2026-01-30, does not use the name “Flight 1282.” It instead refers to the January 2024 737-9 door plug accident.\n\nThe still-persisting legal-action language is in Item 8, Note 23, Legal Proceedings: “Multiple investigations and legal actions, including securities lawsuits, were also initiated as a result of the January 2024 737-9 door plug accident.” The same accident is also referenced in Item 1, Business — Regulatory Matters (Commercial Aircraft) and in the Item 7 Overview, but those passages do not specifically describe the Flight 1282 lawsuits. No separate dollar figure is stated for those lawsuits in the latest 10-K; Note 23 says the Company cannot reasonably estimate a range of loss not covered by insurance and in excess of accrued amounts.",
+  "meta": "423,040 of 423,086 input tokens served from cache (100%), answered in 10.8 s."
+ },
+ "failClosed": {
+  "method": "page.route('**/api/audit**') aborted, as in checks/journey.mjs J3!",
+  "errText": "The audit stopped. Nothing was shown.Couldn't reach the audit server: the network request was blocked or dropped. No partial or cached result is shown.Elide never fills a gap with a made-up or partial answer.Try again",
+  "resultShown": 0
+ }
+}

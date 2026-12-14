@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- Film storyboard v5 (21 beats, real UI from a live BA run on 2026-12-14 in `docs/storyboard/ui/live/`, stroke as the thread, follow-up payoff, proof card) is in `docs/FILM.md` + `docs/storyboard/`. `GATE film` re-proposed. Voice decided (ElevenLabs Anne `nGEQDWp629ZOfm5BWYUs`, eleven_v4, stability 0.85, founder read); music and effects from ElevenLabs. After approval: music, beat grid, voice, SFX, then record (follow-up markdown fix deployed 2026-12-14 as `a7bb173`, J1–J4 green; post-fix captures in `docs/storyboard/ui/live2/`) and build. Freeze at 2026-12-15T04:53Z.
+- GATE film approved 2026-12-14 (v5). Film build lives in `video/`. Done: voice (8 takes, `video/assets/voice/`, timeline `video/tools/timeline.json`, 2:31), three music beds + rough mixes (`video/assets/music/`, `video/assets/mix/rough-bed-{a,b,c}.mp3`) waiting for the human to pick one by ear, fresh 2x capture of a live BA run (`video/assets/ui/`, run `chatcmpl-mxmxs17x_pk2fmd`: 3 deleted, $0.0066 cached read, follow-up 10.8 s quoting Note 23) and a genuine fail-closed run (`video/assets/ui-real-fail/`). Voice p4/p5 rewritten to this run's numbers (cached read under a cent; cold read about four cents, 25x less than Haiku). Next: human picks bed → regenerate it to the 151 s timeline → SFX → HyperFrames build → 720p preview for the human. Freeze at 2026-12-15T04:53Z.
 
 ## later (parked: moves no journey step yet)
 

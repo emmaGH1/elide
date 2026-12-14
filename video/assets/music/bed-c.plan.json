@@ -1,0 +1,137 @@
+{
+ "positive_global_styles": [
+  "premium product launch film score",
+  "minimal modern electronic",
+  "100 BPM, steady 4/4",
+  "deep warm sub bass leads",
+  "soft felt piano motif",
+  "clean muted plucks",
+  "tight dry kick",
+  "spacious, confident, calm",
+  "instrumental",
+  "mixed to sit under a voiceover",
+  "bright and optimistic",
+  "felt piano leads the melody",
+  "soft house groove",
+  "warm Rhodes chords"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "choir",
+  "lyrics",
+  "EDM drop",
+  "dubstep",
+  "trap hi-hats",
+  "epic orchestral",
+  "cheesy corporate ukulele",
+  "lo-fi vinyl crackle",
+  "guitar solo"
+ ],
+ "sections": [
+  {
+   "section_name": "Cold open",
+   "duration_ms": 24000,
+   "positive_local_styles": [
+    "sparse and tense",
+    "low sub pulse on every bar",
+    "a single felt piano note motif",
+    "clock-like tick",
+    "lots of space"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "full beat"
+   ],
+   "lines": []
+  },
+  {
+   "section_name": "The product",
+   "duration_ms": 26000,
+   "positive_local_styles": [
+    "kick enters on the first bar",
+    "warm bass groove",
+    "plucks rise",
+    "forward motion, curious"
+   ],
+   "negative_local_styles": [
+    "big drop"
+   ],
+   "lines": []
+  },
+  {
+   "section_name": "Findings",
+   "duration_ms": 31000,
+   "positive_local_styles": [
+    "steady groove",
+    "piano motif returns over the bass",
+    "light percussion",
+    "focused"
+   ],
+   "negative_local_styles": [
+    "build-up riser"
+   ],
+   "lines": []
+  },
+  {
+   "section_name": "Payoff",
+   "duration_ms": 12000,
+   "positive_local_styles": [
+    "opens with half a bar of near silence",
+    "then the full warm bed lands",
+    "fuller chords, uplifting"
+   ],
+   "negative_local_styles": [],
+   "lines": []
+  },
+  {
+   "section_name": "Receipt",
+   "duration_ms": 12000,
+   "positive_local_styles": [
+    "light and crisp",
+    "plucks and soft clap",
+    "bright"
+   ],
+   "negative_local_styles": [],
+   "lines": []
+  },
+  {
+   "section_name": "Fail closed",
+   "duration_ms": 8000,
+   "positive_local_styles": [
+    "filtered and darker",
+    "bass only, low-pass",
+    "held tension"
+   ],
+   "negative_local_styles": [
+    "drums"
+   ],
+   "lines": []
+  },
+  {
+   "section_name": "Results",
+   "duration_ms": 22000,
+   "positive_local_styles": [
+    "full confident groove",
+    "piano motif and bass together",
+    "rising energy, satisfying"
+   ],
+   "negative_local_styles": [
+    "aggressive"
+   ],
+   "lines": []
+  },
+  {
+   "section_name": "Outro",
+   "duration_ms": 10000,
+   "positive_local_styles": [
+    "resolve to the home chord",
+    "elements drop out one by one",
+    "final piano note rings out"
+   ],
+   "negative_local_styles": [
+    "abrupt ending"
+   ],
+   "lines": []
+  }
+ ]
+}
