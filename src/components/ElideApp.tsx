@@ -228,7 +228,13 @@ export default function ElideApp() {
       if (!terminal) {
         fail("The audit stream ended before Savant returned a result. Nothing was rendered.");
       }
-      reader.cancel().catch(() => undefined);
+      // Let the stream end on its own (the server closes right after the result) instead of cancelling it.
+      if (terminal) {
+        for (;;) {
+          const { done } = await reader.read().catch(() => ({ done: true }));
+          if (done) break;
+        }
+      }
     } catch (e) {
       if (controller.signal.aborted && abortRef.current !== controller) return; // superseded run
       fail(humanizeError(e));
