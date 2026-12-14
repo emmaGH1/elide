@@ -386,3 +386,28 @@ The s16 slot now starts at 80.4, over s15's last 2.5 s, so the watch can start o
 - the payoff: ticks (82.25), mark-lock (84.06), a whoosh on the pointer, paper on the unfurl, a press and a strike on the dollar field.
 
 The old intro paper cues and the two intro seam whooshes were removed. The master was rebuilt with `master.py bed-f 0`.
+
+**The opening frame.** After the first render, frames 0–0.9 s showed an empty amber card. The card now types a tiny line, THE BOEING COMPANY · ANNUAL REPORT ON FORM 10-K, from frame 0 (0.04–0.66 s, keys), and "January" slams over it at 1.14 s.
+
+**Edges.** In the first render, the shakes and the gate weave let a 1–10 px sliver of the cobalt world show at the frame edge. Every analog ground now carries a 60 px box-shadow of its own colour past the frame, and the snapshots at 1.19 s and 2.52 s are clean.
+
+### r4 render and checks
+
+- `npx hyperframes check --json`: ok, 0 errors. The new warnings are intentional:
+  - `line_unread` on the 0.27 s staccato words;
+  - `text_below_floor` on the mono tags and the dial numerals;
+  - the page texture.
+- Snapshots looked at, next to the reference contact sheets:
+  - intro: 0.3, 0.5, 1.2, 1.3, 1.6, 2.3, 2.52, 2.7, 2.75, 2.9, 3.5, 4.4, 4.6, 5.6, 6.6, 8.5, 9.75, 9.9, 10.0, 10.8, 10.9, 11.5, 11.8, 12.3, 12.6, 13.0, 14.2, 15.4, 16.5, 16.7, 17.25, 17.3, 17.5, 17.7, 18.9, 20.1, 20.6, 21.0, 21.3, 21.8, 22.05, 22.12, 22.15, 22.3, 22.6, 23.3 and 24.0;
+  - payoff: 80.7, 81.8, 82.35, 82.7, 83.4, 84.1, 84.6, 85.0, 85.3, 85.7, 87.6, 90.1, 90.7, 92.0, 92.6 and 93.2.
+- Renders:
+  - `video/renders/elide-film-review-r4-1080.mp4`: 1920 × 1080, 30 fps, 152.0 s, 328 MB. The heavier boiling grain is the reason it is three times the r3 size.
+  - `video/renders/elide-film-review-r4-720.mp4`: 30 MB.
+- Contact sheets at 4 fps:
+  - `video/renders/elide-film-review-r4-sheet-0-25.jpg`;
+  - `video/renders/elide-film-review-r4-sheet-80-93.jpg`.
+- Loudness (ebur128 on the render): −15.0 LUFS integrated, −1.6 dBFS peak.
+- Flash scan: `video/tools/flashscan.py` on the 1080p render, 4,560 frames at 160 × 90 grey.
+  - Big luminance flips (a mean-luma jump over 40/255): 7 in the whole film. They are at 6.37, 13.63, 17.60, 19.90, 20.47, 82.23 and 82.27 s. There are at most **2 in any 1 s window** (limit 3).
+  - The dark↔crimson staccato cuts stay under the flip threshold.
+  - A→B→A events: 1, at 70.0 s. That is the untouched s14 → s15 push (frame change 7.6 that settles back). r3b gives the identical detection at the same frame, so it was already there and is not a light flash.
