@@ -116,11 +116,15 @@ The camera skims the surface, dives through the struck line into the strata, tra
    - real app pieces composited into the sky.
 5. A cold test with someone who hasn't seen it, on mute, over F1–F8.
 
-## Decisions needed from the human
+## Decided by the human (2026-12-14)
 
-1. **Approve this board** (`GATE film`).
-2. **Music:**
-   - (a) generate a 2:30 track with ElevenLabs Music on your Creator plan (credits, not money);
-   - (b) send a track you like;
-   - (c) I shortlist 2–3 royalty-free tracks.
-3. **Voice:** your cloned voice, or a stock ElevenLabs narrator (I'll send 2–3 short samples).
+- **Voice:** "Anne - Youthful & Warm", from the ElevenLabs library (`nGEQDWp629ZOfm5BWYUs`; young American, upbeat, narration). Added to the account as "Anne (Elide film)", model `eleven_v4`.
+  - Sample of the hook: `docs/storyboard/audio/voice-sample-hook.mp3` (6.5 s, 48 credits).
+  - It came back with word timestamps. The subtitle builder must drop bracketed direction tags such as `[short pause]`, which come back as "words".
+- **Music and sound effects:** ElevenLabs (Music and Sound Effects) through the ElevenLabs MCP, on Creator plan credits, not money.
+  - Music is generated first, to the final beat map, and every cut is placed on its grid.
+  - Effects are one take per cue: pen strike, the 0 landing, keys, click, paper layers, receipt printer, whooshes on camera moves, and the flood hit.
+
+## Still open
+
+1. **Approve the board** (`GATE film`): v4 as is, or `no` for v5. v5 means more real UI, the stroke as the thread through every scene, the follow-up question and the proof card added, and about 20 beats.
