@@ -110,9 +110,9 @@ tl.set("#s19-scr", { opacity: 1 }, at(111.2));
 tl.fromTo("#s19-scr", { scale: 1100 / 1920, x: 0, y: -70.5, rotationY: -90 }, { rotationY: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, at(111.2));
 // it grows into a big framed window, the camera pushes into the error card, then the window steps back for the words
 tl.to("#s19-scr", { scale: 1500 / 1920, y: -88, duration: 0.8, ease: "power3.inOut" }, at(111.6));
-tl.fromTo("#s19-pan", { scale: 1, x: 0, y: 0 }, { scale: 1.32, x: -31, y: -100, duration: at(117.7) - at(112.2), ease: "sine.inOut" }, at(112.2));
+tl.fromTo("#s19-pan", { scale: 1, x: 0, y: 0 }, { scale: 1.32, x: -31, y: -134, duration: at(117.7) - at(112.2), ease: "sine.inOut" }, at(112.2));
 tl.to("#s19-scr", { scale: .62, x: -270, y: -60, duration: 0.9, ease: "power3.inOut" }, at(117.7));
-tl.to("#s19-pan", { scale: 1.36, x: -40, y: -106, duration: at(121.6) - at(117.7), ease: "none" }, at(117.7));
+tl.to("#s19-pan", { scale: 1.36, x: -40, y: -142, duration: at(121.6) - at(117.7), ease: "none" }, at(117.7));
 POP("#s19-tag", 112.0, { y: 10, opacity: 0 }, 0.5);
 tl.to("#s19-tag", { x: -115, y: -48, duration: 0.9, ease: "power3.inOut" }, at(117.7));
 draw(".s19-st1", 112.56, 0.75, "power2.inOut");

@@ -129,6 +129,9 @@ tl.fromTo("#s15-focus", { opacity: 0 }, { opacity: 1, duration: 0.2 }, at(75.7))
 // focus: while the camera is on the box, the rest of the panel sinks under a paper veil (the caption reads on clean paper)
 tl.fromTo("#s15-veil", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, at(75.5));
 tl.to("#s15-veil", { opacity: 0, duration: 0.6, ease: "power2.inOut" }, at(79.45));
+// r3: the cached list steps out while the camera is pushed in, so the frame edge never cuts through it
+tl.to(["#s15-k", ".s15-f"], { opacity: 0, duration: 0.3, ease: "power1.in" }, at(75.45));
+tl.fromTo(["#s15-k", ".s15-f"], { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out", immediateRender: false }, at(80.15));
 // typewriter: one span per character, a steady hand with small irregular gaps and a beat at each space
 const chars = $$("#s15-typed .ch");
 const gaps = chars.map((c, i) => 0.045 + 0.018 * Math.abs(Math.sin(i * 12.9898) % 1) + (c.textContent === " " ? 0.035 : 0));

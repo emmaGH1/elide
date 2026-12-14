@@ -231,6 +231,9 @@ tl.fromTo("#s15-focus", { opacity: 0 }, { opacity: 1, duration: 0.2 }, at(75.7))
 // focus: while the camera is on the box, the rest of the panel sinks under a paper veil (the caption reads on clean paper)
 tl.fromTo("#s15-veil", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, at(75.5));
 tl.to("#s15-veil", { opacity: 0, duration: 0.6, ease: "power2.inOut" }, at(79.45));
+// r3: the cached list steps out while the camera is pushed in, so the frame edge never cuts through it
+tl.to(["#s15-k", ".s15-f"], { opacity: 0, duration: 0.3, ease: "power1.in" }, at(75.45));
+tl.fromTo(["#s15-k", ".s15-f"], { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out", immediateRender: false }, at(80.15));
 // typewriter: one span per character, a steady hand with small irregular gaps and a beat at each space
 const chars = $$("#s15-typed .ch");
 const gaps = chars.map((c, i) => 0.045 + 0.018 * Math.abs(Math.sin(i * 12.9898) % 1) + (c.textContent === " " ? 0.035 : 0));
@@ -391,9 +394,9 @@ tl.set("#s19-scr", { opacity: 1 }, at(111.2));
 tl.fromTo("#s19-scr", { scale: 1100 / 1920, x: 0, y: -70.5, rotationY: -90 }, { rotationY: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, at(111.2));
 // it grows into a big framed window, the camera pushes into the error card, then the window steps back for the words
 tl.to("#s19-scr", { scale: 1500 / 1920, y: -88, duration: 0.8, ease: "power3.inOut" }, at(111.6));
-tl.fromTo("#s19-pan", { scale: 1, x: 0, y: 0 }, { scale: 1.32, x: -31, y: -100, duration: at(117.7) - at(112.2), ease: "sine.inOut" }, at(112.2));
+tl.fromTo("#s19-pan", { scale: 1, x: 0, y: 0 }, { scale: 1.32, x: -31, y: -134, duration: at(117.7) - at(112.2), ease: "sine.inOut" }, at(112.2));
 tl.to("#s19-scr", { scale: .62, x: -270, y: -60, duration: 0.9, ease: "power3.inOut" }, at(117.7));
-tl.to("#s19-pan", { scale: 1.36, x: -40, y: -106, duration: at(121.6) - at(117.7), ease: "none" }, at(117.7));
+tl.to("#s19-pan", { scale: 1.36, x: -40, y: -142, duration: at(121.6) - at(117.7), ease: "none" }, at(117.7));
 POP("#s19-tag", 112.0, { y: 10, opacity: 0 }, 0.5);
 tl.to("#s19-tag", { x: -115, y: -48, duration: 0.9, ease: "power3.inOut" }, at(117.7));
 draw(".s19-st1", 112.56, 0.75, "power2.inOut");
