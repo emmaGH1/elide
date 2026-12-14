@@ -343,7 +343,6 @@ const cues = {
     { t: 23.1, name: "mark-lock", beat: "s04", what: "the mark locks and 'Elide' slides out; one ring" },
     { t: 27.42, name: "press", beat: "s05", what: "Run the audit pressed on 'Elide'; the disc grows" },
     { t: 42.84, name: "zero", beat: "s09", what: "the odometer locks on 423,050 ('thousand')" },
-    { t: 82.2, name: "flood", beat: "s16", what: "cobalt floods after 0.5 s of silence: 10.8 s from cache" },
     { t: 143.2, name: "mark-lock", beat: "s21", what: "the mark locks as 'Elide' is said" },
   ],
   seams: seams.map((s) => ({ ...s, move: MOVES[`${s.from}>${s.to}`] })),
@@ -385,7 +384,9 @@ const cues = {
     [17.04, "whoosh-b", -8, "the brush stroke sweeps the frame"], [17.6, "paper", -14, "cut to the latest report"], [17.84, "press", -16, "brackets snap on the page"],
     [18.5, "paper", -14, "'latest' handwritten"], [19.876, "press", -10, "cut to 'never.'"], [20.434, "press", -12, "cut back to the page"],
     [20.8, "paper", -5, "the paragraph is torn out"],
-    [84.06, "mark-lock", -9, "the watch locks on 10.8 s ('later')"], [84.86, "whoosh-b", -14, "the needle's pointer draws to Note 23"], [85.18, "paper", -14, "the answer unfurls from the pointer's tip"],
+    // r5 (5c): no slam on the flood: an air swell rises out of the silence and peaks (0.45 s in) as the flood opens at 82.2;
+    // it has decayed before "Eleven" (83.07). No hit when the needle locks on "later" (84.06).
+    [81.75, "air-swell", -10, "the flood: a swell of air, peak on 82.2"], [84.86, "whoosh-b", -14, "the needle's pointer draws to Note 23"], [85.18, "paper", -14, "the answer unfurls from the pointer's tip"],
     [89.6, "press", -14, "the empty dollar field"], [90.38, "strike", -9, "NOT STATED"],
   ].map(([t, name, gain, what]) => ({ t, name, gain, what })),
   stroke: [

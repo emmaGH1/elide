@@ -1,0 +1,83 @@
+# lane 2 · ~1:24 sound (item 3), measured on video/film/assets/mix/master.wav (master.py bed-f 0)
+
+RMS / peak dBFS in 100 ms steps, 81.5-85.0 s
+
+## before
+  81.50 rms  -17.7 pk   -5.7
+  81.60 rms  -26.3 pk  -13.8
+  81.70 rms  -36.7 pk  -15.8
+  81.80 rms -120.0 pk -240.0
+  81.90 rms -120.0 pk -240.0
+  82.00 rms -120.0 pk -240.0
+  82.10 rms -120.0 pk -240.0
+  82.20 rms   -7.2 pk   -0.3
+  82.30 rms  -10.6 pk   -0.6
+  82.40 rms  -15.9 pk   -4.8
+  82.50 rms  -17.7 pk   -7.7
+  82.60 rms  -21.4 pk  -10.8
+  82.70 rms  -25.4 pk  -13.3
+  82.80 rms  -25.6 pk  -12.4
+  82.90 rms  -10.1 pk   -0.4
+  83.00 rms  -10.4 pk    0.8
+  83.10 rms  -10.3 pk    0.8
+  83.20 rms   -9.9 pk   -2.6
+  83.30 rms  -13.4 pk   -1.6
+  83.40 rms  -13.0 pk    0.8
+  83.50 rms  -15.0 pk   -3.8
+  83.60 rms   -8.4 pk   -3.0
+  83.70 rms  -16.5 pk   -4.6
+  83.80 rms  -14.2 pk   -3.6
+  83.90 rms  -17.2 pk   -5.9
+  84.00 rms  -12.9 pk   -3.5
+  84.10 rms   -9.0 pk   -3.8
+  84.20 rms   -9.4 pk   -4.7
+  84.30 rms   -9.3 pk   -2.1
+  84.40 rms   -9.4 pk    0.5
+  84.50 rms  -12.2 pk   -1.2
+  84.60 rms  -10.8 pk   -2.0
+  84.70 rms  -24.6 pk   -6.5
+  84.80 rms  -29.0 pk  -15.6
+  84.90 rms  -13.5 pk   -3.5
+
+## after
+  81.50 rms  -17.7 pk   -5.7
+  81.60 rms  -26.3 pk  -13.8
+  81.70 rms  -36.7 pk  -15.8
+  81.80 rms  -64.9 pk  -50.2
+  81.90 rms  -55.7 pk  -40.7
+  82.00 rms  -45.7 pk  -32.1
+  82.10 rms  -33.0 pk  -18.5
+  82.20 rms  -22.1 pk   -9.5
+  82.30 rms  -23.0 pk  -11.0
+  82.40 rms  -25.7 pk  -11.0
+  82.50 rms  -30.0 pk  -18.2
+  82.60 rms  -28.9 pk  -15.8
+  82.70 rms  -28.9 pk  -16.5
+  82.80 rms  -27.6 pk  -13.8
+  82.90 rms  -10.1 pk   -0.8
+  83.00 rms  -10.4 pk    0.8
+  83.10 rms  -10.3 pk    0.8
+  83.20 rms   -9.9 pk   -2.7
+  83.30 rms  -13.4 pk   -1.6
+  83.40 rms  -13.0 pk    0.8
+  83.50 rms  -15.0 pk   -3.8
+  83.60 rms   -8.4 pk   -3.2
+  83.70 rms  -16.5 pk   -4.6
+  83.80 rms  -14.2 pk   -3.6
+  83.90 rms  -17.2 pk   -5.9
+  84.00 rms  -17.5 pk   -6.6
+  84.10 rms  -20.2 pk  -11.5
+  84.20 rms  -29.2 pk  -16.6
+  84.30 rms  -21.7 pk   -7.2
+  84.40 rms  -11.4 pk    0.8
+  84.50 rms  -13.1 pk   -1.5
+  84.60 rms  -10.8 pk   -2.6
+  84.70 rms  -24.9 pk   -6.6
+  84.80 rms  -29.7 pk  -15.3
+  84.90 rms  -13.5 pk   -3.6
+
+## transients (10 ms windows)
+lane2-master-before.wav largest 10 ms rise in 82.1-82.5 s: +167.9 dB at 82.20 s; RMS 81.5-82.15 -25.3 dB, 82.15-82.9 -13.5 dB, 82.9-85.0 -11.6 dB
+master.wav largest 10 ms rise in 82.1-82.5 s: +4.4 dB at 82.25 s; RMS 81.5-82.15 -25.2 dB, 82.15-82.9 -25.8 dB, 82.9-85.0 -13.1 dB
+
+master: -15.0 LUFS integrated, -1.6 dBTP (master.py), LRA 3.4 LU
