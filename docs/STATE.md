@@ -1,13 +1,12 @@
 # state
-> 2026-12-14 19:05Z: the human reviewed r4. Process: storyboards first, then their approval, then implementation with rendered proof per change. The storyboards are being made by a child (`video/storyboard/r5/`): 2–3 intro concepts that keep the plane, a blue/white + 1 accent style pass with no grey or subscript text, plain lower subtitles hidden when kinetic text shows the same words, the old paper split at ~0:21, no stopwatch by Ask Savant, and a new sound at ~1:24 (candidates in `video/renders/sfx-1m24/`). Voice: "Elide" is said 2 ways; samples are in `video/renders/` (`elide-pronunciations.wav`, `pron-A-ih-LIDE.mp3`, `pron-B-EE-lide.mp3`), waiting for the human to choose. NO film code changes until they approve. Freeze is 2026-12-15T04:53Z.
-
+> 2026-12-14 21:10Z: the human approved r5 (intro concept A "Ctrl+F", pronunciation B "EE-lide", all storyboarded changes) and asked for rendered proof per change, no amateur mistakes. Two worktree lanes are building in parallel (claude-opus-5-5): lane 1 = intro 0–17.5 s + paper split 17.5–22.0 s; lane 2 = subtitles, Ask Savant watch removal, 1:24 air swell, global style pass 22 s–end. Voice B is DONE on main: only the word "Elide" was swapped (`video/tools/respell.mjs` + `video/tools/splice.py`); every other word keeps its time to 0.0 ms, p8 starts 0.064 s earlier to cancel its longer first word. Freeze is 2026-12-15T04:53Z.
 > progress is not written here. it's measured: `node scripts/status.mjs` (latest board in `evidence/status/latest.json`).
 
 run: working
 
 ## next action
 
-- GATE film approved 2026-12-14 (v5). Review r1 (after the human's 12 notes) rendered: `video/renders/elide-film-review-r1-720.mp4` (152 s, bed F; voice sync verified by transcription within 0.1 s; fixes logged in `video/film/REVIEW.md`). Waiting for the human's notes on r1; fixes only. Rebuild: `node video/film/tools/build.mjs` -> `python3 video/tools/master.py bed-f 0` -> `npx hyperframes render video/film`. After approval: YouTube upload by the human, film link in README, GitHub push / X post / form need `allow:`. Disk /data is ~96% full: delete old renders before new ones. Freeze at 2026-12-15T04:53Z.
+- When both lanes report: review their proof frames/clips, merge both branches into main (they touch disjoint scenes; resolve lib.mjs/build.mjs by hand), `node video/film/tools/build.mjs`, `python video/tools/master.py bed-f 0` (venv `/data/home/.tmp/aenv`), check, snapshot every changed beat, full render, flash scan, loudness, 720p copy, send proof to the human. After their approval: YouTube upload by the human, film link in README, preflight, push / X post / form each need `allow:`. Disk is tight (~2 GB): delete old renders first.
 
 ## later (parked: moves no journey step yet)
 
