@@ -6,12 +6,11 @@ run: working
 
 ## next action
 
-- Live `a4802d6`, J1 to J4 all green at 04:42 WAT: saved-run backup, share image and metadata, and a stream fix so the J2 check no longer flakes. Next: the human checks the link preview and the saved-run label, then the freeze deliverables (README, film storyboard in docs/FILM.md for approval, JUDGES.md, launch post draft, organizer question sent by the human).
+- Completed 5-ticker SEC EDGAR baseline verification (`evidence/baseline-verification.json`, `CLAIMS.md` held: `15/15` deleted quotes verified in SEC filings / `0/15` in single-filing RAG; `4/4` footnote dollar catches / `0/4` in trimmed Item 1A), populated `scripts/check-live.mjs` (`5 of 5 passed`), added `LICENSE`, captured real product images (`docs/img/`), and wrote product-page `README.md` (all README preflight checks green). Next: write `JUDGES.md` and plan demo film storyboard in `docs/FILM.md` for human `GATE film`, then tick disqualifiers in `docs/BRIEF.md` and prep public repo + `SUBMISSION.md`.
 
 ## later (parked: moves no journey step yet)
 
-- Multi-ticker baseline comparison runs (`BA`, `NVDA`, `TSLA`, `META` vs single-filing RAG baseline for `CLAIMS.md` / `JUDGES.md`).
-- Public GitHub repo publish (`emmaGH1/elide`), README product page, demo film storyboard (`docs/FILM.md` + `GATE film`), and X launch post (waiting for `allow:` when ready).
+- 5-ticker baseline verification (`BA`, `NVDA`, `TSLA`, `SMCI`, `META` vs single-filing RAG & Item-1A-only baselines) completed (`evidence/baseline-verification.json`, `CLAIMS.md` held) and `README.md` product page written; remaining for submission: `JUDGES.md`, demo film storyboard (`docs/FILM.md` + `GATE film`), disqualifiers check, public GitHub push, and X post / form (`allow:` gated).
 
 ## strategy log
 
@@ -23,7 +22,7 @@ run: working
 
 ## handoff
 
-- working on: human review of the cobalt redesign · passing deploy: `7bb9e86` (design source: `docs/design/elide-story.html`) · half-done: none · don't redo: `J1`–`J3!` core flow unless UI/backend changes.
+- working on: freeze deliverables (`JUDGES.md`, `docs/FILM.md` storyboard, `SUBMISSION.md`) · passing deploy: `a4802d6` (`J1`–`J4` green) · verified live checks: `node scripts/check-live.mjs` (`5/5` pass) · don't redo: `README.md` unless adding the final YouTube film link after `GATE film`.
 
 ## friction log
 

@@ -1,0 +1,469 @@
+{
+  "verifiedAt": "2026-12-14T03:51:24.129Z",
+  "method": "Deterministic substring/phrase and latest-filing Note/dollar verification against raw SEC EDGAR 10-K filings referenced by evidence/runs/*.json",
+  "totals": {
+    "companiesAudited": 5,
+    "complete10KsRead": 25,
+    "inputTokens": 2314011,
+    "dataBytes": 11343990,
+    "trimmedPct": 0,
+    "deletedRisksReported": 15,
+    "quotesVerifiedInExactCitedFiling": 13,
+    "quotesVerifiedAcrossPriorFilings": 15,
+    "quotesAbsentFromLatestSecFiling": 15,
+    "stillInFootnotesReported": 4,
+    "stillInFootnotesVerifiedInLatestSecFiling": 4,
+    "savantTotalCostUsd": 0.1609,
+    "denseModelEstimatedCostUsd": {
+      "claudeHaiku55With5xTax": 6.0218,
+      "gemini31With2xTax": 7.1551,
+      "claudeSonnet55": 4.8175
+    }
+  },
+  "baselines": {
+    "elideWithSubQSavantSingleCall": {
+      "description": "5 complete untrimmed SEC 10-Ks (0% trimmed) read in one SubQ Savant 1.4 call",
+      "deletedQuotesVerifiedAcrossLoadedHistory": "15 of 15",
+      "deletedQuotesExactCitedYearMatch": "13 of 15",
+      "stillInFootnotesDollarsVerified": "4 of 4"
+    },
+    "singleFilingCurrentYearRag": {
+      "description": "Retrieving chunks only from the latest year's 10-K filing",
+      "deletedQuotesPresentInLatestFiling": "0 of 15",
+      "whyItMisses": "Paragraphs deleted before the latest filing are not present in the latest 10-K corpus, so current-year retrieval cannot surface them."
+    },
+    "item1AOnlyTrimmedDiff": {
+      "description": "Reading only Item 1A Risk Factors across 5 years (financial footnotes in Item 7 & Item 8 trimmed away)",
+      "footnoteExposureDollarsRecoverableFromItem1AOnly": "0 of 4",
+      "whyItMisses": "Item 7 MD&A and Item 8 Financial Statement Notes are trimmed before reaching the model, severing the still_in_footnotes dollar cross-check."
+    }
+  },
+  "companies": [
+    {
+      "ticker": "BA",
+      "companyName": "BOEING CO",
+      "runFile": "evidence/runs/BA-2026-12-13.json",
+      "responseId": "chatcmpl-mxmbnzd0_wykliv",
+      "inputTokens": 423050,
+      "cachedTokens": 423040,
+      "outputTokens": 953,
+      "reasoningTokens": 171,
+      "trimmedPct": 0,
+      "filingsLoaded": 5,
+      "dataBytes": 2032741,
+      "latencyMs": 13022,
+      "savantCostUsd": 0.0047,
+      "riskChecks": [
+        {
+          "topic": "Pending Spirit acquisition completion/integration risk as a standalone factor",
+          "lastSeenDate": "2025-02-03",
+          "lastSeenAccession": "0000012927-25-000015",
+          "latestDate": "2026-01-30",
+          "latestAccession": "0001628280-26-004357",
+          "quoteVerifiedInPriorFiling": true,
+          "quoteVerifiedYear": "FY2024",
+          "quoteDetail": {
+            "exact": true,
+            "phraseMatch": true,
+            "overlap": 1
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0,
+          "footnoteStatus": "resolved_or_recharacterized",
+          "footnoteVerified": null
+        },
+        {
+          "topic": "Customer financing portfolio concentration risk",
+          "lastSeenDate": "2025-02-03",
+          "lastSeenAccession": "0000012927-25-000015",
+          "latestDate": "2026-01-30",
+          "latestAccession": "0001628280-26-004357",
+          "quoteVerifiedInPriorFiling": true,
+          "quoteVerifiedYear": "FY2024",
+          "quoteDetail": {
+            "exact": false,
+            "phraseMatch": true,
+            "overlap": 1
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0,
+          "footnoteStatus": "still_in_footnotes",
+          "footnoteVerified": {
+            "ok": true,
+            "expectedNotes": [
+              "note 11"
+            ],
+            "matchedNotes": [
+              "note 11"
+            ],
+            "expectedDollars": [
+              "241",
+              "170",
+              "45"
+            ],
+            "matchedDollars": [
+              "241",
+              "170",
+              "45"
+            ]
+          }
+        },
+        {
+          "topic": "737 MAX legal/government investigation outstanding risk",
+          "lastSeenDate": "2025-02-03",
+          "lastSeenAccession": "0000012927-25-000015",
+          "latestDate": "2026-01-30",
+          "latestAccession": "0001628280-26-004357",
+          "quoteVerifiedInPriorFiling": true,
+          "quoteVerifiedYear": "FY2024",
+          "quoteDetail": {
+            "exact": true,
+            "phraseMatch": true,
+            "overlap": 1
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0,
+          "footnoteStatus": "still_in_footnotes",
+          "footnoteVerified": {
+            "ok": true,
+            "expectedNotes": [
+              "note 23"
+            ],
+            "matchedNotes": [
+              "note 23"
+            ],
+            "expectedDollars": [
+              "244",
+              "445"
+            ],
+            "matchedDollars": [
+              "244",
+              "445"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "META",
+      "companyName": "Meta Platforms, Inc.",
+      "runFile": "evidence/runs/META-2026-12-13.json",
+      "responseId": "chatcmpl-mxmbnyw7_5fo7rg",
+      "inputTokens": 465062,
+      "cachedTokens": 465024,
+      "outputTokens": 5904,
+      "reasoningTokens": 5198,
+      "trimmedPct": 0,
+      "filingsLoaded": 5,
+      "dataBytes": 2387115,
+      "latencyMs": 58266,
+      "savantCostUsd": 0.0076,
+      "riskChecks": [
+        {
+          "topic": "COVID-19 advertising and operating risk",
+          "lastSeenDate": "2023-02-02",
+          "lastSeenAccession": "0001326801-23-000013",
+          "latestDate": "2026-01-29",
+          "latestAccession": "0001628280-26-003942",
+          "quoteVerifiedInPriorFiling": true,
+          "quoteVerifiedYear": "FY2022",
+          "quoteDetail": {
+            "exact": true,
+            "phraseMatch": true,
+            "overlap": 1
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0,
+          "footnoteStatus": "resolved_or_recharacterized",
+          "footnoteVerified": null
+        },
+        {
+          "topic": "Pandemic-driven volatility in growth rates",
+          "lastSeenDate": "2023-02-02",
+          "lastSeenAccession": "0001326801-23-000013",
+          "latestDate": "2026-01-29",
+          "latestAccession": "0001628280-26-003942",
+          "quoteVerifiedInPriorFiling": false,
+          "quoteVerifiedYear": "FY2021 (2022-02-03)",
+          "quoteDetail": {
+            "exact": false,
+            "phraseMatch": false,
+            "overlap": 0.04
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0,
+          "footnoteStatus": "resolved_or_recharacterized",
+          "footnoteVerified": null
+        },
+        {
+          "topic": "No cash dividend risk",
+          "lastSeenDate": "2023-02-02",
+          "lastSeenAccession": "0001326801-23-000013",
+          "latestDate": "2026-01-29",
+          "latestAccession": "0001628280-26-003942",
+          "quoteVerifiedInPriorFiling": true,
+          "quoteVerifiedYear": "FY2022",
+          "quoteDetail": {
+            "exact": true,
+            "phraseMatch": true,
+            "overlap": 1
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0,
+          "footnoteStatus": "resolved_or_recharacterized",
+          "footnoteVerified": null
+        }
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "companyName": "NVIDIA CORP",
+      "runFile": "evidence/runs/NVDA-2026-12-13.json",
+      "responseId": "chatcmpl-mxmbo3g7_0nq3op",
+      "inputTokens": 328277,
+      "cachedTokens": 0,
+      "outputTokens": 1630,
+      "reasoningTokens": 821,
+      "trimmedPct": 0,
+      "filingsLoaded": 5,
+      "dataBytes": 1650706,
+      "latencyMs": 27214,
+      "savantCostUsd": 0.0336,
+      "riskChecks": [
+        {
+          "topic": "AI Diffusion IFR / worldwide GPU licensing",
+          "lastSeenDate": "2025-02-26",
+          "lastSeenAccession": "0001045810-25-000023",
+          "latestDate": "2026-02-25",
+          "latestAccession": "0001045810-26-000021",
+          "quoteVerifiedInPriorFiling": true,
+          "quoteVerifiedYear": "FY2025",
+          "quoteDetail": {
+            "exact": true,
+            "phraseMatch": true,
+            "overlap": 1
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0.2,
+          "footnoteStatus": "resolved_or_recharacterized",
+          "footnoteVerified": null
+        },
+        {
+          "topic": "Commercial paper program / indebtedness risk",
+          "lastSeenDate": "2024-02-21",
+          "lastSeenAccession": "0001045810-24-000029",
+          "latestDate": "2026-02-25",
+          "latestAccession": "0001045810-26-000021",
+          "quoteVerifiedInPriorFiling": true,
+          "quoteVerifiedYear": "FY2024",
+          "quoteDetail": {
+            "exact": true,
+            "phraseMatch": true,
+            "overlap": 1
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0,
+          "footnoteStatus": "still_in_footnotes",
+          "footnoteVerified": {
+            "ok": true,
+            "expectedNotes": [
+              "note 11"
+            ],
+            "matchedNotes": [
+              "note 11"
+            ],
+            "expectedDollars": [
+              "8.5",
+              "8468",
+              "575",
+              "25.0"
+            ],
+            "matchedDollars": [
+              "8.5",
+              "8468",
+              "575",
+              "25.0"
+            ]
+          }
+        },
+        {
+          "topic": "COVID-19 pandemic risks",
+          "lastSeenDate": "2023-02-24",
+          "lastSeenAccession": "0001045810-23-000017",
+          "latestDate": "2026-02-25",
+          "latestAccession": "0001045810-26-000021",
+          "quoteVerifiedInPriorFiling": true,
+          "quoteVerifiedYear": "FY2023",
+          "quoteDetail": {
+            "exact": true,
+            "phraseMatch": true,
+            "overlap": 1
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0,
+          "footnoteStatus": "absent_everywhere",
+          "footnoteVerified": null
+        }
+      ]
+    },
+    {
+      "ticker": "SMCI",
+      "companyName": "Super Micro Computer, Inc.",
+      "runFile": "evidence/runs/SMCI-2026-12-13.json",
+      "responseId": "chatcmpl-mxmboc65_au7rts",
+      "inputTokens": 676909,
+      "cachedTokens": 0,
+      "outputTokens": 6800,
+      "reasoningTokens": 6111,
+      "trimmedPct": 0,
+      "filingsLoaded": 5,
+      "dataBytes": 3222636,
+      "latencyMs": 117196,
+      "savantCostUsd": 0.0711,
+      "riskChecks": [
+        {
+          "topic": "Convertible notes repurchase funding risk",
+          "lastSeenDate": "2025-02-25",
+          "lastSeenAccession": "0001375365-25-000004",
+          "latestDate": "2026-08-31",
+          "latestAccession": "0001375365-26-000022",
+          "quoteVerifiedInPriorFiling": true,
+          "quoteVerifiedYear": "FY2024",
+          "quoteDetail": {
+            "exact": true,
+            "phraseMatch": true,
+            "overlap": 1
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0,
+          "footnoteStatus": "still_in_footnotes",
+          "footnoteVerified": {
+            "ok": true,
+            "expectedNotes": [
+              "note 9"
+            ],
+            "matchedNotes": [
+              "note 9"
+            ],
+            "expectedDollars": [
+              "4725.0",
+              "4664.1",
+              "8.7"
+            ],
+            "matchedDollars": [
+              "4725.0",
+              "8.7"
+            ]
+          }
+        },
+        {
+          "topic": "Indirect sales channel disruption",
+          "lastSeenDate": "2025-02-25",
+          "lastSeenAccession": "0001375365-25-000004",
+          "latestDate": "2026-08-31",
+          "latestAccession": "0001375365-26-000022",
+          "quoteVerifiedInPriorFiling": true,
+          "quoteVerifiedYear": "FY2024",
+          "quoteDetail": {
+            "exact": true,
+            "phraseMatch": true,
+            "overlap": 1
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0,
+          "footnoteStatus": "absent_everywhere",
+          "footnoteVerified": null
+        },
+        {
+          "topic": "Direct sales conflict with indirect channel and OEMs",
+          "lastSeenDate": "2025-02-25",
+          "lastSeenAccession": "0001375365-25-000004",
+          "latestDate": "2026-08-31",
+          "latestAccession": "0001375365-26-000022",
+          "quoteVerifiedInPriorFiling": true,
+          "quoteVerifiedYear": "FY2024",
+          "quoteDetail": {
+            "exact": true,
+            "phraseMatch": true,
+            "overlap": 1
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0,
+          "footnoteStatus": "absent_everywhere",
+          "footnoteVerified": null
+        }
+      ]
+    },
+    {
+      "ticker": "TSLA",
+      "companyName": "Tesla, Inc.",
+      "runFile": "evidence/runs/TSLA-2026-12-13.json",
+      "responseId": "chatcmpl-mxmbo963_kcnvz9",
+      "inputTokens": 420713,
+      "cachedTokens": 0,
+      "outputTokens": 3653,
+      "reasoningTokens": 2998,
+      "trimmedPct": 0,
+      "filingsLoaded": 5,
+      "dataBytes": 2050792,
+      "latencyMs": 56703,
+      "savantCostUsd": 0.0439,
+      "riskChecks": [
+        {
+          "topic": "ESG scrutiny and stakeholder expectations",
+          "lastSeenDate": "2025-01-30",
+          "lastSeenAccession": "0001628280-25-003063",
+          "latestDate": "2026-01-29",
+          "latestAccession": "0001628280-26-003952",
+          "quoteVerifiedInPriorFiling": true,
+          "quoteVerifiedYear": "FY2024",
+          "quoteDetail": {
+            "exact": true,
+            "phraseMatch": true,
+            "overlap": 1
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0,
+          "footnoteStatus": "absent_everywhere",
+          "footnoteVerified": null
+        },
+        {
+          "topic": "Gigafactory New York / SUNY Foundation obligations",
+          "lastSeenDate": "2025-01-30",
+          "lastSeenAccession": "0001628280-25-003063",
+          "latestDate": "2026-01-29",
+          "latestAccession": "0001628280-26-003952",
+          "quoteVerifiedInPriorFiling": true,
+          "quoteVerifiedYear": "FY2024",
+          "quoteDetail": {
+            "exact": true,
+            "phraseMatch": true,
+            "overlap": 1
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0,
+          "footnoteStatus": "absent_everywhere",
+          "footnoteVerified": null
+        },
+        {
+          "topic": "COVID-19 pandemic macroeconomic impact",
+          "lastSeenDate": "2024-01-29",
+          "lastSeenAccession": "0001628280-24-002390",
+          "latestDate": "2026-01-29",
+          "latestAccession": "0001628280-26-003952",
+          "quoteVerifiedInPriorFiling": false,
+          "quoteVerifiedYear": "FY2022 (2023-01-31)",
+          "quoteDetail": {
+            "exact": false,
+            "phraseMatch": false,
+            "overlap": 0
+          },
+          "absentFromLatestFiling": true,
+          "latestOverlap": 0,
+          "footnoteStatus": "resolved_or_recharacterized",
+          "footnoteVerified": null
+        }
+      ]
+    }
+  ]
+}
