@@ -32,7 +32,7 @@ About 90 seconds, no login required, works cleanly on phone or desktop:
 2. Start with **`BA`** (about `13–52s`) or **`NVDA`** (`~27s`), and press **Run the audit** → Elide streams progress as SEC EDGAR downloads all 5 complete 10-K filings (`0% trimmed`) and SubQ Savant 1.4 (`subq-savant-1.4`) cross-checks dropped Item 1A risks against Item 7 and Item 8 footnotes. *(Note on latency: uncached multi-filing filings like `SMCI` [`3.22 MB`, `676,909` tokens] or first-time cold tickers such as `AAPL` take roughly `60–120s` while Savant reasons over every page end-to-end.)*
 3. Check two places on the result → **Still in footnotes** (showing exact dollar figures and Note numbers from the latest filing alongside clickable SEC accession links) and the **No-rationing receipt** (`0% trimmed`, input tokens, latency, and Savant cost vs dense models), then try **Ask Savant** below it for a prefix-cached follow-up question (`~99.96%` cached input tokens).
 
-Every claim with code, data, and runnable check: [CLAIMS.md](CLAIMS.md) and [scripts/check-live.mjs](scripts/check-live.mjs).
+Every claim with code, data, and runnable check: [JUDGES.md](JUDGES.md), [CLAIMS.md](CLAIMS.md), and [scripts/check-live.mjs](scripts/check-live.mjs).
 
 ## Verify it yourself in 30 seconds
 
