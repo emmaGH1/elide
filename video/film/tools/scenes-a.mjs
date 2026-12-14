@@ -556,7 +556,7 @@ tl.to("#s08-disc", { scale: 5.2, duration: 0.85, ease: "power3.in" }, at(39.3));
 $ #s09-lab { left: 0; right: 0; top: 318px; text-align: center; font-size: 24px; letter-spacing: .08em; color: ${C.pale}; }
 $ #s09-tok { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 $ #s09-num { position: absolute; top: 320px; height: 400px; font-weight: 600; font-size: 240px; line-height: 400px; letter-spacing: 0; color: #fff; font-variant-numeric: tabular-nums; }
-$ .col { position: absolute; top: 0; height: 400px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 6%, #000 29%, #000 71%, transparent 94%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, transparent 6%, #000 29%, #000 71%, transparent 94%, transparent 100%); }
+$ .col { position: absolute; top: 0; height: 400px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 23%, #000 27%, #000 73%, transparent 77%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, transparent 23%, #000 27%, #000 73%, transparent 77%, transparent 100%); }
 $ .strip { position: absolute; left: 0; top: 0; }
 $ .strip span { display: block; height: 400px; }
 $ #s09-comma { position: absolute; top: 0; }
@@ -602,15 +602,18 @@ tl.fromTo("#s09-num", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.5, 
 // r3: a ticking odometer. Every column starts at 0 and steps one digit at a time (a short eased tick inside a
 // feathered mask), so nearly every frame shows whole digits; the last tick of each column lands on its word:
 // 4 on "four", 2 on "twenty-three", 3 at 42.36, and 050 on "thousand" (42.84).
-const COLS = [[4, 41.08], [12, 41.96], [13, 42.36], [10, 42.84], [15, 42.84], [20, 42.84]];
-COLS.forEach(([n, t], c) => {
-  const st = $("#s09-c" + c + " .strip"), t0 = at(40.4) + c * 0.03, T = at(t);
-  tl.set(st, { y: 0 }, 0);
-  for (let k = 1; k <= n; k++) {
-    const last = k === n;
-    tl.to(st, { y: -k * 400, duration: last ? 0.32 : 0.085, ease: last ? "back.out(2)" : "power3.out" }, last ? T - 0.05 : t0 + (T - 0.05 - t0) * (k / n) - 0.085);
-  }
-});
+// r3 fix: a counter that only ever rises and shows whole digits. The value is driven by one proxy tween
+// (seek-safe); "4" locks on "four" (41.08), "42" on "twenty-three" (41.96), 423,050 on "thousand" (42.84).
+const COLS = [[0, 41.08], [1, 41.96], [2, 42.36], [3, 42.84], [4, 42.84], [5, 42.84]];
+const cnt = { v: 0 };
+const show = () => { const d = String(Math.round(cnt.v)).padStart(6, "0"); let lead = true; for (let c = 0; c < 6; c++) { lead = lead && d[c] === "0" && c < 5; $("#s09-c" + c + " .strip").style.transform = "translateY(" + (-(+d[c]) * 400) + "px)"; $("#s09-c" + c).style.opacity = lead ? 0.28 : 1; } };
+tl.set(cnt, { v: 0, onUpdate: show, onComplete: show }, 0);
+tl.to(cnt, { v: 400000, duration: at(41.08) - at(40.4), ease: "power2.in", onUpdate: show }, at(40.4));
+tl.to(cnt, { v: 420000, duration: at(41.96) - at(41.08), ease: "power1.inOut", onUpdate: show }, at(41.08));
+tl.to(cnt, { v: 423050, duration: at(42.84) - at(41.96), ease: "power2.out", onUpdate: show }, at(41.96));
+// each column's lock is a small settle; the whole number gives one beat on "thousand"
+[[0, 41.08], [1, 41.96]].forEach(([c, t]) => { tl.fromTo("#s09-c" + c, { y: -14 }, { y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, at(t)); });
+tl.fromTo("#s09-num", { scale: 1.045 }, { scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false, transformOrigin: "50% 50%" }, at(42.84));
 tl.fromTo("#s09-unit span", { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: "power3.out" }, at(43.4));
 tl.fromTo("#s09-cam", { scale: 1, transformOrigin: "960px 520px" }, { scale: 1.035, duration: at(44.3) - at(40.2), ease: "sine.inOut" }, at(40.2));
 // the count steps up and back to make room
