@@ -194,6 +194,7 @@ p { text-wrap: pretty; }
 .suggest button:hover:not(:disabled) { background: var(--ground); }
 .ask .btn-solid { margin-top: 12px; width: auto; }
 .answer { margin-top: 20px; font-family: var(--serif); font-weight: 300; font-size: 18px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer strong { font-weight: 500; }
 .answer-meta { margin-top: 10px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* ───────── story ───────── */

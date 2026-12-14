@@ -9,6 +9,12 @@ const SUGGESTIONS = [
   "Quote the footnote that contradicts the removal of the first deleted risk.",
 ];
 
+// Savant sometimes answers in markdown. Show **bold** as bold and drop other markers.
+function renderAnswer(text: string) {
+  const clean = text.replace(/^#{1,6}\s+/gm, "").replace(/(^|\s)[*_]([^*_\n]+)[*_](?=\s|[.,;:!?)]|$)/g, "$1$2");
+  return clean.split(/\*\*([^*]+)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part.replace(/\*\*/g, "")));
+}
+
 export default function FollowupBox({ responseId, ticker }: { responseId: string; ticker: string }) {
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
@@ -94,7 +100,7 @@ export default function FollowupBox({ responseId, ticker }: { responseId: string
       )}
       {answer && (
         <div aria-live="polite">
-          <p className="answer">{answer.answer}</p>
+          <p className="answer">{renderAnswer(answer.answer)}</p>
           <p className="answer-meta">
             {fmtInt(cached)} of {fmtInt(inTok)} input tokens served from cache ({cachedPct}%), answered in{" "}
             {fmtSeconds(answer.latencyMs)}.
