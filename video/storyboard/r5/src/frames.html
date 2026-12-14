@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Mona Sans";src:url("../../../film/assets/fonts/MonaSans.woff2") format("woff2");font-weight:200 900;}
+@font-face{font-family:"Spectral";src:url("../../../film/assets/fonts/Spectral-Regular.woff2");font-weight:400;}
+@font-face{font-family:"Spectral";src:url("../../../film/assets/fonts/Spectral-Light.woff2");font-weight:300;}
+@font-face{font-family:"Spectral";src:url("../../../film/assets/fonts/Spectral-LightItalic.woff2");font-weight:300;font-style:italic;}
+@font-face{font-family:"Caveat";src:url("../../../film/assets/fonts/Caveat-700-latin.woff2");font-weight:700;}
+:root{--blue:#1E3CC8;--navy:#0A1A5C;--sky:#EEF3FF;--line:#C9D5FF;--acc:#FF6B1A;--tint:#FFD8BF;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#fff;font-family:"Mona Sans",sans-serif;color:var(--navy)}
+#f{position:relative;width:1280px;height:720px;overflow:hidden}
+.abs{position:absolute}
+.full{position:absolute;inset:0}
+.cap{position:absolute;left:0;right:0;top:684px;transform:translateY(-100%);text-align:center;font-weight:600;font-size:27px;letter-spacing:-.005em;line-height:1}
+.cap.l{color:var(--navy);text-shadow:0 0 2px #fff,0 1px 3px rgba(255,255,255,.9)}
+.cap.d{color:#fff;text-shadow:0 1px 2px rgba(10,26,92,.55)}
+.cap b{font-weight:700;color:var(--blue)}
+.cap.d b{color:#fff;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:6px}
+.tc{position:absolute;right:14px;top:10px;font:600 13px "Mona Sans";color:var(--navy);background:#fff;padding:3px 8px;border-radius:4px;border:1px solid var(--line);z-index:99}
+/* browser */
+.br{position:absolute;background:#fff;border-radius:12px;box-shadow:0 30px 60px -20px rgba(10,26,92,.35),0 0 0 1px var(--line);overflow:hidden}
+.br .bar{height:74px;background:var(--sky);border-bottom:1px solid var(--line);position:relative}
+.br .tabs{display:flex;gap:6px;padding:8px 12px 0}
+.br .tab{font:600 13px "Mona Sans";padding:8px 14px;border-radius:9px 9px 0 0;color:var(--navy);display:flex;gap:8px;align-items:center}
+.br .tab.on{background:#fff}
+.br .tab i{width:10px;height:10px;border-radius:2px;background:var(--blue);display:inline-block}
+.br .url{position:absolute;left:12px;right:12px;bottom:8px;height:28px;background:#fff;border-radius:14px;font:500 13px "Mona Sans";color:var(--navy);padding:6px 14px;white-space:nowrap;overflow:hidden}
+.find{position:absolute;right:18px;top:84px;width:360px;height:52px;background:#fff;border-radius:10px;box-shadow:0 10px 30px -8px rgba(10,26,92,.4),0 0 0 1px var(--line);display:flex;align-items:center;padding:0 14px;gap:10px;font:600 18px "Mona Sans";z-index:5}
+.find .q{flex:1;color:var(--navy)}
+.find .n{color:var(--navy);font-weight:700}
+.find.zero{box-shadow:0 0 0 3px var(--acc),0 16px 40px -10px rgba(10,26,92,.45)}
+.find.zero .n{color:var(--acc)}
+.doc{font-family:"Spectral",serif;font-weight:400;color:var(--navy);line-height:1.55}
+.hit{background:var(--tint);border-radius:2px}
+.hit.cur{background:var(--acc);color:#fff}
+.h1{font:700 22px "Mona Sans";color:var(--navy)}
+.paper{position:absolute;background:#fff;box-shadow:0 20px 40px -14px rgba(10,26,92,.35),0 0 0 1px var(--line)}
+.sticky{position:absolute;background:var(--acc);color:#fff;font:700 30px "Caveat";padding:14px 16px;box-shadow:0 14px 24px -10px rgba(10,26,92,.45);line-height:1.05}
+.hand{font-family:"Caveat";font-weight:700}
+.chip{display:inline-block;font:700 15px "Mona Sans";padding:6px 12px;border-radius:999px;background:var(--blue);color:#fff}
+.label{position:absolute;font:700 16px "Mona Sans";letter-spacing:.06em;text-transform:uppercase}
+.big{font-weight:800;letter-spacing:-.04em;line-height:.95}
+.strike{position:relative}
+.strike:after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:5px;background:var(--acc);border-radius:3px}
+.mp{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.before{filter:none}
+</style></head>
+<body><div id="f"></div>
+<script>
+const P = new URLSearchParams(location.search);
+const ID = P.get("f");
+const MARK_D = "M2 14 H12 C17 14 21 11 21 6.5 C21 3 18 1.8 15.8 3.4 C13.4 5.2 14.6 10.4 19 12.4 C21.5 13.5 24 13.6 26.5 13";
+const mark = (w, col, sw = 1.6) => `<svg viewBox="0 0 28 16" width="${w}" height="${w*16/28}"><path class="mp" d="${MARK_D}" stroke="${col}" stroke-width="${sw}"/></svg>`;
+const tc = (t) => `<div class="tc">${t}</div>`;
+const cap = (t, d) => t ? `<div class="cap ${d ? "d" : "l"}">${t}</div>` : "";
+// the warm-lit airliner kept from r4 (generic, no livery); lit panel = door-plug position
+const plane = (w, id = "p") => `<svg viewBox="0 0 1000 260" width="${w}" height="${w*0.26}">
+<defs><linearGradient id="${id}a" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#3A1A0C"/><stop offset=".42" stop-color="#D9541A"/><stop offset=".75" stop-color="#FF9A3A"/><stop offset="1" stop-color="#FFD58A"/></linearGradient>
+<linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2410"/><stop offset="1" stop-color="#E8722A"/></linearGradient>
+<filter id="${id}g" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+<path d="M850 140 L952 132 L968 146 L868 151 Z" fill="url(#${id}b)" stroke="#fff" stroke-width="4"/>
+<path d="M40 168 C40 146 78 128 140 124 L790 118 L880 30 L930 26 L950 120 C970 126 982 136 984 146 L966 160 C900 172 820 182 760 186 L150 192 C88 192 40 186 40 168 Z" fill="url(#${id}a)" stroke="#fff" stroke-width="4"/>
+<path d="M360 176 L560 172 L650 214 L612 219 L420 190 Z" fill="url(#${id}b)" stroke="#fff" stroke-width="4"/>
+<rect x="378" y="188" width="128" height="42" rx="20" fill="url(#${id}b)" stroke="#fff" stroke-width="4"/>
+<path d="M68 147 L98 138 L108 146 L76 153 Z" fill="#1A0E08"/>
+${Array.from({length:27},(_,i)=>168+i*22).filter(x=>x<590||x>640).map(x=>`<rect x="${x}" y="137" width="9" height="13" rx="4" fill="#2A1208" opacity=".55"/>`).join("")}
+<rect x="586" y="116" width="46" height="64" rx="14" fill="#FFE7A0" filter="url(#${id}g)"/>
+<rect x="601" y="130" width="17" height="34" rx="5" fill="#FFF4CF" stroke="#16130F" stroke-width="2"/></svg>`;
+// sticker cut-out (white die-cut edge) version of the plane
+const planeSticker = (w, id) => `<div style="filter:drop-shadow(0 0 0 #fff) drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 18px 22px rgba(10,26,92,.45))">${plane(w, id)}</div>`;
+
+// verbatim strings
+const S24 = "Multiple legal actions were initiated as a result of the January 5, 2024, Alaska Airlines Flight 1282 accident.";
+const N23 = "Multiple investigations and legal actions, including securities lawsuits, were also initiated as a result of the January 2024 737-9 door plug accident.";
+const PRE24 = "Under U.S. government regulations, a company, or one or more of its operating divisions or subdivisions, can also be suspended or debarred from government contracts, have certain of its production certificates suspended or revoked, or lose its export privileges, based on the results of investigations. In light of the Court’s ruling, Boeing and the Department are currently engaged in discussions regarding potential resolution of this matter.";
+const POST24 = "We are also subject to multiple governmental and regulatory investigations and inquiries relating to the Alaska Airlines Flight 1282 accident and our commercial airplanes business.";
+const PRE25 = "Under U.S. government regulations, a company, or one or more of its operating divisions or subdivisions, can be suspended or debarred from government contracts, have certain of its production certificates suspended or revoked, or lose its export privileges, based on the results of investigations. On May 29, 2025, Boeing and the Department of Justice (the Department) entered into a non-prosecution agreement (the Agreement) to resolve the Department’s determination that Boeing did not fulfill its obligations under the January 2021 deferred prosecution agreement";
+const N23PRE = "In addition, securities lawsuits are pending, including a motion for class certification on a federal securities class action before the U.S. District Court for the Northern District of Illinois.";
+const N23POST = "Given the status of these legal actions and investigations, we cannot reasonably estimate a range of loss, if any, not covered by available insurance that may result given the current status of the lawsuits.";
+const U24 = "sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm";
+const U25 = "sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm";
+const hl = (s, q, cls = "hit") => s.split(q).join(`<span class="${cls}">${q}</span>`);
+const browser = (x, y, w, h, on, body, find = "") => `<div class="br" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
+ <div class="bar"><div class="tabs"><div class="tab ${on==24?"on":""}"><i></i>ba-20241231.htm · FY2024 10-K</div><div class="tab ${on==25?"on":""}"><i></i>ba-20251231.htm · FY2025 10-K</div></div>
+ <div class="url">${on==24?U24:U25}</div></div>${find}<div style="position:relative">${body}</div></div>`;
+
+const F = {};
+// ───────────── CONCEPT A · Ctrl+F ─────────────
+F.A1 = () => `<div class="full" style="background:var(--sky)"></div>
+${browser(40,26,1200,650,24,`<div class="doc" style="padding:34px 70px;font-size:21px;width:1060px">
+<div class="h1" style="margin-bottom:16px">Item 1A. Risk Factors</div>
+<p style="margin-bottom:14px">…${PRE24}</p>
+<p>${hl(S24,"Flight 1282","hit cur")} ${hl(POST24,"Flight 1282")}</p><p style="margin-top:14px">…We cannot reasonably estimate a range of loss, if any, not covered by available insurance that may result given the current status of the lawsuits.</p></div>`,
+`<div class="find" style="top:86px"><span class="q">Flight 1282</span><span class="n">1/3</span></div>`)}
+${cap("In January,")}${tc("A1 · 0.0–1.1 s")}`;
+F.A2 = () => `<div class="full" style="background:var(--sky)"></div>
+<div class="abs" style="left:-1720px;top:-60px;transform:scale(2.3);transform-origin:0 0">
+${browser(40,26,1200,650,25,`<div class="doc" style="padding:250px 70px 34px;font-size:21px;width:1060px"><div class="h1" style="margin-bottom:16px">Item 1A. Risk Factors</div><p>…${PRE25}</p></div>`,
+`<div class="find zero" style="top:86px"><span class="q">Flight 1282</span><span class="n">0/0</span></div>`)}</div>
+${cap("Boeing <b>dropped</b> a warning")}${tc("A2 · 2.50 s “dropped”")}`;
+F.A3 = () => `<div class="full" style="background:var(--blue)"></div>
+${browser(36,70,592,560,24,`<div class="doc" style="padding:20px 30px;font-size:15px"><div class="h1" style="font-size:17px;margin-bottom:8px">Item 1A. Risk Factors</div><p style="margin-bottom:8px">…In light of the Court’s ruling, Boeing and the Department are currently engaged in discussions regarding potential resolution of this matter.</p><p><span class="hit" style="background:var(--tint)">${S24}</span> ${POST24}</p></div>`,`<div class="find" style="top:84px;width:230px;height:42px;font-size:15px"><span class="q">Flight 1282</span><span class="n">1/3</span></div>`)}
+${browser(652,70,592,560,25,`<div class="doc" style="padding:20px 30px;font-size:15px"><div class="h1" style="font-size:17px;margin-bottom:8px">Item 1A. Risk Factors</div><p>…based on the results of investigations. <span style="border-left:4px solid var(--acc);padding-left:6px;margin-left:2px"></span>On May 29, 2025, Boeing and the Department of Justice (the Department) entered into a non-prosecution agreement…</p></div>`,`<div class="find zero" style="top:84px;width:230px;height:42px;font-size:15px"><span class="q">Flight 1282</span><span class="n">0/0</span></div>`)}
+<div class="label" style="left:36px;top:30px;color:#fff;font-size:20px">FY2024 · filed 3 Feb 2025</div><div class="label" style="left:652px;top:30px;color:#fff;font-size:20px">FY2025 · filed 30 Jan 2026</div>
+${cap("from the risk factors in its annual report,",1)}${tc("A3 · 3.4–6.2 s")}`;
+F.A4 = () => `<div class="full" style="background:var(--sky)"></div>
+${browser(40,26,1200,650,24,`<div class="doc" style="padding:34px 70px;font-size:21px;width:1060px"><div class="h1" style="margin-bottom:16px">Item 1A. Risk Factors</div><p style="margin-bottom:14px">…${PRE24}</p><p><span class="hit">${S24}</span> ${POST24}</p></div>`)}
+<div class="abs" style="left:250px;top:250px;transform:rotate(-4deg)">${planeSticker(860,"a4")}</div>
+<div class="abs" style="left:610px;top:520px;transform:rotate(2deg);background:var(--blue);color:#fff;font:700 24px 'Mona Sans';padding:12px 18px;border-radius:8px;box-shadow:0 12px 24px -10px rgba(10,26,92,.5)">Alaska Airlines Flight 1282 · January 5, 2024</div>
+${cap("the Alaska Airlines Flight 1282 accident.")}${tc("A4 · 6.2–11.3 s · the plane")}`;
+F.A5 = () => `<div class="full" style="background:var(--sky)"></div>
+${browser(40,26,1200,650,25,`<div class="doc" style="padding:30px 70px;font-size:21px;width:1060px"><div class="h1" style="margin-bottom:14px">Note 23 – Legal Proceedings</div><p style="margin-bottom:12px">…${N23PRE}</p><p><span>${hl(N23,"door plug","hit cur")}</span> ${N23POST}</p></div>`,
+`<div class="find" style="top:86px"><span class="q">door plug</span><span class="n">9/9</span></div>`)}
+${cap("Those lawsuits didn’t go away.")}${tc("A5 · 12.26–13.6 s “didn’t go away”")}`;
+F.A6 = () => `<div class="full" style="background:var(--sky)"></div>
+<div class="abs" style="left:-150px;top:-170px;transform:scale(1.7);transform-origin:0 0">
+${browser(40,26,1200,650,25,`<div class="doc" style="padding:30px 70px;font-size:21px;width:1060px"><div class="h1" style="margin-bottom:14px"><span style="box-shadow:inset 0 -10px 0 var(--tint)">Note 23</span> – Legal Proceedings</div><p style="margin-bottom:12px">…${N23PRE}</p><p><span style="background:var(--acc);color:#fff;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px">${N23}</span> ${N23POST}</p></div>`)}</div>
+${cap("They’re still listed in <b>Note 23</b>")}${tc("A6 · 14.90 s “Note 23”")}`;
+F.A7 = () => `<div class="full" style="background:var(--sky)"></div>
+<div class="paper" style="left:330px;top:40px;width:620px;height:600px;padding:34px 44px;transform:rotate(-1.2deg)"><div class="h1" style="font-size:18px;margin-bottom:10px">Item 1A. Risk Factors · FY2025</div><div class="doc" style="font-size:14px;line-height:1.6">…${PRE25} relating to the October 2018 Lion Air flight 610 accident and the March 2019 Ethiopian Airlines flight 302 accident (the MAX accidents). The Agreement requires, among other things, Boeing to pay…</div></div>
+<div class="abs" style="left:40px;top:40px;width:1200px;height:640px;border:3px solid var(--blue);border-radius:12px;opacity:.35;transform:scale(1.04)"></div>
+${cap("If you only read the latest report,")}${tc("A7 · 17.5 s · browser falls away, page left alone → split")}`;
+
+// ───────────── CONCEPT B · Contrail ─────────────
+const sky = `<div class="full" style="background:linear-gradient(180deg,#DCE6FF 0%,#F4F7FF 55%,#fff 100%)"></div>`;
+const flip = (w,id) => `<div style="transform:scaleX(-1)">${plane(w,id)}</div>`;
+const trail = (txt, right, top, fs=40, mask="") => `<div class="abs" style="right:${1280-right}px;top:${top}px;font:italic 300 ${fs}px 'Spectral';color:var(--blue);white-space:nowrap;text-shadow:0 0 14px #fff,0 0 4px #fff;${mask}">${txt}</div>`;
+F.B1 = () => `${sky}
+${trail("Multiple legal actions were initiated as a result of the Ja",760,262,42,"-webkit-mask:linear-gradient(90deg,transparent 0,#000 30%)")}
+<div class="abs" style="left:730px;top:214px">${flip(540,"b1")}</div>
+${tc("B1 · 0.0–0.9 s · cold open, before the voice")}`;
+F.B2 = () => `${sky}
+${trail("as a result of the <span style=\"color:var(--acc);font-weight:400\">January 5, 2024,</span> Alaska Airlines Fli",760,262,42,"-webkit-mask:linear-gradient(90deg,transparent 0,#000 25%)")}
+<div class="abs" style="left:730px;top:214px">${flip(540,"b2")}</div>
+${cap("In January,")}${tc("B2 · 1.14 s “January” · camera tracks the plane")}`;
+F.B3 = () => `${sky}
+<div class="abs" style="left:0;right:0;top:300px;text-align:center;font:italic 300 25px 'Spectral';color:var(--blue);white-space:nowrap;-webkit-mask:linear-gradient(90deg,transparent 0,transparent 30%,#000 52%)">Multiple legal actions were initiated as a result of the January 5, 2024, Alaska Airlines Flight 1282 accident.</div>
+${Array.from({length:46},(_,i)=>`<div class="abs" style="left:${90+((i*53)%560)}px;top:${270+((i*29)%80)}px;width:${4+(i%5)*3}px;height:${3+(i%3)*2}px;border-radius:50%;background:var(--blue);opacity:${(0.2+(i%4)*0.15).toFixed(2)};filter:blur(1px)"></div>`).join("")}
+<div class="abs" style="left:1170px;top:250px">${flip(260,"b3")}</div>
+${cap("Boeing <b>dropped</b> a warning")}${tc("B3 · 2.50 s “dropped” · pull back, the trail is blown away")}`;
+F.B4 = () => `${sky}
+<div class="paper" style="left:240px;top:60px;width:800px;height:560px;padding:40px 54px"><div class="h1" style="font-size:20px;margin-bottom:12px">Item 1A. Risk Factors · FY2025 10-K</div>
+<div class="doc" style="font-size:17px">…have certain of its production certificates suspended or revoked, or lose its export privileges, based on the results of investigations.</div>
+<div style="height:58px;margin:12px 0;border:2px dashed var(--acc);border-radius:6px;display:flex;align-items:center;padding-left:16px;font:italic 300 18px 'Spectral';color:var(--acc)">where the Flight 1282 sentence used to be</div>
+<div class="doc" style="font-size:17px">On May 29, 2025, Boeing and the Department of Justice (the Department) entered into a non-prosecution agreement (the Agreement) to resolve the Department’s determination that Boeing did not fulfill its obligations…</div></div>
+<div class="abs" style="left:1000px;top:10px;transform:rotate(-8deg)">${flip(240,"b4")}</div>
+${cap("from the risk factors in its annual report,")}${tc("B4 · 3.4–6.2 s · pull back: the sky was the page")}`;
+F.B5 = () => `<div class="full" style="background:var(--blue)"></div>
+<div class="full" style="background:radial-gradient(ellipse 620px 300px at 700px 380px,rgba(255,140,60,.45),rgba(30,60,200,0) 70%)"></div>
+<div class="abs" style="left:150px;top:240px">${plane(1000,"b5")}</div>
+<div class="abs" style="left:150px;top:120px;color:#fff;font:800 64px 'Mona Sans';letter-spacing:-.03em">the lawsuits</div>
+<div class="abs" style="left:640px;top:560px;color:#fff;font:700 22px 'Mona Sans'">Alaska Airlines Flight 1282 · January 5, 2024</div>
+${cap("the one about the <b>lawsuits</b>",1)}${tc("B5 · 6.2–10.2 s · the plane, warm-lit on cobalt")}`;
+F.B6 = () => `${sky}
+<div class="paper" style="left:190px;top:90px;width:900px;height:520px;padding:40px 54px"><div class="h1" style="font-size:24px;margin-bottom:14px"><span style="box-shadow:inset 0 -12px 0 var(--tint)">Note 23</span> – Legal Proceedings · FY2025 10-K</div>
+<div class="doc" style="font-size:19px">…${N23PRE} <span style="background:var(--acc);color:#fff;padding:0 3px;-webkit-box-decoration-break:clone">${N23}</span> ${N23POST}</div></div>
+
+${cap("They’re still listed in <b>Note 23</b>")}${tc("B6 · 13.7–16.4 s · the wiped words settle into Note 23")}`;
+
+// ───────────── CONCEPT C · Desk ─────────────
+const mat = `<div class="full" style="background:var(--blue)"></div><div class="full" style="background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:40px 40px"></div><div class="full" style="background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);background-size:200px 200px"></div>`;
+const marker = (x,y,r) => `<div class="abs" style="left:${x}px;top:${y}px;transform:rotate(${r}deg);filter:drop-shadow(0 14px 10px rgba(10,26,92,.45))"><div style="width:300px;height:34px;border-radius:17px;background:linear-gradient(180deg,#3456E6,#1630A8);position:relative"><div style="position:absolute;right:-50px;top:4px;width:60px;height:26px;border-radius:0 14px 14px 0;background:#fff"></div><div style="position:absolute;right:-64px;top:10px;width:18px;height:14px;border-radius:0 6px 6px 0;background:var(--blue)"></div></div></div>`;
+const pg = (x,y,w,h,r,inner) => `<div class="paper" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;padding:30px 36px;transform:rotate(${r}deg)">${inner}</div>`;
+const loop = (x,y,w,h,col="var(--blue)") => `<svg class="abs" style="left:${x}px;top:${y}px;overflow:visible" width="${w}" height="${h}"><path d="M${w*0.08} ${h*0.55} C ${w*0.02} ${h*0.05}, ${w*0.98} ${-h*0.05}, ${w*0.98} ${h*0.5} C ${w*0.99} ${h*1.05}, ${w*0.02} ${h*1.08}, ${w*0.04} ${h*0.42} C ${w*0.06} ${h*0.2}, ${w*0.3} ${h*0.06}, ${w*0.5} ${h*0.05}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round"/></svg>`;
+F.C1 = () => `${mat}
+${pg(150,40,560,590,-3,`<div class="h1" style="font-size:16px;margin-bottom:8px">FY2024 10-K · Item 1A. Risk Factors</div><div class="doc" style="font-size:14px">…based on the results of investigations. In light of the Court’s ruling, Boeing and the Department are currently engaged in discussions regarding potential resolution of this matter. <b style="font-weight:400">${S24}</b> ${POST24}</div>`)}
+${loop(160,128,540,96)}
+${marker(560,360,-28)}
+<div class="sticky" style="left:770px;top:110px;transform:rotate(4deg);width:250px">Jan 5, 2024 · Flight 1282</div>
+${cap("In January,",1)}${tc("C1 · 0.0–1.9 s · the marker is already circling")}`;
+F.C2 = () => `${mat}
+${pg(150,40,560,590,-3,`<div class="h1" style="font-size:16px">FY2024 10-K · Item 1A</div>`)}
+${pg(420,40,600,590,2,`<div class="h1" style="font-size:16px;margin-bottom:8px">FY2025 10-K · Item 1A. Risk Factors</div><div class="doc" style="font-size:14px">…can be suspended or debarred from government contracts, have certain of its production certificates suspended or revoked, or lose its export privileges, based on the results of investigations. <span style="display:inline-block;width:20px;border-bottom:4px solid var(--acc)"></span> On May 29, 2025, Boeing and the Department of Justice (the Department) entered into a non-prosecution agreement…</div>`)}
+<div class="sticky" style="left:860px;top:330px;transform:rotate(-5deg);width:250px;font-size:34px">“Flight 1282”<br>0 results</div>
+${cap("Boeing <b>dropped</b> a warning",1)}${tc("C2 · 2.50 s “dropped” · FY2025 slides over")}`;
+F.C3 = () => `${mat}
+${pg(420,40,600,590,2,`<div class="h1" style="font-size:16px">FY2025 10-K · Item 1A</div>`)}
+<div class="abs" style="left:120px;top:200px;transform:rotate(-7deg);background:#fff;padding:18px 20px 44px;box-shadow:0 26px 30px -14px rgba(10,26,92,.55)"><div style="width:760px;height:260px;background:radial-gradient(ellipse 380px 160px at 55% 55%,#FF9A3A33,#0A1A5C00),linear-gradient(180deg,#14246E,#0A1A5C);display:flex;align-items:center;justify-content:center">${plane(700,"c3")}</div><div class="hand" style="position:absolute;left:24px;bottom:4px;font-size:30px;color:var(--navy)">Alaska Airlines Flight 1282 · January 5, 2024</div></div>
+<div class="abs" style="left:150px;top:180px;width:22px;height:70px;border:5px solid #fff;border-radius:11px;transform:rotate(-7deg)"></div>
+${cap("the Alaska Airlines Flight 1282 accident.",1)}${tc("C3 · 6.2–11.3 s · the plane as a print on the desk")}`;
+F.C4 = () => `${mat}
+${pg(300,30,680,600,-1,`<div class="h1" style="font-size:19px;margin-bottom:10px">Note 23 – Legal Proceedings</div><div class="doc" style="font-size:16px">…${N23PRE} <span style="background:var(--tint);padding:0 2px">${N23}</span> ${N23POST}</div><div style="position:absolute;right:30px;bottom:22px;font:600 15px 'Mona Sans'">FY2025 10-K · page 114</div>`)}
+<div class="abs" style="left:770px;top:330px;transform:rotate(18deg);filter:drop-shadow(0 14px 10px rgba(10,26,92,.45))"><div style="width:260px;height:40px;border-radius:8px;background:var(--acc);position:relative"><div style="position:absolute;left:-40px;top:6px;width:44px;height:28px;background:#FFB58A;clip-path:polygon(0 30%,100% 0,100% 100%,0 70%)"></div></div></div>
+<div class="sticky" style="left:40px;top:420px;transform:rotate(-4deg);width:230px">still here.<br>same filing.</div>
+${cap("They’re still listed in <b>Note 23</b>",1)}${tc("C4 · 14.90 s “Note 23” · the highlighter lands")}`;
+F.C5 = () => `${mat}
+${pg(330,30,620,600,0,`<div class="h1" style="font-size:17px;margin-bottom:8px">FY2025 10-K · Item 1A. Risk Factors</div><div class="doc" style="font-size:14px">…${PRE25} relating to the October 2018 Lion Air flight 610 accident and the March 2019 Ethiopian Airlines flight 302 accident (the MAX accidents)…</div>`)}
+
+${cap("If you only read the latest report,",1)}${tc("C5 · 17.5 s · one page left → split")}`;
+
+// ───────────── SHARED · the paper split (r2 motion, no blue cover) ─────────────
+const pTop = `<div class="h1" style="font-size:19px;margin-bottom:10px">Item 1A. Risk Factors · FY2025 10-K</div><div class="doc" style="font-size:16px;line-height:1.62">…can be suspended or debarred from government contracts, have certain of its production certificates suspended or revoked, or lose its export privileges, based on the results of investigations. On May 29, 2025, Boeing and the Department of Justice (the Department) entered into a non-prosecution agreement (the Agreement) to resolve the Department’s determination that Boeing did not fulfill its obligations under the January 2021 deferred prosecution agreement relating to the October 2018 Lion Air flight 610 accident and the March 2019 Ethiopian Airlines flight 302 accident (the MAX accidents).</div>`;
+const pBot = `<div class="doc" style="font-size:16px;line-height:1.62">The Agreement requires, among other things, Boeing to pay… We are subject to the risks of doing business in countries outside the United States, which could impair our ability to sell our products and services and adversely affect our results of operations.</div>`;
+// one page, 640 wide; seam at its paragraph break. cam = [scale, dx, dy]; split = gap in px; rot = degrees
+const splitPage = (cam, split, rot, rule, ruleY) => `<div class="full" style="background:var(--sky)"></div>
+<div class="abs" style="left:320px;top:40px;width:640px;height:560px;transform:translate(${cam[1]}px,${cam[2]}px) scale(${cam[0]});transform-origin:50% 55%">
+ <div class="paper" style="left:0;top:${-split}px;width:640px;height:330px;padding:32px 44px 0;transform:rotate(${-rot}deg);transform-origin:0 100%;box-shadow:0 ${split?24:0}px 30px -18px rgba(10,26,92,.4),0 0 0 1px var(--line)">${pTop}</div>
+ <div class="paper" style="left:0;top:${330+split}px;width:640px;height:200px;padding:14px 44px 0;transform:rotate(${rot}deg);transform-origin:100% 0">${pBot}</div>
+ ${rule ? `<div class="abs" style="left:${split?-900:0}px;right:${split?-900:0}px;top:${ruleY}px;height:${split?4:3}px;background:${rule}"></div>` : ""}
+</div>`;
+F.S1 = () => `${splitPage([1.0,40,0],0,0,"var(--blue)",168)}${cap("If you only read the latest report,")}${tc("S1 · 17.5–19.7 s · the reading rule scans down · camera drifts R→L")}`;
+F.S2 = () => `${splitPage([1.08,0,-10],0,0,"var(--acc)",330)}${cap("you <b>never</b>")}${tc("S2 · 19.78 s “never” · the rule stops on the paragraph break, turns accent")}`;
+F.S3 = () => `${splitPage([1.12,-50,40],40,1.0,"var(--acc)",330)}${cap("see what was <b>taken out</b>,")}${tc("S3 · 20.82 s “taken out” · the page splits at the break")}`;
+F.S4 = () => `${splitPage([1.18,-100,50],90,2.0,"var(--acc)",330)}${cap("see what was taken <b>out</b>,")}${tc("S4 · 21.1–21.9 s · halves drift wide, pan + zoom onto the text")}`;
+// ───────────── STYLE PASS · after frames ─────────────
+const nav = `<div class="abs" style="left:0;right:0;top:0;height:54px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 40px;gap:28px;font:600 15px 'Mona Sans'"><span style="display:flex;gap:8px;align-items:center;font-weight:800;font-size:18px">${mark(30,"#1E3CC8",2.2)} Elide</span><span style="margin-left:auto">What gets cut</span><span>What stays</span><span class="chip">Audit a company</span></div>`;
+F.X_results = () => `<div class="full" style="background:var(--sky)"></div>${nav}
+<div class="abs" style="left:60px;top:100px;width:640px"><div style="font:300 54px 'Spectral';line-height:1.05;color:var(--navy)">Boeing quietly dropped<br>3 risk warnings.</div><div style="font:italic 300 40px 'Spectral';color:var(--blue);margin-top:6px">1 still sits in the footnotes.</div>
+<div style="font:600 20px 'Mona Sans';margin-top:26px;line-height:1.4">423,050 tokens · 5 complete 10-Ks · 1 Savant call</div>
+<div style="display:flex;gap:8px;margin-top:16px">${["FY2021","FY2022","FY2023","FY2024","FY2025"].map(y=>`<span class="chip" style="background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)">${y}</span>`).join("")}</div></div>
+<div class="abs" style="left:770px;top:110px;width:450px;background:#fff;border-radius:14px;padding:26px 28px;box-shadow:0 0 0 1px var(--line)"><div style="font:800 24px 'Mona Sans'">No-rationing receipt</div>${[["Input tokens","423,050"],["Trimmed","0%"],["10-K filings","5"],["Savant calls","1"]].map(([a,b])=>`<div style="display:flex;justify-content:space-between;font:600 21px 'Mona Sans';padding:12px 0;border-bottom:1px solid var(--line)"><span>${a}</span><b>${b}</b></div>`).join("")}</div>
+${cap("Because Savant reads every year side by side,")}${tc("AFTER · results page")}`;
+F.X_card = () => `<div class="full" style="background:var(--sky)"></div>
+<div class="abs" style="left:170px;top:70px;width:940px;background:#fff;border-radius:16px;padding:34px 40px;box-shadow:0 0 0 1px var(--line),0 30px 50px -24px rgba(10,26,92,.35)">
+<div style="display:flex;gap:10px"><span class="chip">Last printed FY2024</span><span class="chip" style="background:var(--acc)">Gone by FY2025</span></div>
+<div style="font:700 32px 'Mona Sans';line-height:1.2;margin:20px 0 22px;letter-spacing:-.01em">Concentration of the customer financing portfolio among certain customers and aircraft types</div>
+<div style="border-left:5px solid var(--acc);padding:4px 0 4px 22px;font:400 22px 'Spectral';line-height:1.5"><span style="text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:3px">“A significant portion of our customer financing portfolio, which is comprised of financing receivables and operating lease equipment, is concentrated among certain customers and in distinct geographic regions.”</span></div></div>
+${cap("and then quietly <b>disappeared.</b>")}${tc("AFTER · risk card")}`;
+F.X_moved = () => `<div class="full" style="background:var(--blue)"></div>
+<div class="abs" style="left:150px;top:80px;width:620px;background:#fff;border-radius:16px;padding:34px 38px">
+<div style="font:800 34px 'Mona Sans';letter-spacing:-.02em">Moved, not deleted</div>
+<div style="font:600 20px 'Mona Sans';color:var(--blue);margin:8px 0 22px">Reworded or relocated, so Elide does not count these as deletions.</div>
+<div style="font:700 24px 'Mona Sans';margin-bottom:10px">Fixed-price contract loss risk</div>
+<div style="font:400 20px 'Spectral';line-height:1.45;border-left:5px solid var(--line);padding-left:16px">‘We enter into fixed-price contracts, which could subject us to losses if we have cost overruns’</div><div style="font:800 22px 'Mona Sans';color:var(--blue);margin:8px 0 8px 16px">↓ reworded, still in Item 1A</div><div style="font:400 20px 'Spectral';line-height:1.45;border-left:5px solid var(--blue);padding-left:16px">‘Our fixed-price contracts subject us to losses when we have cost overruns’</div></div>
+<div class="abs" style="left:830px;top:200px;width:330px;color:#fff;font:800 46px 'Mona Sans';line-height:1.05;letter-spacing:-.02em">Moved<br>≠ deleted.</div>
+${cap("it says so,",1)}${tc("AFTER · “Moved, not deleted”")}`;
+const question = (withWatch) => `<div class="full" style="background:var(--sky)"></div>
+<div class="abs" style="left:60px;top:110px;width:330px;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 0 0 1px var(--line)"><div style="font:700 19px 'Mona Sans';margin-bottom:10px">All five filings cached</div>${["FY2025","FY2024","FY2023","FY2022","FY2021"].map(y=>`<div style="display:flex;justify-content:space-between;font:600 18px 'Mona Sans';padding:8px 0;border-bottom:1px solid var(--line)"><span>${y} 10-K</span><span style="color:var(--blue)">✓ cached</span></div>`).join("")}</div>
+<div class="abs" style="left:440px;top:70px;width:780px;background:#fff;border-radius:16px;padding:26px 30px;box-shadow:0 0 0 1px var(--line),0 30px 50px -24px rgba(10,26,92,.3)">
+<div style="font:700 22px 'Mona Sans';margin-bottom:12px">Your question</div>
+<div style="border:2px solid var(--blue);border-radius:10px;padding:16px 18px;font:500 24px 'Mona Sans';line-height:1.35;height:110px">Where does the latest 10-K still mention the Flight 1282 lawsuits?</div>
+${["Which deleted risk still carries the largest dollar exposure in the footnotes?","Quote the footnote that contradicts the removal of the first deleted risk."].map(s=>`<div style="background:var(--sky);border-radius:10px;padding:14px 18px;font:500 19px 'Mona Sans';margin-top:12px;line-height:1.3">${s}</div>`).join("")}
+<div style="display:flex;align-items:center;gap:14px;margin-top:18px"><span class="chip" style="font-size:19px;padding:12px 24px">Ask Savant</span>${withWatch}</div></div>`;
+F.X_question = () => `${question("")}<svg class="abs" style="left:560px;top:432px" width="26" height="30" viewBox="0 0 26 30"><path d="M2 2 L2 24 L8 18 L12 28 L16 26 L12 17 L21 17 Z" fill="#fff" stroke="#0A1A5C" stroke-width="2"/></svg>${cap("still mentions the Flight 1282 lawsuits.")}${tc("AFTER · question panel / Ask Savant, 80.5 s · no stopwatch")}`;
+F.X_answer = () => `<div class="full" style="background:var(--sky)"></div>
+<div class="abs" style="left:50px;top:40px;width:800px;background:#fff;border-radius:16px;padding:30px 34px;box-shadow:0 0 0 1px var(--line);font:400 21px 'Spectral';line-height:1.55">
+<div style="font:700 18px 'Mona Sans';color:var(--blue);margin-bottom:10px">SubQ Savant’s answer, verbatim</div>
+The latest 10-K, filed 2026-01-30, does not use the name “Flight 1282”. It instead refers to the January 2024 737-9 door plug accident. The still-persisting legal-action language is in <span style="background:var(--acc);color:#fff;padding:0 3px">Item 8, Note 23, Legal Proceedings</span>: <span style="background:var(--tint)">“Multiple investigations and legal actions, including securities lawsuits, were also initiated as a result of the January 2024 737-9 door plug accident.”</span> … <span style="background:var(--tint)">No separate dollar figure is stated for those lawsuits in the latest 10-K.</span></div>
+<div class="abs" style="left:880px;top:40px;width:350px;height:560px;background:var(--blue);border-radius:16px;color:#fff;padding:30px">
+<div style="font:800 96px 'Mona Sans';letter-spacing:-.04em;line-height:1">10.8 s</div><div style="font:600 22px 'Mona Sans';margin-top:8px">answered from cache</div>
+<div style="font:800 26px 'Mona Sans';margin-top:60px">Dollar figure</div><div style="display:flex;align-items:center;gap:12px;margin-top:10px"><span style="font:800 54px 'Mona Sans'">$</span><span class="chip" style="background:var(--acc);font-size:20px">Not stated</span></div></div>
+${cap("discloses no dollar figure for them.")}${tc("AFTER · payoff answer")}`;
+F.X_receipt = () => `<div class="full" style="background:#fff"></div>
+<div class="abs" style="left:80px;top:150px"><div class="big" style="font-size:150px;color:var(--navy)">$0.0066</div><div style="font:600 26px 'Mona Sans';margin-top:16px">Cost on Savant. The filings were already cached.</div>
+<div style="font:700 30px 'Mona Sans';margin-top:40px">Cold read: <span style="color:var(--blue)">$0.0440</span> · <span style="background:var(--acc);color:#fff;padding:0 8px;border-radius:6px">25× less</span> than Claude Haiku</div></div>
+<div class="abs" style="left:900px;top:40px;width:320px;background:var(--sky);border-radius:12px;padding:22px 22px;box-shadow:0 0 0 1px var(--line)"><div style="font:800 22px 'Mona Sans';margin-bottom:8px">No-rationing receipt</div>${[["Input tokens","423,050"],["Trimmed","0%"],["Filings","5"],["Time","61.4 s"],["Savant (cached)","$0.0066"],["Claude Haiku","$1.1174"]].map(([a,b])=>`<div style="display:flex;justify-content:space-between;font:600 18px 'Mona Sans';padding:9px 0;border-bottom:1px solid var(--line)"><span>${a}</span><b>${b}</b></div>`).join("")}<div class="chip" style="margin-top:16px;width:100%;text-align:center;padding:12px">Download proof card</div></div>
+${cap("<b>twenty-five</b> times less than the same")}${tc("AFTER · receipt")}`;
+F.X_fail = () => `<div class="full" style="background:var(--blue)"></div>
+<div class="abs" style="left:70px;top:120px;width:700px;background:#fff;border-radius:16px;padding:36px 40px">
+<div style="font:800 34px 'Mona Sans';letter-spacing:-.02em">The audit stopped. <span style="box-shadow:inset 0 -6px 0 var(--acc)">Nothing was shown.</span></div>
+<div style="font:600 22px 'Mona Sans';margin-top:16px;line-height:1.4">Savant returned unreadable or non-object audit JSON.</div>
+<div style="font:600 22px 'Mona Sans';margin-top:8px;color:var(--blue);line-height:1.4">Elide never fills a gap with a made-up or partial answer.</div>
+<span class="chip" style="margin-top:24px;font-size:18px;padding:10px 22px">Try again</span></div>
+<div class="abs" style="left:840px;top:200px;color:#fff;font:800 70px 'Mona Sans';line-height:1;letter-spacing:-.03em">Never<br>made up.</div>
+<div class="abs" style="left:840px;top:370px;color:#fff;font:800 70px 'Mona Sans';line-height:1;letter-spacing:-.03em"><span style="box-shadow:inset 0 -10px 0 var(--acc)">No guesses.</span></div>
+${cap("a partial answer or a guess.",1)}${tc("AFTER · fail-closed (ink ground → cobalt)")}`;
+F.X_five = () => `<div class="full" style="background:#fff"></div>
+<div class="abs" style="left:60px;top:40px;font:800 34px 'Mona Sans'">Five companies</div>
+<div class="abs" style="left:40px;top:250px">${mark(470,"#1E3CC8",1.3)}</div>
+${[["BA",60,476],["NVDA",230,476],["TSLA",370,262],["SMCI",440,476],["META",540,456]].map(([t,x,y])=>`<div class="abs chip" style="left:${x}px;top:${y}px;font-size:16px">${t}</div>`).join("")}
+<div class="abs" style="left:640px;top:150px"><div class="big" style="font-size:130px">15/15</div><div style="font:700 26px 'Mona Sans';margin-top:8px">deleted warnings, each confirmed in an earlier SEC filing</div></div>
+<div class="abs" style="left:640px;top:420px;display:flex;gap:50px"><div><div class="big" style="font-size:86px;color:var(--acc)">0/15</div><div style="font:700 22px 'Mona Sans';margin-top:6px;width:230px">found by searching the latest filings</div></div><div><div class="big" style="font-size:86px;color:var(--blue)">$0.1609</div><div style="font:700 22px 'Mona Sans';margin-top:6px">for all five audits</div></div></div>
+${tc("AFTER · five companies (captions hidden: on screen)")}`;
+F.X_outro = () => `<div class="full" style="background:var(--blue)"></div>
+<div class="abs" style="left:0;right:0;top:200px;display:flex;justify-content:center;align-items:center;gap:26px">${mark(250,"#fff",1.9)}<span style="color:#fff;font:800 120px 'Mona Sans';letter-spacing:-.04em">Elide</span></div>
+<div class="abs" style="left:0;right:0;top:400px;text-align:center;color:#fff;font:700 44px 'Mona Sans'"><span style="border-bottom:4px solid var(--acc);padding-bottom:6px">elide-sec.vercel.app</span></div>
+<div class="abs" style="left:0;right:0;top:500px;text-align:center;color:#fff;font:600 26px 'Mona Sans'">Built on SubQ Savant</div>
+${cap("Try it on a company you own.",1)}${tc("AFTER · outro (10-K land texture removed)")}`;
+// subtitle spec
+F.X_subs = () => `<div class="full" style="background:var(--sky)"></div>
+<div class="abs" style="left:60px;top:60px;width:1160px;height:560px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px var(--line)"></div>
+<div class="abs" style="left:100px;top:110px;font:800 46px 'Mona Sans';width:700px;line-height:1.1">Subtitles: plain words, lower, no halo</div>
+<div class="abs" style="left:100px;top:250px;font:600 22px 'Mona Sans';width:1000px;line-height:1.6">Mona Sans 600 · 40 px at 1080p (27 px here) · baseline y = 1026 at 1080p (684 at 720p), on the title-safe line, 35 px lower than r4 (≈ 991).<br>Navy #0A1A5C on light grounds, white on cobalt. Only words already spoken are shown: no dimmed upcoming words. Active word: cobalt (light ground) or white with an accent underline (cobalt ground).<br>Readability: a 2 px soft shadow only, never a pill or gradient.</div>
+<div class="abs" style="left:0;right:0;top:684px;height:1px;background:var(--acc)"></div><div class="abs" style="left:1100px;top:690px;font:700 14px 'Mona Sans';color:var(--acc)">baseline 684 / 1026</div>
+<div class="abs" style="left:0;right:0;top:648px;height:1px;background:var(--acc);opacity:.5"></div><div class="abs" style="left:1100px;top:628px;font:700 14px 'Mona Sans';color:var(--acc)">r4 baseline ≈ 661 / 991</div>
+${cap("We asked where the <b>latest</b> report")}${tc("Subtitle style")}`;
+// 1:24 frames (payoff, after)
+F.P1 = () => `${question("")}<div class="full" style="background:var(--blue);clip-path:circle(80px at 548px 422px)"></div>${cap("")}${tc("P1 · 82.2 s · press → silence → cobalt floods from the button")}`;
+F.P2 = () => `<div class="full" style="background:var(--blue)"></div>
+<svg class="abs" style="left:170px;top:140px" width="400" height="400" viewBox="-200 -200 400 400"><circle r="180" fill="none" stroke="#fff" stroke-width="4"/>${Array.from({length:60},(_,i)=>{const a=i*6*Math.PI/180,r1=i%5?166:154;return `<line x1="${Math.sin(a)*r1}" y1="${-Math.cos(a)*r1}" x2="${Math.sin(a)*176}" y2="${-Math.cos(a)*176}" stroke="#fff" stroke-width="${i%5?2:4}"/>`}).join("")}<path d="M0 -140 A140 140 0 1 1 -100 -98" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round"/><line x1="0" y1="0" x2="-82" y2="-115" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle r="12" fill="#fff"/></svg>
+<div class="abs" style="left:640px;top:220px;color:#fff"><div class="big" style="font-size:170px">10.8 s</div><div style="font:700 30px 'Mona Sans';margin-top:16px">answered from cache</div></div>
+${cap("Eleven seconds <b>later,</b>",1)}${tc("P2 · 84.06 s “later” · needle locks on 10.8")}`;
+F.P3 = () => `${F.X_answer().replace(/<div class="tc">.*?<\/div>/,"")}${tc("P3 · 85.54 s “Note 23” · panel holds, answer highlights")}`;
+
+document.getElementById("f").innerHTML = F[ID] ? F[ID]() : `<h1 style="padding:40px">no frame ${ID}</h1>`;
+window.FRAMES = Object.keys(F);
+</script></body></html>
