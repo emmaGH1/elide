@@ -39,7 +39,7 @@ const URLS = {
 const TAB = { 24: "ba-20241231.htm · FY2024 10-K", 25: "ba-20251231.htm · FY2025 10-K" };
 
 // ---------- geometry (frame px) ----------
-const WIN = { x: 60, y: 36, w: 1800, h: 980 };   // the big browser window; the viewport starts under a 112 px bar
+const WIN = { x: 60, y: 36, w: 1800, h: 900 };   // r5 review: ends at y 936, above the subtitle line. The big browser window; the viewport starts under a 112 px bar
 const BAR = 112;
 const COL = 1040;                                 // the filing's text column, centred like an EDGAR page
 const DOC_TOP = 114;                              // first line of text, viewport px (clear of the find bar)
@@ -77,6 +77,7 @@ $ .win .url { position: absolute; top: 7px; height: 40px; right: 22px; border-ra
 $ .win .url .u { position: relative; }
 $ .win .url .ul { position: absolute; left: 0; right: 0; bottom: -5px; height: 4px; border-radius: 2px; background: ${P.acc}; transform-origin: 0 50%; }
 $ .win .vp { position: absolute; left: 0; right: 0; top: ${BAR}px; bottom: 0; overflow: hidden; background: #fff; }
+$ .win .vp.vpf { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 110px), transparent calc(100% - 24px)); mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 110px), transparent calc(100% - 24px)); }
 $ .ic { display: block; flex: none; }
 $ .doc { position: absolute; left: 50%; top: ${DOC_TOP}px; width: ${COL}px; margin-left: -${COL / 2}px; font-family: "Spectral", serif; font-weight: 400; font-size: 30px; line-height: 1.55; color: ${P.navy}; }
 $ .doc h3 { margin: 0 0 16px; font: 700 34px/1.2 "Mona Sans", sans-serif; letter-spacing: -0.01em; color: ${P.navy}; }
@@ -104,7 +105,7 @@ function win(id, { x, y, w, h }, on, vp, { small = false } = {}) {
   <div class="strip"><div class="dots"><i></i><i></i><i></i></div>${tabs}</div>
   <div class="tool">${small ? "" : `<div class="nav">${icon(ICON.back, 28)}${icon(ICON.fwd, 28)}${icon(ICON.reload, 28)}</div>`}
     <div class="url" style="left:${urlLeft}px;${small ? " font-size:20px; gap:8px; padding:0 14px;" : ""}">${lock(small ? 18 : 20)}${url}</div></div>
-  <div class="vp" id="${id}-vp">${vp}</div>
+  <div class="vp${small ? "" : " vpf"}" id="${id}-vp">${vp}</div>
 </div>`;
 }
 

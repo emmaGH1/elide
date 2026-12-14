@@ -12,7 +12,7 @@ const PANEL15 = { x: 660, y: 105, w: 1170, h: 594 };
 const BTN15 = [PANEL15.x + 45 + 118, PANEL15.y + 485 + 35];
 const BOX15 = { x: 45, y: 99, w: 1080, h: 165 };
 // beat 17 (r5): the receipt card, re-set as HTML (6 rows)
-const RC = { x: 1350, y: 60, w: 480, h: 572 };
+const RC = { x: 1350, y: 170, w: 480, h: 572 }; // r5 review: lowered 110 px so the beat sits in the frame, not in its top half
 // beat 16 (r4): the stopwatch's full pose and the count beside it
 const DIAL = { cx: 680, cy: 470, r: 290 }, NEEDLE = 238;
 const RD = { x: 1070, y: 300 };
@@ -433,9 +433,9 @@ $ .rc-r { display: flex; justify-content: space-between; padding: 13px 0; border
 $ .rc-r b { font-weight: 700; }
 $ #s17-hk { background-image: linear-gradient(${C.tint}, ${C.tint}); background-repeat: no-repeat; background-size: 0% 100%; margin: 0 -12px; padding: 13px 12px; }
 $ .rc-b { margin-top: 24px; height: 66px; border-radius: 33px; background: ${C.cobalt}; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 27px; }
-$ #s17-big { left: 116px; top: 196px; font-weight: 800; font-size: 225px; letter-spacing: -0.045em; line-height: 1; color: ${C.navy}; }
-$ #s17-sub { left: 124px; top: 452px; font-weight: 600; font-size: 39px; color: ${C.navy}; }
-$ #s17-cold { left: 124px; top: 548px; font-weight: 700; font-size: 45px; color: ${C.navy}; white-space: nowrap; }
+$ #s17-big { left: 116px; top: 306px; font-weight: 800; font-size: 225px; letter-spacing: -0.045em; line-height: 1; color: ${C.navy}; }
+$ #s17-sub { left: 124px; top: 562px; font-weight: 600; font-size: 39px; color: ${C.navy}; }
+$ #s17-cold { left: 124px; top: 658px; font-weight: 700; font-size: 45px; color: ${C.navy}; white-space: nowrap; }
 $ #s17-cold .e2 { display: inline-block; padding: 0 12px; margin: 0 -3px; border-radius: 10px; }`,
     html: `
 <div id="s17-bg"></div>
@@ -451,7 +451,7 @@ ${[["Input tokens", "423,050"], ["Trimmed", "0% trimmed"], ["Complete 10-K filin
 <p class="abs" id="s17-cold">Cold read: <span class="e1">$0.0440</span> · <span class="e2">25× less</span> than Claude Haiku</p>`,
     js: `
 pushIn("#s17-mv", "up");
-tl.fromTo("#s17-cam", { scale: 1 }, { scale: 1.02, transformOrigin: "960px 470px", duration: D - 1.6, ease: "none" }, 0.8);
+tl.fromTo("#s17-cam", { scale: 1 }, { scale: 1.02, transformOrigin: "960px 580px", duration: D - 1.6, ease: "none" }, 0.8);
 tl.fromTo("#s17-paper", { y: -${RC.h + 20} }, { y: 0, duration: 1.95, ease: "power1.out" }, at(92.75));
 tl.fromTo("#s17-big", { y: 80, opacity: 0 }, { ...Z, duration: 0.7, ease: "power3.out" }, at(94.45));
 POP("#s17-sub", 96.1);
