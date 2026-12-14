@@ -452,7 +452,7 @@
   {
    "t": 19.76,
    "name": "tick",
-   "gain": -12,
+   "gain": -15,
    "what": "the reading rule stops on the paragraph break ('never')"
   },
   {

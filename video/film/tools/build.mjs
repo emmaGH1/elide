@@ -352,7 +352,7 @@ const cues = {
     [11.46, "key-run", -13, "the find bar types 'door plug'"],
     ...[12.26, 12.32, 12.38, 12.44, 12.5, 12.56, 12.62, 12.68, 12.74].map((t, i) => [t, "tick", i === 8 ? -16 : -26, i === 8 ? "9/9 in Note 23 ('away')" : "find next: " + (i + 2) + "/9"]),
     [14.9, "marker", -13, "the Note 23 sentence fills accent ('Note')"], [14.6, "key-enter", -22, "Esc: the find bar closes"],
-    [19.76, "tick", -12, "the reading rule stops on the paragraph break ('never')"], [20.8, "tear", -14, "the page splits at the break ('taken out')"],
+    [19.76, "tick", -15, "the reading rule stops on the paragraph break ('never')"], [20.8, "tear", -14, "the page splits at the break ('taken out')"],
     [84.06, "mark-lock", -9, "the watch locks on 10.8 s ('later')"], [84.86, "whoosh-b", -14, "the needle's pointer draws to Note 23"], [85.18, "paper", -14, "the answer unfurls from the pointer's tip"],
     [89.6, "press", -14, "the empty dollar field"], [90.38, "strike", -9, "NOT STATED"],
   ].map(([t, name, gain, what]) => ({ t, name, gain, what })),

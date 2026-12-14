@@ -239,6 +239,8 @@ tl.fromTo("#s01-wl", { x: -70 }, { x: 0, duration: 0.62, ease: "power3.out" }, a
 // "risk factors" (3.70): the Item 1A headings tick in
 tl.fromTo(["#s01-Lh", "#s01-Rh"], { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out", stagger: 0.08 }, at(3.7));
 tl.fromTo("#s01-tick", { scaleY: 0 }, { scaleY: 1, duration: 0.25, ease: "power3.out" }, at(4.02));
+// the recorder keeps breathing through the hold
+tl.fromTo("#s01-a3", { scale: 1, transformOrigin: "960px 520px" }, { scale: 1.018, duration: at(6.34) - at(3.9), ease: "sine.inOut" }, at(3.9));
 // ---- A4 · 6.34–11.45: hard cut on the bed's beat back to the FY2024 page; the sticker slaps on "lawsuits" (6.82)
 const para = rect("#s01-para");
 tl.set("#s01-d24", { y: 0 }, 0);
