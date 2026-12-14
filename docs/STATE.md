@@ -1,5 +1,5 @@
 # state
-> 2026-12-14 22:00Z: r5 is merged on main (both lanes + voice B). My review of the first full r5 render found and fixed 3 framing faults (page text under subtitles at 12.4 s, browser edge on the subtitle line 0-17.5 s, cost beat top-heavy 92-106 s; commit d17caa1). Re-render running to `video/renders/elide-film-review-r5-1080.mp4` (+ 720p). Freeze is 2026-12-15T04:53Z.
+> 2026-12-14 22:10Z: r5 rendered and self-reviewed: `video/renders/elide-film-review-r5-720.mp4` (152 s, -15.0 LUFS), proof in `video/storyboard/r5/proof/final/`. Waiting for the human's review of r5. Freeze is 2026-12-15T04:53Z.
 > progress is not written here. it's measured: `node scripts/status.mjs` (latest board in `evidence/status/latest.json`).
 
 run: working
