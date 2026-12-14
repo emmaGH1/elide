@@ -1,0 +1,135 @@
+{
+ "positive_global_styles": [
+  "modern tech product launch video music",
+  "upbeat, driving, confident",
+  "punchy polished drums",
+  "crisp claps and snappy hi-hats",
+  "rolling analog synth arpeggio",
+  "deep punchy sub bass groove",
+  "clean, wide, loud modern mix",
+  "forward momentum the whole way",
+  "instrumental",
+  "106 BPM, steady 4/4",
+  "bass-forward electronic hip-hop beat",
+  "crunchy kick and tight snare",
+  "catchy plucky synth hook",
+  "groovy, cool, swaggering",
+  "half-time feel"
+ ],
+ "negative_global_styles": [
+  "documentary",
+  "cinematic ambient underscore",
+  "orchestral",
+  "slow sad piano",
+  "lo-fi",
+  "true crime tension",
+  "vocals",
+  "choir",
+  "lyrics",
+  "dubstep",
+  "corporate ukulele",
+  "guitar solo",
+  "meditative"
+ ],
+ "sections": [
+  {
+   "section_name": "Hook",
+   "duration_ms": 24000,
+   "positive_local_styles": [
+    "starts immediately with the arpeggio and a filtered kick pulse",
+    "building anticipation",
+    "filter slowly opening",
+    "snare roll into the next section"
+   ],
+   "negative_local_styles": [
+    "full drums",
+    "silence"
+   ],
+   "lines": []
+  },
+  {
+   "section_name": "Product reveal",
+   "duration_ms": 26000,
+   "positive_local_styles": [
+    "the full beat drops in on the first bar",
+    "bass and drums locked",
+    "main synth hook enters",
+    "energetic"
+   ],
+   "negative_local_styles": [],
+   "lines": []
+  },
+  {
+   "section_name": "Findings",
+   "duration_ms": 31000,
+   "positive_local_styles": [
+    "main groove continues",
+    "add a counter melody",
+    "extra percussion layer",
+    "keeps driving"
+   ],
+   "negative_local_styles": [
+    "breakdown"
+   ],
+   "lines": []
+  },
+  {
+   "section_name": "Payoff",
+   "duration_ms": 12000,
+   "positive_local_styles": [
+    "one bar of near silence, then a big full re-entry",
+    "brightest moment so far",
+    "wide chords"
+   ],
+   "negative_local_styles": [],
+   "lines": []
+  },
+  {
+   "section_name": "Receipt",
+   "duration_ms": 18000,
+   "positive_local_styles": [
+    "full groove, crisp and bright",
+    "playful plucks"
+   ],
+   "negative_local_styles": [],
+   "lines": []
+  },
+  {
+   "section_name": "Fail closed",
+   "duration_ms": 8000,
+   "positive_local_styles": [
+    "breakdown: drums drop out",
+    "bass and filtered arpeggio only",
+    "tension riser at the end"
+   ],
+   "negative_local_styles": [
+    "full drums"
+   ],
+   "lines": []
+  },
+  {
+   "section_name": "Results",
+   "duration_ms": 21000,
+   "positive_local_styles": [
+    "final full chorus of the groove",
+    "biggest energy of the track",
+    "all layers"
+   ],
+   "negative_local_styles": [],
+   "lines": []
+  },
+  {
+   "section_name": "Outro",
+   "duration_ms": 11000,
+   "positive_local_styles": [
+    "the hook one last time",
+    "then a clean ending on a strong hit with a short tail"
+   ],
+   "negative_local_styles": [
+    "fade out",
+    "long ambient tail"
+   ],
+   "lines": []
+  }
+ ]
+}

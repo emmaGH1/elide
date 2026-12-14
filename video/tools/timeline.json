@@ -1,5 +1,5 @@
 {
- "note": "Master audio timeline in seconds. p4 is split at its 9.9 s pause so the payoff gets a breath before 'About ten seconds later'.",
+ "note": "Master audio timeline in seconds. p4 is split at its 9.5 s pause so the payoff gets a breath before 'Eleven seconds later'.",
  "length": 151,
  "voice": [
   {
@@ -22,13 +22,13 @@
    "file": "assets/voice/p4.mp3",
    "at": 71.5,
    "from": 0,
-   "to": 9.9
+   "to": 9.5
   },
   {
    "id": "p4b",
    "file": "assets/voice/p4.mp3",
    "at": 82.6,
-   "from": 9.9
+   "from": 9.5
   },
   {
    "id": "p5",
