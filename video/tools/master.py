@@ -51,6 +51,7 @@ for c in cues["paper"]: S.append(("paper", c["t"], -13))
 for c in cues["printer"]: S.append(("printer", c["t"], -9))
 for c in cues["cardSpin"]: S.append(("card-spin", c["t"], -9))
 for c in cues["ticks"]: S.append(("ticks", c["t"], -15))
+for c in cues.get("fx", []): S.append((c["name"], c["t"], c["gain"]))  # r4: named effects with their own gain
 sl = []
 for n, t, g in S:
     i = add(f"{V}/assets/sfx/{n}.mp3")

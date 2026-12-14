@@ -16,6 +16,9 @@ const PANEL15 = { x: 840, y: 52 };
 const BTN15 = p15(178, 852).map((v, i) => r(v + (i ? PANEL15.y : PANEL15.x))); // Ask Savant's centre in frame px
 // beat 17 (r3): the receipt, whole, at 0.58x (768 x 1458 capture)
 const RC = { x: 1310, y: 50, w: Math.round(768 * 0.58), h: Math.round(1458 * 0.58) };
+// beat 16 (r4): the stopwatch's full pose and the count beside it
+const DIAL = { cx: 680, cy: 470, r: 290 }, NEEDLE = 238;
+const RD = { x: 1070, y: 300 };
 const QUESTION = ["Where does the latest 10-K still mention", "the Flight 1282 lawsuits?"];
 
 // Savant's real follow-up answer, verbatim from followup-answer.png; *…* are the spans the app sets in bold.
@@ -254,22 +257,34 @@ tl.fromTo("#s15-ripple", { scale: 0, opacity: .8 }, { scale: 2.4, opacity: 0, du
 tl.to("#s15-cursor", { opacity: 0, duration: 0.3 }, at(81.2));`,
   },
 
-  // 16 · PAYOFF: after the silence, cobalt floods out of Ask Savant: 10.8 s from cache. It folds into a side card and the
-  // real answer is there, whole; Note 23 and its quote turn amber as the voice says them.
+  // 16 · PAYOFF (r4): elapsed time is the graphic. On the press (80.5) a small stopwatch starts beside Ask Savant and
+  // runs in real time through the silence; at 82.2 cobalt floods out of the button and the watch becomes the big dial,
+  // fast-forwarding to 10.8 s, which locks on "later" (84.06). The dial folds into a side panel; on "pointed" (84.86)
+  // its needle's line draws on as an amber pointer to Note 23, and the real answer unfurls from the pointer's tip.
+  // On "no dollar figure" an empty dollar field waits with a cursor and is tagged NOT STATED.
   {
     id: "s16",
     css: `
 $ #s16-flood { position: absolute; inset: 0; background: ${C.cobalt}; }
-$ #s16-stat { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; transform-origin: 960px 540px; }
-$ #s16-stat .n { font-size: 250px; font-weight: 600; letter-spacing: -0.04em; line-height: 0.9; margin: 0; }
-$ #s16-stat .u { font-size: 56px; font-weight: 500; color: ${C.pale}; margin: 22px 0 0; }
-$ #s16-stat .t { font-size: 40px; color: #fff; margin: 34px 0 0; }
+$ #s16-dialw { position: absolute; left: ${DIAL.cx - DIAL.r - 40}px; top: ${DIAL.cy - DIAL.r - 40}px; width: ${2 * DIAL.r + 80}px; height: ${2 * DIAL.r + 80}px; color: ${C.cobalt}; transform-origin: 50% 50%; }
+$ #s16-dialw svg { width: 100%; height: 100%; overflow: visible; }
+$ #s16-num { position: absolute; left: ${RD.x}px; top: ${RD.y}px; margin: 0; font-weight: 600; font-size: 220px; line-height: 1; letter-spacing: -0.04em; color: ${C.cobalt}; white-space: nowrap; transform-origin: 0 0; font-variant-numeric: tabular-nums; }
+$ #s16-from { position: absolute; left: ${RD.x + 6}px; top: ${RD.y + 236}px; margin: 0; font-weight: 500; font-size: 46px; color: ${C.pale}; white-space: nowrap; transform-origin: 0 0; }
+$ #s16-tok { position: absolute; left: ${RD.x + 8}px; top: ${RD.y + 318}px; margin: 0; font-size: 27px; color: #fff; white-space: nowrap; transform-origin: 0 0; }
+$ #s16-sped { position: absolute; left: ${DIAL.cx - 300}px; width: 600px; top: ${DIAL.cy - DIAL.r - 92}px; text-align: center; font-size: 20px; letter-spacing: .14em; color: ${C.pale}; }
 $ #s16-card { left: 100px; top: 60px; width: 1170px; height: 800px; background: #fff; border-radius: 18px; box-shadow: 0 30px 70px -40px rgba(10,16,32,.35); padding: 46px 60px 0; }
 $ #s16-card .k { font-size: 22px; color: ${C.muted}; margin: 0 0 22px; }
 $ #s16-card .a { font-family: "Spectral", serif; font-weight: 300; font-size: 33.5px; line-height: 1.45; color: ${C.ink}; margin: 0 0 20px; }
 $ #s16-card .a b { font-weight: 400; }
 $ #s16-card .f { font-size: 22px; color: ${C.muted}; margin: 8px 0 0; }
-$ .s16-hl { background-image: linear-gradient(${C.amber}, ${C.amber}); background-repeat: no-repeat; background-size: 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }`,
+$ .s16-hl { background-image: linear-gradient(${C.amber}, ${C.amber}); background-repeat: no-repeat; background-size: 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+$ #s16-ptr { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+$ #s16-usd { position: absolute; left: 1340px; top: 640px; width: 470px; height: 190px; }
+$ #s16-usd .l { position: absolute; left: 0; top: 0; margin: 0; font-size: 17px; letter-spacing: .12em; color: ${C.pale}; white-space: nowrap; }
+$ #s16-usd .d { position: absolute; left: 0; top: 34px; margin: 0; font-weight: 600; font-size: 100px; line-height: 1; color: #fff; }
+$ #s16-usd .slot { position: absolute; left: 76px; top: 112px; width: 300px; height: 0; border-top: 5px dashed rgba(255,255,255,.55); }
+$ #s16-usd .cur { position: absolute; left: 84px; top: 46px; width: 6px; height: 64px; background: #fff; }
+$ #s16-usd .tag { position: absolute; left: 196px; top: 54px; margin: 0; padding: 8px 18px; border-radius: 8px; background: ${C.crimson}; color: #fff; font-size: 24px; letter-spacing: .1em; transform-origin: 50% 50%; white-space: nowrap; }`,
     html: `
 <div class="abs" id="s16-card">
   <p class="mono k">SubQ Savant · answer · verbatim from the live run</p>
@@ -278,26 +293,98 @@ $ .s16-hl { background-image: linear-gradient(${C.amber}, ${C.amber}); backgroun
   <p class="f">${ANSWER_FOOT}</p>
 </div>
 <div id="s16-flood"></div>
-<div id="s16-stat"><p class="n">10.8 s</p><p class="u">from cache</p><p class="mono t">423,040 of 423,086 tokens</p></div>`,
+<p class="abs mono" id="s16-sped">ANSWER TIME · SPED UP</p>
+<div id="s16-dialw"><svg viewBox="${-DIAL.r - 40} ${-DIAL.r - 40} ${2 * DIAL.r + 80} ${2 * DIAL.r + 80}">
+  <circle id="s16-sweep" r="${DIAL.r - 58}" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="64" transform="rotate(-90)" pathLength="1" stroke-dasharray="0 1"/>
+  <circle r="${DIAL.r}" fill="none" stroke="currentColor" stroke-width="6" vector-effect="non-scaling-stroke"/>
+  ${Array.from({ length: 60 }, (_, i) => { const a = (i / 60) * Math.PI * 2, M = i % 5 === 0, r0 = DIAL.r - (M ? 34 : 18), r1 = DIAL.r - 6; return `<line class="s16-tk" x1="${r(Math.sin(a) * r0)}" y1="${r(-Math.cos(a) * r0)}" x2="${r(Math.sin(a) * r1)}" y2="${r(-Math.cos(a) * r1)}" stroke="currentColor" stroke-width="${M ? 5 : 2.5}" stroke-linecap="round"/>`; }).join("")}
+  ${Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2, rr = DIAL.r - 66; return `<text class="s16-tn" x="${r(Math.sin(a) * rr)}" y="${r(-Math.cos(a) * rr + 8)}" text-anchor="middle" font-family="IBM Plex Mono" font-size="24" fill="currentColor" fill-opacity=".75">${i}</text>`; }).join("")}
+  <g id="s16-needle"><line x1="0" y1="34" x2="0" y2="${-NEEDLE}" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle r="14" fill="currentColor"/></g>
+  <circle id="s16-pulse" r="${DIAL.r}" fill="none" stroke="currentColor" stroke-width="4"/>
+</svg></div>
+<p id="s16-num">0.0 s</p>
+<p id="s16-from">answered from cache</p>
+<p class="mono" id="s16-tok">423,040 of 423,086 tokens from cache</p>
+<svg id="s16-ptr" viewBox="0 0 1920 1080" fill="none"><path id="s16-pline" d="M0 0" stroke="#F0A81E" stroke-width="6" stroke-linecap="round"/><circle id="s16-pdot" r="11" fill="#F0A81E"/></svg>
+<div id="s16-usd">
+  <p class="mono l">DOLLAR FIGURE FOR THE LAWSUITS</p>
+  <p class="d">$</p><i class="slot"></i><i class="cur" id="s16-ucur"></i>
+  <p class="mono tag" id="s16-utag">NOT STATED</p>
+</div>`,
     js: `
 const BX = ${BTN15[0]}, BY = ${BTN15[1]};
-// the flood grows out of the Ask Savant button, after 0.5 s of true silence
-tl.set("#s16-flood", { clipPath: "circle(44px at " + BX + "px " + BY + "px)" }, 0);
-tl.set("#s16-flood", { opacity: 0 }, 0);
-tl.set("#s16-flood", { opacity: 1 }, at(82.2));
-tl.fromTo("#s16-flood", { clipPath: "circle(0px at " + BX + "px " + BY + "px)" }, { clipPath: "circle(1520px at " + BX + "px " + BY + "px)", duration: 0.62, ease: "expo.out", immediateRender: false }, at(82.2));
-tl.set("#s16-flood", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, at(82.84));
-tl.fromTo("#s16-stat", { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }, at(82.35));
-// the flood folds into a side card (FLIP by clip), the stat rides with it, and the whole answer is underneath
-tl.to("#s16-flood", { clipPath: "inset(60px 70px 220px 1300px round 18px)", duration: 0.85, ease: "power3.inOut" }, at(84.3));
-tl.to("#s16-stat", { x: 615, y: -80, scale: .58, duration: 0.85, ease: "power3.inOut" }, at(84.3));
-tl.set("#s16-card", { opacity: 0 }, 0);
-tl.set("#s16-card", { opacity: 1 }, at(84.3));
-tl.fromTo("#s16-card", { y: 40, scale: .97 }, { y: 0, scale: 1, duration: 0.85, ease: "power3.out" }, at(84.3));
-tl.fromTo("#s16-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.035, x: -18, y: -6, duration: at(92.2) - at(85.15), ease: "sine.inOut" }, at(85.15));
-tl.to("#s16-note", { backgroundSize: "100% 100%", duration: 0.45, ease: "power2.out" }, at(85.45));
-tl.to(".s16-q", { backgroundSize: "100% 100%", duration: 0.12, ease: "none", stagger: 1.25 / 22 }, at(86.75));
-tl.to(".s16-d", { backgroundSize: "100% 100%", duration: 0.1, ease: "none", stagger: 0.07 }, at(89.55));
+const DC = [${DIAL.cx}, ${DIAL.cy}], DR = ${DIAL.r};
+// poses: the chip beside Ask Savant (80.55), the full dial (82.2–84.3), the side panel (84.3 on)
+const CHIP = { cx: BX + 168, cy: BY, s: 36 / DR };
+const PAN = { cx: 1575, cy: 222, s: 118 / DR };
+const dialPose = (p) => ({ x: p.cx - DC[0], y: p.cy - DC[1], scale: p.s });
+tl.set(["#s16-flood", "#s16-card", "#s16-sped", "#s16-from", "#s16-tok", "#s16-ptr", "#s16-usd", "#s16-pulse"], { opacity: 0 }, 0);
+tl.set(["#s16-dialw", "#s16-num"], { opacity: 0 }, 0);
+// the chip: a small watch and its count, starting on the press and running in real time through the silence
+tl.set("#s16-dialw", { ...dialPose(CHIP) }, 0);
+tl.set("#s16-num", { x: CHIP.cx + 50 - ${RD.x}, y: CHIP.cy - 20 - ${RD.y}, scale: 40 / 220 }, 0);
+tl.set(["#s16-dialw", "#s16-num"], { opacity: 1 }, at(80.55));
+const v = { t: 0 };
+const num = $("#s16-num"), needle = $("#s16-needle"), sweep = $("#s16-sweep");
+const show = () => { const t = Math.min(10.8, v.t); num.textContent = t.toFixed(1) + " s"; needle.setAttribute("transform", "rotate(" + (t / 12 * 360).toFixed(2) + ")"); sweep.setAttribute("stroke-dasharray", (t / 12).toFixed(4) + " 1"); };
+tl.fromTo(v, { t: 0 }, { t: 1.65, duration: at(82.2) - at(80.55), ease: "none", onUpdate: show }, at(80.55));
+// the flood out of Ask Savant; the watch grows into the dial and fast-forwards to 10.8 s, locked on "later"
+tl.set("#s16-flood", { opacity: 1, clipPath: "circle(0px at " + BX + "px " + BY + "px)" }, at(82.2));
+tl.to("#s16-flood", { clipPath: "circle(2300px at " + BX + "px " + BY + "px)", duration: 0.7, ease: "expo.out" }, at(82.2));
+tl.set("#s16-flood", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, at(82.92));
+tl.to("#s16-dialw", { x: 0, y: 0, scale: 1, color: "#ffffff", duration: 0.62, ease: "expo.out" }, at(82.22));
+tl.to("#s16-num", { x: 0, y: 0, scale: 1, color: "#ffffff", duration: 0.62, ease: "expo.out" }, at(82.22));
+tl.fromTo(v, { t: 1.65 }, { t: 10.8, duration: at(84.06) - at(82.24), ease: "power1.in", onUpdate: show, immediateRender: false }, at(82.24));
+tl.fromTo("#s16-sped", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, at(82.5));
+tl.fromTo("#s16-from", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, at(82.62));
+tl.fromTo("#s16-tok", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, at(82.74));
+// lock: the needle stops on 10.8, the ring pulses once
+tl.fromTo("#s16-pulse", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.18, duration: 0.5, ease: "power2.out", svgOrigin: "0 0" }, at(84.06));
+tl.fromTo("#s16-num", { scale: 1 }, { keyframes: [ { scale: 1.05, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "power2.inOut" } ], immediateRender: false }, at(84.06));
+// the fold: the flood becomes the side panel and the watch, the count and the token line ride into it
+tl.to("#s16-flood", { clipPath: "inset(60px 70px 220px 1300px round 18px)", duration: 0.75, ease: "power3.inOut" }, at(84.3));
+tl.to("#s16-dialw", { ...dialPose(PAN), duration: 0.75, ease: "power3.inOut" }, at(84.3));
+tl.to("#s16-num", { x: 1418 - ${RD.x}, y: 372 - ${RD.y}, scale: 0.5, duration: 0.75, ease: "power3.inOut" }, at(84.3));
+tl.to("#s16-from", { x: 1421 - ${RD.x + 6}, y: 372 + 118 - ${RD.y + 236}, scale: 0.52, duration: 0.75, ease: "power3.inOut" }, at(84.3));
+tl.to("#s16-tok", { x: 1340 - ${RD.x + 8}, y: 548 - ${RD.y + 318}, scale: 0.66, duration: 0.75, ease: "power3.inOut" }, at(84.3));
+tl.to("#s16-sped", { opacity: 0, duration: 0.25 }, at(84.3));
+// "pointed": an amber line leaves the needle's tip along the needle and lands on Note 23; the card unfurls from it
+const PR = probe();
+const pn = PR.querySelector("#s16-note"), pc = PR.querySelector("#s16-card");
+let ox = 0, oy = 0, el = pn; while (el && el !== pc) { ox += el.offsetLeft; oy += el.offsetTop; el = el.offsetParent; }
+PR.remove();
+const TX = 100 + ox + 150, TY = 60 + oy + 6;
+const A = 324 * Math.PI / 180, NL = ${NEEDLE} * PAN.s;
+const T0 = [PAN.cx + Math.sin(A) * NL, PAN.cy - Math.cos(A) * NL];
+const CP = [T0[0] + Math.sin(A) * 240, T0[1] - Math.cos(A) * 240];
+const PD = "M" + T0[0].toFixed(1) + " " + T0[1].toFixed(1) + " Q" + CP[0].toFixed(1) + " " + CP[1].toFixed(1) + " " + TX.toFixed(1) + " " + TY.toFixed(1);
+const pl = $("#s16-pline"); pl.setAttribute("d", PD); pl.setAttribute("pathLength", "1"); pl.style.strokeDasharray = "1 2";
+tl.set("#s16-ptr", { opacity: 1 }, at(84.86));
+tl.fromTo(pl, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" }, at(84.86));
+const dot = { k: 0 };
+const qp = (k) => { const a = (1 - k) * (1 - k), b = 2 * k * (1 - k), c = k * k; return [a * T0[0] + b * CP[0] + c * TX, a * T0[1] + b * CP[1] + c * TY]; };
+const pd = $("#s16-pdot");
+const mv = () => { const [x, y] = qp(dot.k); pd.setAttribute("cx", x.toFixed(1)); pd.setAttribute("cy", y.toFixed(1)); };
+tl.fromTo(dot, { k: 0 }, { k: 1, duration: 0.4, ease: "power2.inOut", onUpdate: mv }, at(84.86));
+tl.set("#s16-card", { opacity: 1, clipPath: "circle(0px at " + (TX - 100) + "px " + (TY - 60) + "px)" }, at(85.18));
+tl.to("#s16-card", { clipPath: "circle(1500px at " + (TX - 100) + "px " + (TY - 60) + "px)", duration: 0.62, ease: "power2.in" }, at(85.18));
+tl.set("#s16-card", { clipPath: "none" }, at(85.82));
+// the pointer retracts into Note 23 as its highlight lands
+tl.to(pl, { strokeDashoffset: -1, duration: 0.35, ease: "power2.in" }, at(85.6));
+tl.to("#s16-pdot", { opacity: 0, duration: 0.2 }, at(85.85));
+tl.fromTo("#s16-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.03, x: -16, y: -6, duration: at(92.2) - at(85.9), ease: "sine.inOut" }, at(85.9));
+tl.to("#s16-note", { backgroundSize: "100% 100%", duration: 0.45, ease: "power2.out" }, at(85.54));
+tl.to(".s16-q", { backgroundSize: "100% 100%", duration: 0.12, ease: "none", stagger: 1.25 / 22 }, at(86.78));
+tl.to(".s16-d", { backgroundSize: "100% 100%", duration: 0.1, ease: "none", stagger: 0.07 }, at(89.58));
+// "no dollar figure": the empty field, its cursor waiting; NOT STATED on "figure"
+tl.set("#s16-usd", { opacity: 1 }, at(89.55));
+tl.fromTo("#s16-usd .l", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, at(89.55));
+tl.fromTo("#s16-usd .d", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, at(89.6));
+tl.fromTo("#s16-usd .slot", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, at(89.9));
+tl.set("#s16-ucur", { opacity: 0 }, 0);
+for (let t = 90.0, on = true; t < 92.3; t += 0.3, on = !on) tl.set("#s16-ucur", { opacity: on ? 1 : 0 }, at(t));
+tl.set("#s16-utag", { opacity: 0 }, 0);
+tl.fromTo("#s16-utag", { opacity: 0, scale: 1.6, rotation: -8 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.16, ease: "power4.out", immediateRender: false }, at(90.38));
 pushOut("#s16-mv", "up");`,
   },
 

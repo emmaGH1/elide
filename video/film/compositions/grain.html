@@ -6,10 +6,26 @@
       <style>
 #root { position: absolute; inset: 0; pointer-events: none; }
 #grain-layer { position: absolute; inset: 0; opacity: .1; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+#ga { position: absolute; inset: 0; }
+#ga-w { position: absolute; inset: 0; opacity: .16; mix-blend-mode: screen; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.6 0 0 0 -1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 320px 320px; }
+#ga-k { position: absolute; inset: 0; opacity: .22; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' seed='19' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -1.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 320px 320px; }
+#ga-v { position: absolute; inset: 0; mix-blend-mode: multiply; background: radial-gradient(ellipse 72% 78% at 50% 48%, rgba(255,255,255,0) 52%, rgba(70,52,34,.30) 82%, rgba(40,28,18,.55) 100%); }
       </style>
-      <div id="root" data-composition-id="grain" data-width="1920" data-height="1080"><div id="grain-layer" data-layout-ignore></div></div>
+      <div id="root" data-composition-id="grain" data-width="1920" data-height="1080"><div id="grain-layer" data-layout-ignore></div><div id="ga" data-layout-ignore><div id="ga-v"></div><div id="ga-k"></div><div id="ga-w"></div></div></div>
       <script>
-        (function () { const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: 0.01 }, 151.99); window.__timelines["grain"] = tl; })();
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const hh = (n, s) => { const x = Math.sin(n * 127.1 + s * 311.7) * 43758.5453; return (x - Math.floor(x)); };
+          let k = 0;
+          for (let t = 0; t < 22.4; t += 2 / 30, k++) {
+            tl.set("#ga-w", { backgroundPosition: Math.round(hh(k, 1) * 320) + "px " + Math.round(hh(k, 2) * 320) + "px" }, +t.toFixed(3));
+            tl.set("#ga-k", { backgroundPosition: Math.round(hh(k, 3) * 320) + "px " + Math.round(hh(k, 4) * 320) + "px" }, +t.toFixed(3));
+          }
+          tl.to("#ga", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 22);
+          tl.set("#ga", { opacity: 0 }, 22.4);
+          tl.to({}, { duration: 0.01 }, 151.99);
+          window.__timelines["grain"] = tl;
+        })();
       </script>
     </template>
   </body>

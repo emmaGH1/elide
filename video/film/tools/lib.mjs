@@ -9,10 +9,11 @@ export const C = {
 export const SLOTS = {
   world: [0, 152],
   // r2 opening: s01–s10 rebuilt inside 0–50.4 s (see REVIEW.md, "r2").
-  s01: [0.0, 7.0], s02: [6.2, 17.6], s03: [16.8, 22.8], s04: [22.0, 25.6],
+  // r4: the analog intro (tools/scenes-intro.mjs) cuts hard between its scenes, so s01–s03 do not overlap.
+  s01: [0.0, 6.34], s02: [6.34, 13.63], s03: [13.63, 22.8], s04: [22.0, 25.6],
   s05: [24.8, 28.6], s06: [27.8, 33.9], s07: [33.1, 37.0], s08: [36.2, 40.6],
   s09: [39.8, 48.0], s10: [47.2, 50.4], s11: [49.6, 55.0], s12: [54.2, 60.6],
-  s13: [59.8, 64.2], s14: [63.4, 70.6], s15: [69.8, 82.9], s16: [82.1, 93.0],
+  s13: [59.8, 64.2], s14: [63.4, 70.6], s15: [69.8, 82.9], s16: [80.4, 93.0],
   s17: [92.2, 107.0], s18: [106.2, 111.6], s19: [110.8, 122.4], s20: [121.6, 142.2],
   s21: [141.4, 152.0],
 };
@@ -21,7 +22,8 @@ export const FONTS = `
 @font-face { font-family: "Mona Sans"; src: url("assets/fonts/MonaSans.woff2") format("woff2"); font-weight: 200 900; font-style: normal; }
 @font-face { font-family: "Spectral"; src: url("assets/fonts/Spectral-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; }
 @font-face { font-family: "Spectral"; src: url("assets/fonts/Spectral-LightItalic.woff2") format("woff2"); font-weight: 300; font-style: italic; }
-@font-face { font-family: "Spectral"; src: url("assets/fonts/Spectral-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }`;
+@font-face { font-family: "Spectral"; src: url("assets/fonts/Spectral-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat-700-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }`;
 
 // Classes every scene gets, scoped to the scene by the generator ($ = the scene's root selector).
 const BASE_CSS = `
@@ -119,7 +121,7 @@ ${js}
 ${async ? `          if (window.__hfForceTimelineRebind) window.__hfForceTimelineRebind();` : ""}
           };
 ${async ? `          // word flights are measured from the laid-out text, so the build waits for the fonts.
-          Promise.all([document.fonts.load('300 34px "Spectral"'), document.fonts.load('600 40px "Mona Sans"'), document.fonts.load('400 20px "IBM Plex Mono"')]).then(build, build);` : `          build();`}
+          Promise.all([document.fonts.load('300 34px "Spectral"'), document.fonts.load('600 40px "Mona Sans"'), document.fonts.load('400 20px "IBM Plex Mono"'), document.fonts.load('700 40px "Caveat"')]).then(build, build);` : `          build();`}
         })();
       </script>
     </template>
