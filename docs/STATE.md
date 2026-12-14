@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- GATE film approved 2026-12-14 (v5). Review render done 2026-12-14 on bed F: `video/renders/elide-film-review-720.mp4` (151 s, -15.1 LUFS; 1080p alongside, gitignored). Waiting for the human's notes on it; then fixes only (rebuild: `python3 video/tools/master.py bed-f 0`, `node video/film/tools/build.mjs`, `npx hyperframes render video/film`). After that: YouTube upload by the human, film link in README, public GitHub push / X post / form need `allow:`. Freeze at 2026-12-15T04:53Z.
+- GATE film approved 2026-12-14 (v5). Review r1 (after the human's 12 notes) rendered: `video/renders/elide-film-review-r1-720.mp4` (152 s, bed F; voice sync verified by transcription within 0.1 s; fixes logged in `video/film/REVIEW.md`). Waiting for the human's notes on r1; fixes only. Rebuild: `node video/film/tools/build.mjs` -> `python3 video/tools/master.py bed-f 0` -> `npx hyperframes render video/film`. After approval: YouTube upload by the human, film link in README, GitHub push / X post / form need `allow:`. Disk /data is ~96% full: delete old renders before new ones. Freeze at 2026-12-15T04:53Z.
 
 ## later (parked: moves no journey step yet)
 
