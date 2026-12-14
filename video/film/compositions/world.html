@@ -28,18 +28,19 @@
       <script>
         (function () {
           const tl = gsap.timeline({ paused: true });
-          // land height by beat: skim (01), drop away (02), return (03–05), out under the real site (06), back for the outro (21)
-          tl.set("#w-land", { y: 0 }, 0);
-          tl.to("#w-land", { y: 700, duration: 1.1, ease: "power2.in" }, 10.4);
-          tl.to("#w-land", { y: 130, duration: 1.0, ease: "power3.out" }, 17.3);
-          tl.to("#w-land", { y: 290, duration: 0.8, ease: "power2.inOut" }, 21.8);
-          tl.to("#w-land", { y: 720, duration: 0.8, ease: "power2.in" }, 24.8);
+          // r2: the land stays below the frame through the opening and comes back for the outro (21)
+          tl.set("#w-land", { y: 720 }, 0);
           tl.to("#w-land", { y: 290, duration: 1.4, ease: "power3.out" }, 141.7);
           tl.fromTo("#w-plane", { y: 0 }, { y: 900, duration: 30, ease: "none" }, 0);
           tl.to("#w-plane", { y: 1250, duration: 10.6, ease: "none" }, 141.4);
-          // grounds: cobalt → white (under the push into the button) → app surface → ink → white → cobalt
-          tl.set("#w-base", { backgroundColor: "#ffffff" }, 30.45);
-          tl.to("#w-base", { backgroundColor: "#ECEFF6", duration: 0.8, ease: "power1.inOut" }, 43.4);
+          // grounds (r2), each changed while a scene's own shape covers the frame: cobalt → the site's cobalt
+          // (under the lockup) → paper (under the button's disc) → cobalt (under the SubQ Savant disc) → app surface
+          // (under the progress view) → ink → white → cobalt
+          tl.set("#w-base", { backgroundColor: "#1E3CC8" }, 0);
+          tl.set("#w-base", { backgroundColor: "#203FCA" }, 24.9);
+          tl.set("#w-base", { backgroundColor: "#ECEFF6" }, 28.35);
+          tl.set("#w-base", { backgroundColor: "#1E3CC8" }, 40.15);
+          tl.set("#w-base", { backgroundColor: "#ECEFF6" }, 48.0);
           tl.fromTo("#w-ink", { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: "power3.inOut" }, 106.2);
           tl.fromTo("#w-white", { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: "power3.inOut" }, 121.6);
           tl.fromTo("#w-sky", { yPercent: -100 }, { yPercent: 0, duration: 0.8, ease: "power3.inOut" }, 141.4);

@@ -53,14 +53,16 @@ $ #s10-tag i { display: block; width: 10px; height: 10px; border-radius: 50%; ba
 </div>
 <p class="abs mono" id="s10-tag"><i></i>62 s live run, sped up</p>`,
     js: `
-pushIn("#s10-mv", "up");
-tl.fromTo("#s10-camv", { scale: 1.07 }, { scale: 1.0, duration: at(49.4), ease: "sine.inOut" }, 0);
+// r2: the progress view wipes down over the cobalt field from the top edge, while beat 09's white stroke
+// stretches out into this view's own track (y 440–447); its end state at 49.6 is unchanged for s11.
+tl.fromTo("#s10-mv", { clipPath: "inset(0px 0px 100% 0px)" }, { clipPath: "inset(0px 0px 0% 0px)", duration: 0.8, ease: "power3.inOut" }, 0);
+tl.fromTo("#s10-camv", { scale: 1.015 }, { scale: 1.0, duration: at(49.4), ease: "sine.out" }, 0);
 const n10 = document.getElementById("s10-n"), bar10 = document.getElementById("s10-bar"), o10 = { v: 0 };
 const paint10 = () => { n10.textContent = o10.v.toFixed(1); bar10.style.transform = "scaleX(" + (o10.v >= 61.4 ? 1 : Math.max(0.004, Math.min(0.985, 0.01815 * o10.v - 0.0035))) + ")"; };
 paint10();
-tl.fromTo(o10, { v: 0 }, { v: 61.4, duration: 5.45, ease: "none", onUpdate: paint10 }, at(43.9));
+tl.fromTo(o10, { v: 0 }, { v: 61.4, duration: at(49.35) - at(47.7), ease: "none", onUpdate: paint10 }, at(47.7));
 tl.fromTo("#s10-cnt", { scale: 1 }, { keyframes: [ { scale: 1.06, duration: 0.1, ease: "power2.out" }, { scale: 1, duration: 0.35, ease: "power2.out" } ], transformOrigin: "100% 80%" }, at(49.35));
-POP("#s10-tag", 44.3);`,
+POP("#s10-tag", 47.9);`,
   },
 
   // 11 · The finished bar splits the frame open onto the real result; then the five filings side by side.

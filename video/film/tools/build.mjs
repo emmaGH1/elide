@@ -66,18 +66,19 @@ const world = `<!doctype html>
       <script>
         (function () {
           const tl = gsap.timeline({ paused: true });
-          // land height by beat: skim (01), drop away (02), return (03–05), out under the real site (06), back for the outro (21)
-          tl.set("#w-land", { y: 0 }, 0);
-          tl.to("#w-land", { y: 700, duration: 1.1, ease: "power2.in" }, 10.4);
-          tl.to("#w-land", { y: 130, duration: 1.0, ease: "power3.out" }, 17.3);
-          tl.to("#w-land", { y: 290, duration: 0.8, ease: "power2.inOut" }, 21.8);
-          tl.to("#w-land", { y: 720, duration: 0.8, ease: "power2.in" }, 24.8);
+          // r2: the land stays below the frame through the opening and comes back for the outro (21)
+          tl.set("#w-land", { y: 720 }, 0);
           tl.to("#w-land", { y: 290, duration: 1.4, ease: "power3.out" }, 141.7);
           tl.fromTo("#w-plane", { y: 0 }, { y: 900, duration: 30, ease: "none" }, 0);
           tl.to("#w-plane", { y: 1250, duration: 10.6, ease: "none" }, 141.4);
-          // grounds: cobalt → white (under the push into the button) → app surface → ink → white → cobalt
-          tl.set("#w-base", { backgroundColor: "#ffffff" }, 30.45);
-          tl.to("#w-base", { backgroundColor: "${C.surface}", duration: 0.8, ease: "power1.inOut" }, 43.4);
+          // grounds (r2), each changed while a scene's own shape covers the frame: cobalt → the site's cobalt
+          // (under the lockup) → paper (under the button's disc) → cobalt (under the SubQ Savant disc) → app surface
+          // (under the progress view) → ink → white → cobalt
+          tl.set("#w-base", { backgroundColor: "${C.cobalt}" }, 0);
+          tl.set("#w-base", { backgroundColor: "${C.site}" }, 24.9);
+          tl.set("#w-base", { backgroundColor: "${C.surface}" }, 28.35);
+          tl.set("#w-base", { backgroundColor: "${C.cobalt}" }, 40.15);
+          tl.set("#w-base", { backgroundColor: "${C.surface}" }, 48.0);
           tl.fromTo("#w-ink", { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: "power3.inOut" }, 106.2);
           tl.fromTo("#w-white", { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: "power3.inOut" }, 121.6);
           tl.fromTo("#w-sky", { yPercent: -100 }, { yPercent: 0, duration: 0.8, ease: "power3.inOut" }, 141.4);
@@ -97,7 +98,8 @@ for (const s of ALL) out(`compositions/${s.id}.html`, scene(s));
 
 // ---------- captions: one host, 3–6 word groups, word by word ----------
 // dark grounds (white words): beat 02 (cobalt, no land), 05 (cobalt), 18–19 (ink)
-const DARK = [[10.8, 17.4], [25.0, 27.6], [30.0, 31.3], [82.3, 84.3], [106.6, 111.6], [117.8, 121.6]];
+// r2 opening: cobalt under the captions from the pull-back (3.9) to the button's disc (27.5), and from the SubQ Savant disc (40.0) to the progress wipe (47.6)
+const DARK = [[3.9, 27.0], [40.0, 47.6], [82.3, 84.3], [106.6, 111.6], [117.8, 121.6]];
 const groups = [];
 // phrases break at a sentence end, a comma, a 0.6 s gap or a clip change; long phrases split where the voice pauses,
 // never after a function word and never in front of a number (max 6 words a group)
@@ -275,9 +277,9 @@ ${audio.join("\n")}
 const ids = Object.keys(SLOTS).filter((k) => k !== "world");
 const seams = ids.slice(1).map((id, i) => ({ from: ids[i], to: id, start: SLOTS[id][0], end: SLOTS[ids[i]][1] }));
 const MOVES = {
-  "s01>s02": "push left along the stroke's loop", "s02>s03": "push down: page falls, search pill drops in", "s03>s04": "the 0 sinks, the search flies up, the mark draws",
-  "s04>s05": "push left to the chip reel", "s05>s06": "the Boeing chip opens into the real site", "s06>s07": "push into the button",
-  "s07>s08": "button collapses into the thread", "s08>s09": "push left along the thread", "s09>s10": "push up into the progress view",
+  "s01>s02": "the struck paragraph lifts out of the page; the page heals and sinks", "s02>s03": "the Note 23 page turns over: its back is the latest Item 1A", "s03>s04": "the page splits at the gap and leaves; the gap's line becomes the mark",
+  "s04>s05": "the lockup shrinks up into the header over the real input", "s05>s06": "a paper disc grows out of Run the audit", "s06>s07": "the five covers gather into one stack",
+  "s07>s08": "the fan closes and the stack is handed to SubQ Savant", "s08>s09": "the SubQ Savant disc grows into the cobalt field", "s09>s10": "the stroke becomes the progress track; the view wipes down",
   "s10>s11": "the finished bar splits the frame open onto the result", "s11>s12": "push up (scroll) to the card", "s12>s13": "card pulls back into its place among three",
   "s13>s14": "push left to the Moved panel", "s14>s15": "push up to the follow-up", "s15>s16": "cobalt floods out of Ask Savant",
   "s16>s17": "push up, receipt prints", "s17>s18": "push up, ink rises with the proof card", "s18>s19": "card flips: its back is the failed run",
@@ -289,8 +291,9 @@ const cues = {
   silence: [{ start: 81.62, end: 82.15, why: "true silence before the flood (music envelope goes to 0)" }],
   hero: [
     { t: 2.5, name: "strike", beat: "s01", what: "the FY2024 sentence is struck on 'dropped'" },
-    { t: 19.8, name: "zero", beat: "s03", what: "the 0 lands and squashes" },
-    { t: 30.9, name: "press", beat: "s07", what: "Run the audit squashes; ripple" },
+    { t: 23.1, name: "mark-lock", beat: "s04", what: "the mark locks and 'Elide' slides out; one ring" },
+    { t: 27.42, name: "press", beat: "s05", what: "Run the audit pressed on 'Elide'; the disc grows" },
+    { t: 42.84, name: "zero", beat: "s09", what: "the odometer locks on 423,050 ('thousand')" },
     { t: 82.2, name: "flood", beat: "s16", what: "cobalt floods after 0.5 s of silence: 10.8 s from cache" },
     { t: 143.2, name: "mark-lock", beat: "s21", what: "the mark locks as 'Elide' is said" },
   ],
@@ -298,18 +301,19 @@ const cues = {
   // no whoosh into the flood: that seam is the 0.5 s of silence, then the flood hit itself
   whoosh: seams.filter((s) => `${s.from}>${s.to}` !== "s15>s16").map((s) => ({ t: s.start, dur: +(s.end - s.start).toFixed(2), move: MOVES[`${s.from}>${s.to}`] })),
   keys: [
-    { t: 17.55, dur: 0.95, what: "search pill types 'Alaska Airlines Flight 1282'" },
-    { t: 23.1, dur: 0.45, what: "'Elide' types in" },
+    { t: 25.3, dur: 0.25, what: "B, then A, typed into the real input" },
     { t: 76.15, dur: 3.2, what: "follow-up question typed into the real box" },
     { t: 144.64, dur: 2.7, what: "the link types in" },
   ],
   click: [
-    { t: 30.9, what: "Run the audit pressed" },
     { t: 80.5, what: "Ask Savant pressed" },
   ],
   paper: [
-    { t: 11.3, what: "Note 23 page drops in" },
-    { t: 16.8, what: "page tips away" },
+    { t: 6.2, what: "the struck paragraph lifts out of the page" },
+    { t: 12.4, what: "the strip drops into Note 23" },
+    { t: 16.85, what: "the page turns over" },
+    { t: 20.78, what: "the page splits open" },
+    { t: 33.76, what: "the pages fan out" },
     { t: 54.2, what: "card arrives" },
     { t: 59.8, what: "cards pass in depth" },
     { t: 63.4, what: "Moved panel slides in" },
@@ -320,12 +324,11 @@ const cues = {
     { t: 110.8, what: "proof card flips to the failed run" },
   ],
   ticks: [
-    { t: 39.9, dur: 3.1, what: "token count ticks to 423,050" },
-    { t: 25.15, dur: 1.5, what: "chip reel rolls to Boeing" },
+    { t: 40.3, dur: 2.54, what: "odometer rolls to 423,050" },
   ],
   stroke: [
-    { t: 2.5, what: "strike line 1" }, { t: 10.6, what: "thread draws to Note 23" }, { t: 14.9, what: "amber highlight sweeps" },
-    { t: 22.2, what: "mark draws" }, { t: 58.3, what: "removed quote struck" }, { t: 64.35, what: "strike draws, then back at 65.0" },
+    { t: 2.5, what: "redline strikes the sentence" }, { t: 14.9, what: "amber highlight finds Note 23" }, { t: 22.05, what: "the gap's line docks and draws the mark" },
+    { t: 26.15, what: "white stroke under the tickers" }, { t: 46.85, what: "white stroke under 'Nothing chunked.', becomes the track" }, { t: 58.3, what: "removed quote struck" }, { t: 64.35, what: "strike draws, then back at 65.0" },
     { t: 85.45, what: "Note 23 highlight" }, { t: 112.56, what: "stroke underlines 'Elide never fills a gap'" }, { t: 128.95, what: "the five chips fold into the mark's stroke" },
     { t: 141.95, what: "outro stroke races across and loops into the mark" },
   ],

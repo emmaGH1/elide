@@ -54,6 +54,7 @@
       <script>
         (function () {
           const S = 141.4, D = 10.6, ID = "s21";
+          const build = () => {
 
 const at = (t) => Math.max(0, +(t - S).toFixed(3));
 const tl = gsap.timeline({ paused: true });
@@ -90,6 +91,17 @@ function MB(sel, dir, t0, d) {
 }
 function pushOut(sel, dir, t0 = +(D - 0.8).toFixed(3), d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: 0, y: 0 }, { x, y, duration: d, ease: e, immediateRender: false }, t0); MB(sel, dir, t0, d); }
 function pushIn(sel, dir, t0 = 0, d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: -x, y: -y }, { x: 0, y: 0, duration: d, ease: e }, t0); MB(sel, dir, t0, d); }
+// Layout probe: a scene is display:none while its script builds, so measured layouts come from an
+// off-screen clone of the scene (same scoped CSS, fonts loaded), taken out again after measuring.
+function probe() {
+  const host = document.querySelector('[data-composition-id="' + ID + '"]');
+  const c = host.cloneNode(true);
+  c.removeAttribute("id");
+  c.style.cssText = "position:absolute;left:-30000px;top:0;width:1920px;height:1080px;visibility:hidden;display:block;";
+  c.querySelectorAll("[style]").forEach((n) => { if (n.style.display === "none") n.style.display = ""; });
+  document.body.appendChild(c);
+  return c;
+}
 const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
 // one path: a long lead-in (the hook's strike line) and the mark. A visible window [tail, head] runs along it.
@@ -124,6 +136,9 @@ draw(".s21-ul", 144.55, 2.85, "power1.inOut");
 POP("#s21-by", 147.9, { y: 14, opacity: 0, filter: "blur(6px)" }, 0.6);
 POP("#s21-fig", 143.6, { y: 10, opacity: 0 }, 0.6);
           window.__timelines["s21"] = tl;
+
+          };
+          build();
         })();
       </script>
     </template>

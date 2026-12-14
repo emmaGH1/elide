@@ -2,15 +2,16 @@
 export const C = {
   ink: "#0A1020", muted: "#4A5468", cobalt: "#1E3CC8", deep: "#1A34B4", pale: "#C9D3F5",
   light: "#8FA3F5", surface: "#ECEFF6", ground: "#E8ECF6", line: "#DCE1EC",
-  amber: "rgba(242,193,78,.62)",
+  amber: "rgba(242,193,78,.62)", crimson: "#B91C1C", site: "#203FCA",
 };
 
 // Beat slots (absolute seconds). Each seam overlaps the next slot by 0.8 s (24 frames).
 export const SLOTS = {
   world: [0, 152],
-  s01: [0.0, 11.2], s02: [10.4, 17.6], s03: [16.8, 22.6], s04: [21.8, 25.6],
-  s05: [24.8, 28.2], s06: [27.4, 31.0], s07: [30.2, 33.4], s08: [32.6, 36.6],
-  s09: [35.8, 44.2], s10: [43.4, 50.4], s11: [49.6, 55.0], s12: [54.2, 60.6],
+  // r2 opening: s01–s10 rebuilt inside 0–50.4 s (see REVIEW.md, "r2").
+  s01: [0.0, 7.0], s02: [6.2, 17.6], s03: [16.8, 22.8], s04: [22.0, 25.6],
+  s05: [24.8, 28.6], s06: [27.8, 33.9], s07: [33.1, 37.0], s08: [36.2, 40.6],
+  s09: [39.8, 48.0], s10: [47.2, 50.4], s11: [49.6, 55.0], s12: [54.2, 60.6],
   s13: [59.8, 64.2], s14: [63.4, 70.6], s15: [69.8, 82.9], s16: [82.1, 93.0],
   s17: [92.2, 107.0], s18: [106.2, 111.6], s19: [110.8, 122.4], s20: [121.6, 142.2],
   s21: [141.4, 152.0],
@@ -73,9 +74,20 @@ function MB(sel, dir, t0, d) {
 }
 function pushOut(sel, dir, t0 = +(D - 0.8).toFixed(3), d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: 0, y: 0 }, { x, y, duration: d, ease: e, immediateRender: false }, t0); MB(sel, dir, t0, d); }
 function pushIn(sel, dir, t0 = 0, d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: -x, y: -y }, { x: 0, y: 0, duration: d, ease: e }, t0); MB(sel, dir, t0, d); }
+// Layout probe: a scene is display:none while its script builds, so measured layouts come from an
+// off-screen clone of the scene (same scoped CSS, fonts loaded), taken out again after measuring.
+function probe() {
+  const host = document.querySelector('[data-composition-id="' + ID + '"]');
+  const c = host.cloneNode(true);
+  c.removeAttribute("id");
+  c.style.cssText = "position:absolute;left:-30000px;top:0;width:1920px;height:1080px;visibility:hidden;display:block;";
+  c.querySelectorAll("[style]").forEach((n) => { if (n.style.display === "none") n.style.display = ""; });
+  document.body.appendChild(c);
+  return c;
+}
 const fmtInt = (n) => String(Math.round(n)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ",");`;
 
-export function scene({ id, css = "", html = "", js = "" }) {
+export function scene({ id, css = "", html = "", js = "", async = false }) {
   const [S0, S1] = SLOTS[id];
   const D = +(S1 - S0).toFixed(3);
   const scope = `[data-composition-id="${id}"]`;
@@ -100,9 +112,14 @@ ${html}
       <script>
         (function () {
           const S = ${S0}, D = ${D}, ID = "${id}";
+          const build = () => {
 ${HELPERS}
 ${js}
           window.__timelines["${id}"] = tl;
+${async ? `          if (window.__hfForceTimelineRebind) window.__hfForceTimelineRebind();` : ""}
+          };
+${async ? `          // word flights are measured from the laid-out text, so the build waits for the fonts.
+          Promise.all([document.fonts.load('300 34px "Spectral"'), document.fonts.load('600 40px "Mona Sans"'), document.fonts.load('400 20px "IBM Plex Mono"')]).then(build, build);` : `          build();`}
         })();
       </script>
     </template>

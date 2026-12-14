@@ -62,6 +62,7 @@
       <script>
         (function () {
           const S = 69.8, D = 13.1, ID = "s15";
+          const build = () => {
 
 const at = (t) => Math.max(0, +(t - S).toFixed(3));
 const tl = gsap.timeline({ paused: true });
@@ -98,6 +99,17 @@ function MB(sel, dir, t0, d) {
 }
 function pushOut(sel, dir, t0 = +(D - 0.8).toFixed(3), d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: 0, y: 0 }, { x, y, duration: d, ease: e, immediateRender: false }, t0); MB(sel, dir, t0, d); }
 function pushIn(sel, dir, t0 = 0, d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: -x, y: -y }, { x: 0, y: 0, duration: d, ease: e }, t0); MB(sel, dir, t0, d); }
+// Layout probe: a scene is display:none while its script builds, so measured layouts come from an
+// off-screen clone of the scene (same scoped CSS, fonts loaded), taken out again after measuring.
+function probe() {
+  const host = document.querySelector('[data-composition-id="' + ID + '"]');
+  const c = host.cloneNode(true);
+  c.removeAttribute("id");
+  c.style.cssText = "position:absolute;left:-30000px;top:0;width:1920px;height:1080px;visibility:hidden;display:block;";
+  c.querySelectorAll("[style]").forEach((n) => { if (n.style.display === "none") n.style.display = ""; });
+  document.body.appendChild(c);
+  return c;
+}
 const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
 pushIn("#s15-mv", "up");
@@ -136,6 +148,9 @@ tl.to("#s15-cursor", { keyframes: [ { scale: .88, duration: 0.08 }, { scale: 1, 
 tl.fromTo("#s15-ripple", { scale: 0, opacity: .8 }, { scale: 2.4, opacity: 0, duration: 0.6, ease: "power2.out" }, at(80.5));
 tl.to("#s15-cursor", { opacity: 0, duration: 0.3 }, at(81.2));
           window.__timelines["s15"] = tl;
+
+          };
+          build();
         })();
       </script>
     </template>

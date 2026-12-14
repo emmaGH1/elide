@@ -201,3 +201,59 @@ Every fix was verified on frames, as the human asked. I ran `npx hyperframes sna
       - *Flat frames:* one, at 111.2. It is the single edge-on frame (33 ms) of the receipt → error-screen card flip, which is intended.
       - *Spot frames:* 44.5–151.9 checked again, including the fixed 122.2–123.6 seam.
       - *720p copy:* `video/renders/elide-film-review-r1-720.mp4`, 22.9 MB.
+
+## r2: the opening rebuilt (0–50.4 s), beat list written before the build
+
+The human's r2 note: the opening crops, zooms, cuts poorly and reads like paragraphs on a slide. r2 rebuilds s01–s10 in the language of their fintech reference (one idea, centred, clean field; an object or a shape motivates every scene change; colour fields wipe in; type is revealed through masks; constant drift) translated into our palette (cobalt field, white paper, ink, crimson redline, amber highlight). The rules for r2: nothing is cropped by accident, there are no blur punch-ins and no crossfades, and each beat holds one idea.
+
+| Beat | Slot (s) | Voice | What is on screen | Into the next beat |
+|---|---|---|---|---|
+| s01 hook | 0.0–7.0 | "In January, Boeing dropped a warning … annual report" | A white page fills the frame. The real Flight 1282 risk sentence typesets itself word by word through line masks (0.3–2.2). A crimson redline strikes each of its three lines on "dropped" (2.50). Then the camera pulls back (3.3–5.0): the white field becomes a whole 10-K page on cobalt, and the struck sentence becomes a paragraph in Item 1A. A redline tag reads FY2024 → FY2025. | On "the one about" (6.2), the struck paragraph lifts out of the page. The page closes the gap and sinks away. |
+| s02 Note 23 | 6.2–17.6 | "… the lawsuits … Flight 1282 accident. Those lawsuits didn't go away. They're still listed in Note 23 of the same filing." | The cut-out strip floats on cobalt. "legal actions" lights on "lawsuits" (6.82), and "Alaska Airlines Flight 1282" on "Alaska" (8.10). On "Those lawsuits" (11.38), the strike peels off. On "didn't go away" (12.26), the strip drops while the FY2025 Note 23 page rises to meet it. The matching words fly into their own places in the Note 23 sentence (13.0–14.1). The amber highlight finds the same sentence on "Note 23" (14.90). The header "FY2025 10-K" is underlined on "same" (16.10). | On "same filing", the page turns over in 3D. |
+| s03 latest | 16.8–22.8 | "If you only read the latest report, you never see what was taken out," | The back of the turned page is the latest Item 1A page, whole. A cobalt reading rule scans it on "only read the latest report", and nothing looks missing. On "never" (19.78), the rule stops at a hairline. On "taken out" (20.82), the page splits open at that hairline into a crimson gap. | The split halves leave the frame (22.0), and the gap's crimson line carries on. |
+| s04 Elide | 22.0–25.6 | "so we built Elide." | The crimson line turns white and loops back on itself: it draws the Elide mark (22.0–23.0). The word "Elide" is revealed from behind the mark on "Elide" (23.10), and one white ring echoes out from the loop. | The lockup shrinks up to become the header over the real input (24.8). |
+| s05 ticker | 24.8–28.6 | "You type in any US ticker, and Elide pulls …" | A real UI fragment, cut from the 2× capture (the ticker label, input, topic row and "Or try" row), rises in whole on the site's own cobalt. "B", then "A", type in with the real glyphs (25.30, 25.50). A white stroke sweeps under "BA NVDA TSLA SMCI META" on "any US ticker". The cursor presses Run the audit on "Elide" (27.45). | A white disc grows out of the button and becomes the paper ground (27.5–28.4). |
+| s06 filings | 27.8–33.9 | "… that company's last five annual reports straight from the SEC," | An SEC EDGAR source node branches five lines, and five real 10-K covers (FY2021 to FY2025) fly down them to land in a row. The last one lands on "five" (29.48 to 29.51). The accession numbers type on "SEC" (31.96). | On "every" (33.1), the row gathers into one stack. |
+| s07 fan | 33.1–37.0 | "every page and every footnote," | The stack (an identical copy) fans 14 tabbed pages out on "page" (33.76): Item 1, 1A, 1B, 1C, 2, 3, 7, 8, then Notes 2, 5, 11, 15, 18 and 23. On "footnote" (34.84), the Note tabs turn amber. | On "and hands" (35.85), the fan closes into the stack. |
+| s08 one call | 36.2–40.6 | "and hands all of it to SubQ Savant in a single call." | A cobalt disc grows behind the stack, and the five covers shrink into its centre. "SubQ Savant" rises through a mask on "SubQ" (37.08), then "subq-savant-1.4". "1 call" appears on "single" (38.44). | The disc grows past the frame and becomes the cobalt field (39.3–40.15). |
+| s09 tokens + nothing | 39.8–48.0 | "For Boeing that's four hundred and twenty-three thousand tokens, with nothing trimmed and nothing chunked." | The label reads "BOEING · FY2021–FY2025 · 5 COMPLETE 10-Ks". An odometer rolls six columns. "4" locks on "four" (41.08), "2" on "twenty-three" (41.96), "3" at 42.36, and ",050" locks on "thousand" (42.84). "tokens" appears at 43.40. The number shrinks to a header (44.2). Then the kinetic type: "trimmed." opens out from inside crop marks on "trimmed" (45.32). "chunked." snaps together from three offset chunks on "chunked" (46.44). A white stroke draws under the line (46.85). | The stroke stretches to full width and becomes the hairline under s10's header (47.2). s10's surface then wipes down over the cobalt (47.2–48.0). |
+| s10 progress | 47.2–50.4 | (music) | The real progress view, whole, wiped in from the top (clip-path). Its live counter runs 0.0 → 61.4 s and the bar fills, tagged "62 s live run, sped up". The end state is the same as in r1. | Unchanged: the finished bar splits the frame open onto s11 (49.6–50.4). |
+
+Colour story: white page (0–3) → cobalt (3–24.9) → the site's cobalt #203FCA (24.9–28.35) → app surface (28.35–40.15) → cobalt field (40.15–48.0) → app surface (48.0 on, into s11).
+
+### r2 as built (2026-12-14)
+
+The slot grid changed from the draft table above. s06 is split into filings and fan, and the odometer and kinetic type share s09. s10's end (50.4) and the 0.8 s seam into s11 are unchanged. Timings in the table are as built.
+
+Device per transition (none is a crossfade or a blur punch-in):
+
+| Seam | Device |
+|---|---|
+| s01 hook → page | Camera pull-back (power3.inOut, 2.98–4.08): the white field the hook is set on is the page itself, seen at 3.9×. Nothing is cropped at the frame edge after 4.1 s. |
+| s01 → s02 | Identical-geometry swap: the struck sentence lifts out as a strip, and the page closes and sinks off the bottom. |
+| s02 internal | Words fall into the footnote. The strip drops, the Note 23 page rises into it, and the matching words fly to their own places in the Note 23 sentence (stagger 0.05). Words with no match fall away. Amber highlight rectangles sweep each measured line. |
+| s02 → s03 | A 3D page turn (rotationY 0→90 / −90→0 at 17.15). |
+| s03 → s04 | The page splits at the scar hairline, and its halves exit up and down. The rule carries on as a white line, which becomes the stem of the mark. |
+| s04 → s05 | Shared element: the lockup shrinks to a header, and an identical lockup in s05 takes over (25.42). |
+| s05 → s06 | Shape growth: a disc grows out of Run the audit and becomes the paper ground. |
+| s06 → s07 → s08 | Identical-stack swaps (33.65, 36.3). |
+| s08 → s09 | Shape growth: the cobalt disc grows past the frame into the field (power3.in). |
+| s09 → s10 | The stroke becomes the s10 hairline, and a clip-path wipe draws the s10 surface down over the cobalt. |
+
+Checks, all measured:
+
+- `npx hyperframes check --json`: ok, 0 errors. Every intentional overlap is marked `data-layout-allow-overlap`: the stacked covers, the fan pages, the odometer strips, the s01 page during the pull-back, and the s03 split page.
+- Warnings kept on purpose, for 0–50 s:
+  - text_below_floor: the 10-K page texture and the mono tags. The page text is set as texture, not to be read.
+  - contrast 2.79:1 at 8.4 s: the struck, dimmed words in the strip, which are meant to recede.
+  - Caption words not yet spoken, at 42.2 s.
+- Flash scan, on the 0–52 s draft at 30 fps (1560 frames):
+  - 0 A→B→A flash events;
+  - a maximum of 2 big luminance flips in any 1 s window (the limit is 3);
+  - the largest frame-to-frame jumps are all designed seams: 3.5 (pull-back), 12.2 (note rise), 17.1 (turn), 40.07 (disc into field) and 47.6 (wipe).
+- Master rebuilt for the new cues with `master.py bed-f 0`: −15.0 LUFS, −1.6 dBTP. The hero cues are strike 2.5, mark-lock 23.1, press 27.42 and zero 42.84.
+
+Not done, or deviating from the brief:
+
+- **The token figure.** The brief says "421,973 → 423K tokens". No source for 421,973 exists in the repo. The live run log and s11+ use 423,050, so the odometer lands 423,050 on "thousand". The voice says "four hundred and twenty-three thousand".
+- The captions over the site-cobalt input (25–27) use the dark theme.

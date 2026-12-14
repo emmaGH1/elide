@@ -16,16 +16,22 @@
    "what": "the FY2024 sentence is struck on 'dropped'"
   },
   {
-   "t": 19.8,
-   "name": "zero",
-   "beat": "s03",
-   "what": "the 0 lands and squashes"
+   "t": 23.1,
+   "name": "mark-lock",
+   "beat": "s04",
+   "what": "the mark locks and 'Elide' slides out; one ring"
   },
   {
-   "t": 30.9,
+   "t": 27.42,
    "name": "press",
-   "beat": "s07",
-   "what": "Run the audit squashes; ripple"
+   "beat": "s05",
+   "what": "Run the audit pressed on 'Elide'; the disc grows"
+  },
+  {
+   "t": 42.84,
+   "name": "zero",
+   "beat": "s09",
+   "what": "the odometer locks on 423,050 ('thousand')"
   },
   {
    "t": 82.2,
@@ -44,65 +50,65 @@
   {
    "from": "s01",
    "to": "s02",
-   "start": 10.4,
-   "end": 11.2,
-   "move": "push left along the stroke's loop"
+   "start": 6.2,
+   "end": 7,
+   "move": "the struck paragraph lifts out of the page; the page heals and sinks"
   },
   {
    "from": "s02",
    "to": "s03",
    "start": 16.8,
    "end": 17.6,
-   "move": "push down: page falls, search pill drops in"
+   "move": "the Note 23 page turns over: its back is the latest Item 1A"
   },
   {
    "from": "s03",
    "to": "s04",
-   "start": 21.8,
-   "end": 22.6,
-   "move": "the 0 sinks, the search flies up, the mark draws"
+   "start": 22,
+   "end": 22.8,
+   "move": "the page splits at the gap and leaves; the gap's line becomes the mark"
   },
   {
    "from": "s04",
    "to": "s05",
    "start": 24.8,
    "end": 25.6,
-   "move": "push left to the chip reel"
+   "move": "the lockup shrinks up into the header over the real input"
   },
   {
    "from": "s05",
    "to": "s06",
-   "start": 27.4,
-   "end": 28.2,
-   "move": "the Boeing chip opens into the real site"
+   "start": 27.8,
+   "end": 28.6,
+   "move": "a paper disc grows out of Run the audit"
   },
   {
    "from": "s06",
    "to": "s07",
-   "start": 30.2,
-   "end": 31,
-   "move": "push into the button"
+   "start": 33.1,
+   "end": 33.9,
+   "move": "the five covers gather into one stack"
   },
   {
    "from": "s07",
    "to": "s08",
-   "start": 32.6,
-   "end": 33.4,
-   "move": "button collapses into the thread"
+   "start": 36.2,
+   "end": 37,
+   "move": "the fan closes and the stack is handed to SubQ Savant"
   },
   {
    "from": "s08",
    "to": "s09",
-   "start": 35.8,
-   "end": 36.6,
-   "move": "push left along the thread"
+   "start": 39.8,
+   "end": 40.6,
+   "move": "the SubQ Savant disc grows into the cobalt field"
   },
   {
    "from": "s09",
    "to": "s10",
-   "start": 43.4,
-   "end": 44.2,
-   "move": "push up into the progress view"
+   "start": 47.2,
+   "end": 48,
+   "move": "the stroke becomes the progress track; the view wipes down"
   },
   {
    "from": "s10",
@@ -184,49 +190,49 @@
  ],
  "whoosh": [
   {
-   "t": 10.4,
+   "t": 6.2,
    "dur": 0.8,
-   "move": "push left along the stroke's loop"
+   "move": "the struck paragraph lifts out of the page; the page heals and sinks"
   },
   {
    "t": 16.8,
    "dur": 0.8,
-   "move": "push down: page falls, search pill drops in"
+   "move": "the Note 23 page turns over: its back is the latest Item 1A"
   },
   {
-   "t": 21.8,
+   "t": 22,
    "dur": 0.8,
-   "move": "the 0 sinks, the search flies up, the mark draws"
+   "move": "the page splits at the gap and leaves; the gap's line becomes the mark"
   },
   {
    "t": 24.8,
    "dur": 0.8,
-   "move": "push left to the chip reel"
+   "move": "the lockup shrinks up into the header over the real input"
   },
   {
-   "t": 27.4,
+   "t": 27.8,
    "dur": 0.8,
-   "move": "the Boeing chip opens into the real site"
+   "move": "a paper disc grows out of Run the audit"
   },
   {
-   "t": 30.2,
+   "t": 33.1,
    "dur": 0.8,
-   "move": "push into the button"
+   "move": "the five covers gather into one stack"
   },
   {
-   "t": 32.6,
+   "t": 36.2,
    "dur": 0.8,
-   "move": "button collapses into the thread"
+   "move": "the fan closes and the stack is handed to SubQ Savant"
   },
   {
-   "t": 35.8,
+   "t": 39.8,
    "dur": 0.8,
-   "move": "push left along the thread"
+   "move": "the SubQ Savant disc grows into the cobalt field"
   },
   {
-   "t": 43.4,
+   "t": 47.2,
    "dur": 0.8,
-   "move": "push up into the progress view"
+   "move": "the stroke becomes the progress track; the view wipes down"
   },
   {
    "t": 49.6,
@@ -281,14 +287,9 @@
  ],
  "keys": [
   {
-   "t": 17.55,
-   "dur": 0.95,
-   "what": "search pill types 'Alaska Airlines Flight 1282'"
-  },
-  {
-   "t": 23.1,
-   "dur": 0.45,
-   "what": "'Elide' types in"
+   "t": 25.3,
+   "dur": 0.25,
+   "what": "B, then A, typed into the real input"
   },
   {
    "t": 76.15,
@@ -303,22 +304,30 @@
  ],
  "click": [
   {
-   "t": 30.9,
-   "what": "Run the audit pressed"
-  },
-  {
    "t": 80.5,
    "what": "Ask Savant pressed"
   }
  ],
  "paper": [
   {
-   "t": 11.3,
-   "what": "Note 23 page drops in"
+   "t": 6.2,
+   "what": "the struck paragraph lifts out of the page"
   },
   {
-   "t": 16.8,
-   "what": "page tips away"
+   "t": 12.4,
+   "what": "the strip drops into Note 23"
+  },
+  {
+   "t": 16.85,
+   "what": "the page turns over"
+  },
+  {
+   "t": 20.78,
+   "what": "the page splits open"
+  },
+  {
+   "t": 33.76,
+   "what": "the pages fan out"
   },
   {
    "t": 54.2,
@@ -352,32 +361,31 @@
  ],
  "ticks": [
   {
-   "t": 39.9,
-   "dur": 3.1,
-   "what": "token count ticks to 423,050"
-  },
-  {
-   "t": 25.15,
-   "dur": 1.5,
-   "what": "chip reel rolls to Boeing"
+   "t": 40.3,
+   "dur": 2.54,
+   "what": "odometer rolls to 423,050"
   }
  ],
  "stroke": [
   {
    "t": 2.5,
-   "what": "strike line 1"
-  },
-  {
-   "t": 10.6,
-   "what": "thread draws to Note 23"
+   "what": "redline strikes the sentence"
   },
   {
    "t": 14.9,
-   "what": "amber highlight sweeps"
+   "what": "amber highlight finds Note 23"
   },
   {
-   "t": 22.2,
-   "what": "mark draws"
+   "t": 22.05,
+   "what": "the gap's line docks and draws the mark"
+  },
+  {
+   "t": 26.15,
+   "what": "white stroke under the tickers"
+  },
+  {
+   "t": 46.85,
+   "what": "white stroke under 'Nothing chunked.', becomes the track"
   },
   {
    "t": 58.3,
