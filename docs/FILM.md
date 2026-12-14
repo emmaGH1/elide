@@ -133,7 +133,7 @@ Full sentences in one steady tone, the way a founder explains their own project 
 ## App issue to fix before recording
 
 **The follow-up answer shows raw markdown.** In `FollowupBox.tsx`, the answer prints `**Note 23, Legal Proceedings**` with the asterisks visible.
-- **Fix:** render bold, or strip the markdown.
+- **Fix:** done 2026-12-14 (commit `a7bb173`, deployed): bold renders as bold, other markers are stripped. Re-captured in `docs/storyboard/ui/live2/` (follow-up 9.7 s, 423,040 of 423,093 tokens cached).
 - **Cost:** a two-line change, a redeploy (needs `allow:`), then the J1–J4 checks again.
 - **Board:** beat 16 shows the answer typeset without the asterisks, which assumes the fix.
 
@@ -167,7 +167,7 @@ Full sentences in one steady tone, the way a founder explains their own project 
 1. Music, then the beat grid.
 2. Voice, one paragraph per take, then timestamps and subtitles.
 3. Effects.
-4. Fix the follow-up markdown and redeploy (needs `allow:`).
+4. ~~Fix the follow-up markdown and redeploy.~~ Done, `a7bb173` live.
 5. Record the real app with Playwright at 4K: a live BA run, the follow-up, the proof card, and the fail-closed state.
 6. Build in HyperFrames:
    - Three.js for the 10-K ground;

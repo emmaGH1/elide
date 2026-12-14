@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- Film storyboard v5 (21 beats, real UI from a live BA run on 2026-12-14 in `docs/storyboard/ui/live/`, stroke as the thread, follow-up payoff, proof card) is in `docs/FILM.md` + `docs/storyboard/`. `GATE film` re-proposed. Voice decided (ElevenLabs Anne `nGEQDWp629ZOfm5BWYUs`, eleven_v4, stability 0.85, founder read); music and effects from ElevenLabs. After approval: music, beat grid, voice, SFX, fix the raw-markdown follow-up answer (needs `allow:` to deploy), then record and build. Freeze at 2026-12-15T04:53Z.
+- Film storyboard v5 (21 beats, real UI from a live BA run on 2026-12-14 in `docs/storyboard/ui/live/`, stroke as the thread, follow-up payoff, proof card) is in `docs/FILM.md` + `docs/storyboard/`. `GATE film` re-proposed. Voice decided (ElevenLabs Anne `nGEQDWp629ZOfm5BWYUs`, eleven_v4, stability 0.85, founder read); music and effects from ElevenLabs. After approval: music, beat grid, voice, SFX, then record (follow-up markdown fix deployed 2026-12-14 as `a7bb173`, J1–J4 green; post-fix captures in `docs/storyboard/ui/live2/`) and build. Freeze at 2026-12-15T04:53Z.
 
 ## later (parked: moves no journey step yet)
 
