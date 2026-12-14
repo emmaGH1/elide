@@ -69,7 +69,7 @@ export interface AuditUsage {
 }
 
 export interface AuditPayload {
-  mode: "live" | "snapshot";
+  mode: "live" | "snapshot" | "saved";
   provider: "subq" | "vercel-ai-gateway";
   model: string;
   responseId: string;

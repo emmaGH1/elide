@@ -89,6 +89,8 @@ export default function AuditReport({ payload }: { payload: AuditPayload }) {
   const ghosts = countFootnoteGhosts(payload);
   const company = shortCompany(payload.companyName, payload.ticker);
   const audited = new Date(payload.auditedAt);
+  const saved = payload.mode === "saved";
+  const runDate = audited.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
   return (
     <div>
@@ -102,8 +104,14 @@ export default function AuditReport({ payload }: { payload: AuditPayload }) {
           </span>
         </h2>
         <div>
+          {saved && (
+            <p className="saved-note" data-elide="saved-run-banner">
+              Saved from a live Savant run on {runDate}, run ID <code>{payload.responseId}</code>. Live runs are paused
+              right now because our API key is out of credit, so this is the real result from that run, not a new one.
+            </p>
+          )}
           <p>
-            Live run, {audited.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.{" "}
+            {saved ? "Saved run" : "Live run"}, {runDate}.{" "}
             <strong>{fmtInt(payload.usage.input_tokens)} tokens</strong> from {payload.filingsLoaded} complete 10-K
             filings, read in one SubQ Savant call with nothing trimmed.
           </p>
@@ -128,7 +136,7 @@ export default function AuditReport({ payload }: { payload: AuditPayload }) {
         <aside className="aside">
           <NoRationingReceipt payload={payload} live />
           <Relocated items={payload.audit.relocated_not_deleted} note={payload.audit.methodology_honesty_note} />
-          <FollowupBox responseId={payload.responseId} ticker={payload.ticker} />
+          {!saved && <FollowupBox responseId={payload.responseId} ticker={payload.ticker} />}
         </aside>
       </div>
     </div>

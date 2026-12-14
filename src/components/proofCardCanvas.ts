@@ -192,7 +192,7 @@ export async function renderProofCard(payload: AuditPayload): Promise<Blob> {
   ctx.font = `400 13px ${sans}`;
   ctx.fillStyle = C.muted;
   ctx.fillText(
-    `${payload.mode === "live" ? "Live run" : "Verified run"}, ${payload.auditedAt.slice(0, 10)}, ${payload.model}`,
+    `${payload.mode === "live" ? "Live run" : payload.mode === "saved" ? "Saved live run" : "Verified run"}, ${payload.auditedAt.slice(0, 10)}, ${payload.model}`,
     ix,
     py + ph - 20,
   );

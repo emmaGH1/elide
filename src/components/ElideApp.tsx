@@ -23,10 +23,13 @@ interface LogLine {
 
 interface StreamEvent {
   type?: string;
+  code?: string;
   message?: string;
   payload?: AuditPayload;
   error?: string;
 }
+
+const UNAVAILABLE_MSG = "Live Savant runs are paused right now: the API key is out of credit.";
 
 function humanizeError(e: unknown): string {
   if (e instanceof DOMException && e.name === "AbortError") {
@@ -80,6 +83,27 @@ export default function ElideApp() {
     setPhase("error");
   }, []);
 
+  // Live Savant is out of credit: the five example tickers replay their saved live run, clearly labelled.
+  const showSaved = useCallback(
+    async (t: string, reason: string) => {
+      if (!PRESETS.includes(t)) {
+        fail(`${reason} Try one of the examples (${PRESETS.join(", ")}) to see a saved live run.`);
+        return;
+      }
+      try {
+        const r = await fetch(`/saved-runs/${t}.json`, { cache: "force-cache" });
+        const p: unknown = r.ok ? await r.json() : null;
+        if (!isPayload(p)) throw new Error("bad saved run");
+        setResult({ ...p, mode: "saved" });
+        setError(null);
+        setPhase("done");
+      } catch {
+        fail(reason);
+      }
+    },
+    [fail],
+  );
+
   const runAudit = useCallback(async () => {
     const t = ticker.trim().toUpperCase();
     if (!t) {
@@ -112,6 +136,10 @@ export default function ElideApp() {
 
       if (!res.ok) {
         const body: unknown = await res.json().catch(() => null);
+        if (body && typeof body === "object" && (body as { code?: unknown }).code === "savant_unavailable") {
+          await showSaved(t, UNAVAILABLE_MSG);
+          return;
+        }
         const msg =
           body && typeof body === "object" && typeof (body as { error?: unknown }).error === "string"
             ? (body as { error: string }).error
@@ -173,9 +201,12 @@ export default function ElideApp() {
           setResult(evt.payload);
           setError(null);
           setPhase("done");
+        } else if (evt.type === "error" && evt.code === "savant_unavailable") {
+          terminal = true;
+          void showSaved(t, evt.error || evt.message || UNAVAILABLE_MSG);
         } else if (evt.type === "error") {
           terminal = true;
-          fail(evt.error || "Savant could not complete the audit.");
+          fail(evt.error || evt.message || "Savant could not complete the audit.");
         }
       };
 
@@ -202,7 +233,7 @@ export default function ElideApp() {
       if (controller.signal.aborted && abortRef.current !== controller) return; // superseded run
       fail(humanizeError(e));
     }
-  }, [ticker, focus, fail, pushLog]);
+  }, [ticker, focus, fail, pushLog, showSaved]);
 
 
   // bring the results into view when a run starts and when it lands
@@ -381,7 +412,7 @@ export default function ElideApp() {
               <div data-elide="audit-error" role="alert" className="alert">
                 <h2>The audit stopped. Nothing was shown.</h2>
                 <p>{error}</p>
-                <p>Elide never fills a gap with a cached or partial answer.</p>
+                <p>Elide never fills a gap with a made-up or partial answer.</p>
                 <button type="button" className="btn-ghost" onClick={() => void runAudit()}>
                   Try again
                 </button>

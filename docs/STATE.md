@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- Live `7272a37` green. A Vercel AI Gateway fallback is not possible on the free tier: Savant returns 403 'Free tier users do not have access to this model', so no key was added. Real live runs for BA/NVDA/TSLA/SMCI/META were saved to `evidence/runs/*-2026-12-13.json`. Waiting on the human: `replan` for a labelled saved-run fallback on the 5 presets when live Savant is out of credit, and/or ask the organizers about judging credits.
+- J4 saved-run backup built and committed. It was tested locally at 390x844: BA with Savant mocked as unavailable shows the labelled saved run and 3 cards; AAPL fails closed; with no local key NVDA shows its saved run. Waiting for the human's `allow: deploy elide saved-run backup to production`, then `node scripts/status.mjs` (J1 to J4). Live SubQ still worked at 2026-12-14 03:21Z.
 
 ## later (parked: moves no journey step yet)
 

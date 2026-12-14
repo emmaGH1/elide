@@ -28,7 +28,7 @@ export async function POST(req: Request) {
 
   if (!hasSponsorKey()) {
     return NextResponse.json(
-      { error: "Live Savant API key is not configured on this server." },
+      { error: "Live Savant API key is not configured on this server.", code: "savant_unavailable" },
       { status: 503 }
     );
   }
@@ -89,7 +89,16 @@ export async function POST(req: Request) {
         send({ type: "result", payload });
       } catch (err) {
         const message = err instanceof Error ? err.message : "Savant audit failed.";
-        send({ type: "error", error: message });
+        // The sponsor refused for credit, auth or rate reasons: say so plainly so the page can offer a saved run.
+        if (/returned HTTP (401|402|403|429)\b/.test(message)) {
+          send({
+            type: "error",
+            code: "savant_unavailable",
+            error: "Live Savant runs are paused right now: the API key is out of credit.",
+          });
+        } else {
+          send({ type: "error", error: message });
+        }
       } finally {
         clearInterval(pingTimer);
         controller.close();

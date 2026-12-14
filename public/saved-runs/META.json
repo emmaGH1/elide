@@ -1,0 +1,180 @@
+{
+ "mode": "live",
+ "provider": "subq",
+ "model": "subq-savant-1.4",
+ "responseId": "chatcmpl-mxmbnyw7_5fo7rg",
+ "runTag": "saved-META-20261213",
+ "ticker": "META",
+ "companyName": "Meta Platforms, Inc.",
+ "filingsLoaded": 5,
+ "trimmedPct": 0,
+ "dataBytes": 2387115,
+ "latencyMs": 58266,
+ "auditedAt": "2026-12-13T20:55:33.065Z",
+ "usage": {
+  "input_tokens": 465062,
+  "cached_tokens": 465024,
+  "output_tokens": 5904,
+  "reasoning_tokens": 5198,
+  "total_tokens": 470966
+ },
+ "receipt": {
+  "inputTokens": 465062,
+  "cachedTokens": 465024,
+  "outputTokens": 5904,
+  "reasoningTokens": 5198,
+  "totalTokens": 470966,
+  "trimmedPct": 0,
+  "dataBytes": 2387115,
+  "filingsLoaded": 5,
+  "latencyMs": 58266,
+  "savantCostUsd": 0.0076,
+  "comparisons": [
+   {
+    "model": "Claude Haiku 5.5 (5x tax >100K)",
+    "estimatedCostUsd": 1.2365,
+    "taxNote": "5x long-context surcharge triggered",
+    "fitsWindow": true
+   },
+   {
+    "model": "Gemini 3.1 / Hydrogen (2x >200K)",
+    "estimatedCostUsd": 1.4616,
+    "taxNote": "2x input + 1.5x output tax triggered",
+    "fitsWindow": true
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "estimatedCostUsd": 0.9892,
+    "taxNote": "~20x higher per-token rate",
+    "fitsWindow": true
+   }
+  ]
+ },
+ "filings": [
+  {
+   "fiscalYear": "FY2025",
+   "filingDate": "2026-01-29",
+   "reportDate": "2025-12-31",
+   "accessionNumber": "0001628280-26-003942",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+   "cleanChars": 515224,
+   "estTokens": 128806
+  },
+  {
+   "fiscalYear": "FY2024",
+   "filingDate": "2025-01-30",
+   "reportDate": "2024-12-31",
+   "accessionNumber": "0001326801-25-000017",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+   "cleanChars": 499429,
+   "estTokens": 124857
+  },
+  {
+   "fiscalYear": "FY2023",
+   "filingDate": "2024-02-02",
+   "reportDate": "2023-12-31",
+   "accessionNumber": "0001326801-24-000012",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000012/meta-20231231.htm",
+   "cleanChars": 486938,
+   "estTokens": 121735
+  },
+  {
+   "fiscalYear": "FY2022",
+   "filingDate": "2023-02-02",
+   "reportDate": "2022-12-31",
+   "accessionNumber": "0001326801-23-000013",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000013/meta-20221231.htm",
+   "cleanChars": 461565,
+   "estTokens": 115391
+  },
+  {
+   "fiscalYear": "FY2021",
+   "filingDate": "2022-02-03",
+   "reportDate": "2021-12-31",
+   "accessionNumber": "0001326801-22-000018",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000132680122000018/fb-20211231.htm",
+   "cleanChars": 423406,
+   "estTokens": 105852
+  }
+ ],
+ "audit": {
+  "ticker": "META",
+  "filings_analyzed": [
+   {
+    "fiscal_year": "FY2025",
+    "filing_date": "2026-01-29",
+    "accession_number": "0001628280-26-003942"
+   },
+   {
+    "fiscal_year": "FY2024",
+    "filing_date": "2025-01-30",
+    "accession_number": "0001326801-25-000017"
+   },
+   {
+    "fiscal_year": "FY2023",
+    "filing_date": "2024-02-02",
+    "accession_number": "0001326801-24-000012"
+   },
+   {
+    "fiscal_year": "FY2022",
+    "filing_date": "2023-02-02",
+    "accession_number": "0001326801-23-000013"
+   },
+   {
+    "fiscal_year": "FY2021",
+    "filing_date": "2022-02-03",
+    "accession_number": "0001326801-22-000018"
+   }
+  ],
+  "deleted_risks": [
+   {
+    "topic": "COVID-19 advertising and operating risk",
+    "last_seen_filing_date": "2023-02-02",
+    "absent_in_filing_date": "2026-01-29",
+    "verbatim_quote_before": "The COVID-19 pandemic has previously had, and may in the future have, a significant adverse impact on our advertising revenue and also exposes our business to other risks.",
+    "footnote_status": "resolved_or_recharacterized",
+    "footnote_cross_check": "Latest Item 7 attributes advertising pressure to inflation, trade policy, interest rates, and macroeconomic uncertainty, with no COVID-specific dollar amount. Item 1A now folds pandemics into the broader catastrophic-events risk.",
+    "footnote_reference": "Item 1A catastrophic events / Item 7",
+    "severity": "medium",
+    "why_it_matters": "COVID-19 is no longer a standalone risk factor even though pandemic/public-health exposures still exist."
+   },
+   {
+    "topic": "Pandemic-driven volatility in growth rates",
+    "last_seen_filing_date": "2023-02-02",
+    "absent_in_filing_date": "2026-01-29",
+    "verbatim_quote_before": "Our rates of growth may be volatile in the near term as a result of the COVID-19 pandemic, and we expect they will decline over time in the future.",
+    "footnote_status": "resolved_or_recharacterized",
+    "footnote_cross_check": "Item 7 reports 2025 revenue of $200.97 billion, up 22%, and worldwide DAP of 3.58 billion, up 7%. The filing no longer presents pandemic-driven growth volatility as a separate risk.",
+    "footnote_reference": "Item 7 Executive Overview",
+    "severity": "medium",
+    "why_it_matters": "The standalone growth-volatility risk was removed even though growth expectations remain embedded in MD&A."
+   },
+   {
+    "topic": "No cash dividend risk",
+    "last_seen_filing_date": "2023-02-02",
+    "absent_in_filing_date": "2026-01-29",
+    "verbatim_quote_before": "We currently intend to retain any future earnings to finance the operation and expansion of our business and fund our share repurchase program",
+    "footnote_status": "resolved_or_recharacterized",
+    "footnote_cross_check": "Item 7 and Note 12 show 2025 dividend and dividend-equivalent payments of $5.32 billion and a $0.525 quarterly dividend. The no-dividend risk has been resolved by the dividend program.",
+    "footnote_reference": "Item 7 Capital Return / Note 12",
+    "severity": "medium",
+    "why_it_matters": "The risk that investors would receive no capital return via dividends no longer applies."
+   }
+  ],
+  "relocated_not_deleted": [
+   {
+    "topic": "Youth-related litigation and regulation",
+    "previous_location": "Item 1A Risk Factors (general litigation and youth-regulation risk)",
+    "current_location": "Item 3 Legal Proceedings Youth-Related Actions; Note 11 Legal and Related Matters",
+    "explanation": "General litigation risk remains in Item 1A, but specific youth-addiction, state AG, and mass-arbitration exposure is now detailed in Item 3 and Note 11 rather than deleted."
+   },
+   {
+    "topic": "EU data-transfer / IDPC exposure",
+    "previous_location": "Item 1A Risk Factors (privacy and EU-U.S. data-transfer risk)",
+    "current_location": "Item 3 Legal Proceedings Privacy and Related Matters; Note 11 Legal and Related Matters",
+    "explanation": "The DPF invalidation risk and IDPC EUR 1.2 billion fine remain active disclosures in Item 3 and Note 11, so the topic was expanded, not removed."
+   }
+  ],
+  "methodology_honesty_note": "Audited 5 complete untrimmed SEC 10-K filings (2,387,115 bytes, 0% trimmed) in one SubQ Savant 1.4 request. Only provided SEC text was inspected."
+ }
+}
