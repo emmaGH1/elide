@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- GATE film approved 2026-12-14 (v5). Film build lives in `video/`. Done: voice (8 takes, p4 now 'Eleven seconds later'; timeline `video/tools/timeline.json`, 2:31); HyperFrames composition `video/film/` (21 beats, captions, cues.json; `node video/film/tools/build.mjs` regenerates it); 12 ElevenLabs SFX (`video/assets/sfx/`); master mix `python3 video/tools/master.py <bed> [offset]` -> `video/film/assets/mix/master.wav` (-15 LUFS), which the composition uses as its only audio; render path tested. Human rejected beds a-c as documentary; product-demo beds d/e/f are waiting for their pick (`video/assets/mix/rough-bed-{d,e,f}.mp3`). Next: on pick, run master.py with that bed, render ONE 720p review copy (`npx hyperframes render video/film`), share it with the human, then fixes only. Freeze at 2026-12-15T04:53Z.
+- GATE film approved 2026-12-14 (v5). Review render done 2026-12-14 on bed F: `video/renders/elide-film-review-720.mp4` (151 s, -15.1 LUFS; 1080p alongside, gitignored). Waiting for the human's notes on it; then fixes only (rebuild: `python3 video/tools/master.py bed-f 0`, `node video/film/tools/build.mjs`, `npx hyperframes render video/film`). After that: YouTube upload by the human, film link in README, public GitHub push / X post / form need `allow:`. Freeze at 2026-12-15T04:53Z.
 
 ## later (parked: moves no journey step yet)
 
