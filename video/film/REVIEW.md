@@ -265,3 +265,55 @@ Not done, or deviating from the brief:
 
 - **The token figure.** The brief says "421,973 → 423K tokens". No source for 421,973 exists in the repo. The live run log and s11+ use 423,050, so the odometer lands 423,050 on "thousand". The voice says "four hundred and twenty-three thousand".
 - The captions over the site-cobalt input (25–27) use the dark theme.
+
+## r3: the hook as a design, and the crops fixed (2026-12-14)
+
+The human's r2 notes (via the parent thread), in their priority order: the hook (0–~6 s) must be a designed frame, not a sheet of paper with a sentence typing on it; the words travelling into Note 23 (11.5–14 s) fell out of the card and piled on each other; the token odometer (40–43 s) showed half-clipped garbage. The parent's own review added crops at 50–54, 59–63, 65–68 and 92–107 s, and an empty "Five companies" frame (122–128 s). The global rules held for r3: nothing cropped at the frame edge by accident, no blur punch-ins, no crossfade as the main transition, no flashing.
+
+### The hook: three directions, one built
+
+Stills: `video/renders/r3-hook-directions/` (the draft directions were built as a throwaway HyperFrames project and snapshotted; the chosen one is snapshotted from the film itself).
+
+| Direction | Stills | What it is | Honest critique |
+|---|---|---|---|
+| A · Two editions on cobalt | `A-two-editions-cobalt.png`, `…-struck.png` | FY2024 and FY2025 Item 1A pages side by side on the cobalt field; huge year numerals tucked behind the page tops; the Flight 1282 sentence highlighted in FY2024, a dashed gap at the same place in FY2025. | The strongest composition: real scale contrast (232 px years vs 15 px mono), layering, a grid. But the sentence was set at 25 px in prose and could not be read, and the eye went to the years instead of the warning. |
+| B · Proof sheet | `B-proof-sheet.png`, `…-struck.png` | One FY2024 galley on paper with a 12-column hairline grid, line numbers, the sentence at 84 px, and a proofreader's delete loop in the margin (the Elide mark). | The most readable and the loop is a nice rhyme with the mark. But it is still "a sheet with a sentence on it", the thing the human rejected, and it carries no comparison: the drop is only told, not shown. |
+| C · Ledger diff | `C-ledger-diff.png`, `…-closed.png` | Two editions as line-aligned columns on paper with line numbers; the FY2025 rows close up where the sentence was. | The diff reads instantly and the close-up is the clearest proof of "dropped". But it is flat: no scale contrast, no layering, it looks like a diff tool rather than the opening of a film. |
+
+**Built: A's composition with C's line-aligned rows** (`CHOSEN-built-1.9s.png`, `CHOSEN-built-4.6s.png`). Two editions on the cobalt field, 780 × 572 each on a 150 px margin grid with a 60 px gutter. The years are 232 px Mona Sans, white (2024) and pale (2025), rising through masks and tucked 20 px behind the page tops. A mono rule row runs across the top ("THE BOEING COMPANY · FORM 10-K · ITEM 1A" / "THE SAME PAGE, ONE YEAR APART"). Each page has a mono head (FY · ITEM 1A. RISK FACTORS · FILED 3 FEB 2025 / 30 JAN 2026) and eight line-numbered rows at 34 px Spectral, aligned row for row across the two pages. The sentence is set at 34 px (the size s02's strip uses), so the lift into s02 is exact, 1:1.
+
+- 0.0–1.1 s: the rule draws, the years rise, the pages rise, the rows set line by line through masks.
+- 1.14 ("January"): amber sweeps the three FY2024 lines.
+- 2.50 ("dropped"): the crimson redline strikes the three lines (0.12 s apart), the amber gives way, and at the same rows FY2025's dashed gap collapses while the paragraph below reflows up three lines (2.52–3.15). A crimson join rule and "3 LINES REMOVED" mark the seam (3.0).
+- Constant drift: the pages drift 10 px up, the years 10 px down behind them.
+- 6.2 (hand-off, unchanged in timing): the struck sentence lifts out of FY2024 as s02's strip (same geometry, scale 1), FY2024 closes up too, then the rule, years and pages leave (6.3–6.95).
+
+Why this one: it shows the claim instead of telling it (same page, one year apart, the warning is there and then it is not), the frame has a real hierarchy (years → sentence → mono metadata), and it keeps the film's palette and type. Note: the grey rows around the sentence are real Boeing Item 1A text used as texture (as in r1/r2), not the sentence's exact neighbours in the filing; only the struck sentence is the verbatim FY2024 risk-factor sentence.
+
+### Each fix, by time
+
+| Time | Was | Now |
+|---|---|---|
+| 0–6.95 | White page, sentence typing top-left, strike, pull-back | The two-editions hook above. Captions are on the dark theme from 0 s (the ground is cobalt from frame 0). |
+| 11.4–14.1 | The strip dropped into Note 23 and its words flew into the page; "Alaska Airlines Flight 1282" fell out of the card, words piled up ("actionsinvestigations") | Nothing travels across text. On "didn't go away" (12.2) the strip docks above the Note 23 page (its text on the page's text column), and the page wipes open in place (clip-path, 12.45–13.2) instead of travelling up through the captions. A mono label docks beside the strip ("FY2024 10-K · ITEM 1A / REMOVED FROM FY2025"). "They're" (13.7): the shared words are underlined in cobalt in the strip; "still" (14.1): the same words are underlined in the Note 23 sentence, including "Alaska Airlines Flight 1282" ↔ "737-9 door plug" (same accident, renamed). "Note 23" (14.9): the amber sweeps the sentence. The strip leaves upward (16.45) before the page turns (16.85). |
+| 40.2–43.0 | Six columns rolling continuously with hard 240 px masks: "000,000", "408,8̶18", half glyphs | A ticking odometer. 400 px columns with a feathered mask (transparent at the edges, opaque in the middle 42 %). Every column starts at 0 and steps one digit at a time (0.085 s eased tick), so almost every frame shows whole digits. Last ticks land on the words: 4 on "four" (41.08), 2 on "twenty-three" (41.96), 3 at 42.36, and ",050" on "thousand" (42.84). Nothing moves the mask itself. |
+| 50.4–55.0 | A 1.27× pan across the result page cut "etly dropped", "ings. 1" and the receipt at the frame edges | The page eases back from full frame into a framed window (0.9×, rounded corners, shadow) and holds whole; no pan. |
+| 59.8–64.2 | Three small cards, blurred neighbours | The struck card pulls back (FLIP + clip) into the middle of a stack of three crisp heading strips (1240 px wide, cropped to each card's dates and title); the other two slide in above and below; 01 / 02 / 03 land on "three" (61.82). No blur. |
+| 63.4–70.6 | The Moved panel scrolled up inside its window, cutting "Moved, not deleted" at the top | The panel's first item is shown whole at 1× (768 × 862, from the header to the end of "Fixed-price contract loss risk"); no scroll; a 2 % drift. |
+| 92.2–107.0 | The receipt printed down past the frame and scrolled off the top | The receipt prints from the slot and stays whole at 0.58× (445 × 846, top 44 to bottom 900, right edge 1770). |
+| 74.9–80.6 | The push into the cached call left the cached-files list cut at the window's left edge | The list fades out as the push begins (75.45) and comes back once the frame settles (80.15), so nothing sits half out of the window. |
+| 111.6–121.6 | The pan into the error screen cut the app's nav through "Elide" | The pan goes 68 px further (y −134 at 1.32×, −142 at 1.36×). The nav slides out of the window during the pan and is gone from 116 s; nothing is cut in a held frame. |
+| 121.6–131 | Small chips top-left in a big empty frame | A centred row of five 320 × 290 cards on dashed slots, each landing on its spoken name (123.38 … 127.54); each shows a big cobalt "3 / deleted warnings" (127.78). The cards fold right to left into the mark's stations (128.28–129.0) and the title steps up to the top-left, so "15" lands on "fifteen" on a clear frame (128.8). |
+| whole film | Blur-in entrances on pops and big numbers | Removed everywhere (pops, $0.0066, "Never made up." / "No guesses.", 0/15, $0.1609, the link line). The only blur left is the directional motion blur on lockstep pushes. |
+
+Figures: every token figure on screen is the run's own: 423,050 (hook odometer, result page, receipt, proof card, all OCR-checked on the captures), 423,040 of 423,086 (follow-up), 61.4 s, $0.0066, $0.0440, 10.8 s, 15/15, 0/15, $0.1609. No 421,973 or other stale figure exists in the film's text or captures.
+
+Sound: the cue times that moved (the fold into the mark 128.95 → 128.6; the dock 12.4 → 12.2; the tick run 40.4) are in `cues.json`, and the master was rebuilt with `master.py bed-f 0`: −15.0 LUFS, −1.6 dBTP, 41 effects placed.
+
+### r3 render and checks
+
+- `npx hyperframes check --json`: ok, 0 errors (warnings as in r2: contrast and line-length notes, plus the odometer strips that run outside their masks by design).
+- Renders: `video/renders/elide-film-review-r3-1080.mp4` (1920 × 1080, 30 fps, 152.0 s, 106 MB) and `video/renders/elide-film-review-r3-720.mp4` (19 MB).
+- 1 fps contact sheet of the whole film: `video/renders/elide-film-review-r3-sheet-1fps.jpg` (12 × 13). A 2 fps sheet of the draft render was checked frame by frame for crops before the final render.
+- Flash scan on the 1080p render (160 × 90 grey, every frame): 0 A→B→A flash events. At most 2 big luminance changes in any 1 s window (limit 3). The largest jumps are the designed seams: 82.27 s (71.3, the cut to the dark proof-card scene), 122.0 s (60.1, dark to white for "Five companies") and 106.63 s (52.4).
+- Removed to make room: `elide-film-review-r1-1080.mp4` and the r3 draft render.
