@@ -1,5 +1,5 @@
 # state
-> 2026-12-14 21:10Z: the human approved r5 (intro concept A "Ctrl+F", pronunciation B "EE-lide", all storyboarded changes) and asked for rendered proof per change, no amateur mistakes. Two worktree lanes are building in parallel (claude-opus-5-5): lane 1 = intro 0–17.5 s + paper split 17.5–22.0 s; lane 2 = subtitles, Ask Savant watch removal, 1:24 air swell, global style pass 22 s–end. Voice B is DONE on main: only the word "Elide" was swapped (`video/tools/respell.mjs` + `video/tools/splice.py`); every other word keeps its time to 0.0 ms, p8 starts 0.064 s earlier to cancel its longer first word. Freeze is 2026-12-15T04:53Z.
+> 2026-12-14 22:00Z: r5 is merged on main (both lanes + voice B). My review of the first full r5 render found and fixed 3 framing faults (page text under subtitles at 12.4 s, browser edge on the subtitle line 0-17.5 s, cost beat top-heavy 92-106 s; commit d17caa1). Re-render running to `video/renders/elide-film-review-r5-1080.mp4` (+ 720p). Freeze is 2026-12-15T04:53Z.
 > progress is not written here. it's measured: `node scripts/status.mjs` (latest board in `evidence/status/latest.json`).
 
 run: working
