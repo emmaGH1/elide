@@ -63,20 +63,39 @@ The camera skims the surface, dives through the struck line into the strata, tra
 | F11 | 1:38 | Rises to a high top-down crane | The 15 real struck lines from BA, NVDA, TSLA, SMCI and META on the ground. *15/15* found in earlier SEC filings, then *0/15* by searching the latest filing, then *$0.16* for all five against *$4.82–$7.16* on dense models | The strikes lift off the ground and fly up |
 | F12 | 2:06 | Long pull back to the site's own hero shot | The strikes become the dele mark; **Elide** types; **elide-sec.vercel.app** and "Built on SubQ Savant" hold for two bars. Still drifting on the last frame | End |
 
-## Voice script (about 180 words, eleven_v4, one line per take so each starts on a downbeat)
+## Voice script (founder read, about 300 words, about 1:55 of speech in 2:20)
 
-> In January, Boeing deleted this warning.
-> The lawsuits behind it are still pending.
-> Search this year's filing, and you get nothing. You can't search for what's gone.
-> Elide reads every year at once. Type any US ticker.
-> Five annual reports from the SEC. Every page, every footnote.
-> One call to SubQ Savant. Four hundred twenty-three thousand tokens. Nothing trimmed.
-> Boeing quietly dropped three warnings. This one was printed through 2024. Gone in January.
-> *(silence)* But Savant read the back of the filing too. Note 23: the lawsuits are still pending. In Boeing's words, it "cannot reasonably estimate a range of loss."
-> When a warning only moved, Elide says so. The whole read cost four and a half cents. The same tokens on Claude Haiku: over a dollar.
-> And if Savant can't finish, you get nothing. Not a guess.
-> Five companies. Fifteen deleted warnings, every one confirmed in the SEC record. Search the latest filings, and you find none of them. All five audits: sixteen cents.
-> Elide. Read everything. elide-sec dot vercel dot app.
+The voice reads it the way a founder would explain their own project in a demo: full sentences, one steady tone, no conversational swings and no clipped two- or three-word lines. The short words belong on screen as kinetic type, not in the voice.
+
+> **F1–F3:** In January, Boeing dropped a warning from the risk factors in its annual report, the one about the lawsuits that followed the Alaska Airlines Flight 1282 accident. Those lawsuits didn't go away. They're still listed in Note 23 of the same filing. If you only read the latest report, you never see what was taken out, so we built Elide.
+>
+> **F4–F6:** You type in any US ticker, and Elide pulls that company's last five annual reports straight from the SEC, every page and every footnote, and hands all of it to SubQ Savant in a single call. For Boeing that's four hundred and twenty-three thousand tokens, with nothing trimmed and nothing chunked.
+>
+> **F7:** Because Savant reads every year side by side, it can tell when a warning was printed year after year and then quietly disappeared. Boeing dropped three this year, and this one was last printed in its 2024 report.
+>
+> **F8:** Then it checks the back of the filing. Note 23 still describes the investigations and securities lawsuits from the door plug accident, and in Boeing's own words, it cannot reasonably estimate a range of loss.
+>
+> **F9:** When a warning was only moved or reworded, Elide tells you that too, so you're not chasing false alarms. The whole read cost about four and a half cents.
+>
+> **F10:** And if Savant can't finish a read, Elide shows you nothing, rather than a partial answer or a guess.
+>
+> **F11:** We ran it on Boeing, Nvidia, Tesla, Supermicro and Meta. It found fifteen deleted warnings, and every one checks out against the earlier SEC filings. Searching the latest filings finds none of them. All five audits together cost sixteen cents.
+>
+> **F12:** Elide is live now at elide-sec dot vercel dot app. Try it on a company you own.
+
+### Voice settings (locked, so the tone never drifts)
+
+- **Voice and model:** Anne (`nGEQDWp629ZOfm5BWYUs`), `eleven_v4`, through the ElevenLabs API `text-to-speech/{voice}/with-timestamps`, so every character comes back with its timing.
+- **Settings:**
+  - stability 0.85, so the delivery stays even and doesn't swing like a conversation;
+  - style 0;
+  - similarity 0.8;
+  - speaker boost on;
+  - speed 1.06, about 158 words a minute;
+  - a fixed seed.
+- **No audio tags.** No `[pause]` or emotion tags; punctuation sets the pauses.
+- **Takes:** one take per paragraph above. `previous_text` and `next_text` are passed each time so the takes join in one continuous read, and the same settings are used every time.
+- **Approved sample:** the F1–F3 paragraph, `docs/storyboard/audio/voice-sample-20s.mp3` (22.8 s), with its timings in `voice-sample-20s.alignment.json`.
 
 ## Where every number comes from
 
@@ -119,7 +138,7 @@ The camera skims the surface, dives through the struck line into the strata, tra
 ## Decided by the human (2026-12-14)
 
 - **Voice:** "Anne - Youthful & Warm", from the ElevenLabs library (`nGEQDWp629ZOfm5BWYUs`; young American, upbeat, narration). Added to the account as "Anne (Elide film)", model `eleven_v4`.
-  - Sample of the hook: `docs/storyboard/audio/voice-sample-hook.mp3` (6.5 s, 48 credits).
+  - First sample (`voice-sample-hook.mp3`, 6.5 s): rejected. Too conversational, with clipped lines. The founder-read sample `voice-sample-20s.mp3` replaces it.
   - It came back with word timestamps. The subtitle builder must drop bracketed direction tags such as `[short pause]`, which come back as "words".
 - **Music and sound effects:** ElevenLabs (Music and Sound Effects) through the ElevenLabs MCP, on Creator plan credits, not money.
   - Music is generated first, to the final beat map, and every cut is placed on its grid.
