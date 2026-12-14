@@ -22,13 +22,17 @@ f.append(f"[{m}:a]loudnorm=I=-18:TP=-2,volume='if(between(t,{sil['start']},{sil[
 
 # voice
 vl = []
+import re as _re
+def clip_gain(rel):  # static gain to -16 LUFS. loudnorm's dynamic mode shifted the voice ~0.86 s early, so captions drifted.
+    e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", f"{V}/{rel}", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return round(-16 - float(_re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1]), 2)
 for v in tl["voice"]:
     i = add(f"{V}/{v['file']}")
     trim = ""
     if "from" in v or "to" in v:
         trim = f"atrim=start={v.get('from', 0)}" + (f":end={v['to']}" if "to" in v else "") + ",asetpts=PTS-STARTPTS,"
     ms = int(v["at"] * 1000)
-    f.append(f"[{i}:a]{trim}loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,adelay={ms}|{ms}:all=1[v{i}]")
+    f.append(f"[{i}:a]{trim}volume={clip_gain(v['file'])}dB,aresample=48000,adelay={ms}|{ms}:all=1[v{i}]")
     vl.append(f"[v{i}]")
 f.append(f"{''.join(vl)}amix=inputs={len(vl)}:normalize=0:duration=longest,apad,atrim=0:{L},asplit=3[vox][key][vstem]")
 

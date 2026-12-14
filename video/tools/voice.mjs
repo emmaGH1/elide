@@ -15,7 +15,7 @@ export const PARAS = [
   ["p3", "Because Savant reads every year side by side, it can tell when a warning was printed year after year and then quietly disappeared. In this run it found three for Boeing, and when a warning was only moved or reworded, it says so, so you're not chasing false alarms."],
   ["p4", "All five filings stay cached, so you can keep asking. We asked where the latest report still mentions the Flight 1282 lawsuits. Eleven seconds later, Savant pointed to Note 23 and quoted it, and noted that Boeing discloses no dollar figure for them."],
   ["p5", "This read cost less than a cent, because the filings were already in Savant's cache. Even a cold read costs about four cents, twenty-five times less than the same tokens on Claude Haiku, and every run gives you a proof card you can share."],
-  ["p6", "And if Savant can't finish a read, Elide shows you nothing, rather than a partial answer or a guess."],
+  ["p6", "And Elide never makes anything up. If a read can't be completed, it tells you so, instead of showing a partial answer or a guess."],
   ["p7", "We ran it on Boeing, Nvidia, Tesla, Supermicro and Meta. It found fifteen deleted warnings, and every one checks out against the earlier SEC filings. Searching the latest filings finds none of them. All five audits together cost sixteen cents."],
   ["p8", "Elide is live now at elide-sec dot vercel dot app. Try it on a company you own."],
 ];
