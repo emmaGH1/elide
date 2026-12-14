@@ -3,6 +3,8 @@ export const C = {
   ink: "#0A1020", muted: "#4A5468", cobalt: "#1E3CC8", deep: "#1A34B4", pale: "#C9D3F5",
   light: "#8FA3F5", surface: "#ECEFF6", ground: "#E8ECF6", line: "#DCE1EC",
   amber: "rgba(242,193,78,.62)", crimson: "#B91C1C", site: "#203FCA",
+  // r5 palette (STORYBOARD r5 § palette): navy text, white and sky grounds, one accent (flare orange) and its tint
+  navy: "#0A1A5C", sky: "#EEF3FF", white: "#FFFFFF", accent: "#FF6B1A", tint: "#FFD8BF", rule: "#C9D5FF",
 };
 
 // Beat slots (absolute seconds). Each seam overlaps the next slot by 0.8 s (24 frames).
