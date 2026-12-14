@@ -13,7 +13,7 @@
 @font-face { font-family: "Spectral"; src: url("assets/fonts/Spectral-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
 @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat-700-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
 
-#root { position: absolute; inset: 0; overflow: hidden; font-family: "Mona Sans", sans-serif; color: #0A1020; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Mona Sans", sans-serif; color: #0A1A5C; }
 [data-composition-id="s19"] .mv, [data-composition-id="s19"] .cam { position: absolute; inset: 0; }
 [data-composition-id="s19"] .abs { position: absolute; margin: 0; }
 [data-composition-id="s19"] .h { font-weight: 600; letter-spacing: -0.03em; line-height: 0.95; }
@@ -22,34 +22,39 @@
 [data-composition-id="s19"] .serif { font-family: "Spectral", serif; font-weight: 300; }
 [data-composition-id="s19"] .shot { position: absolute; overflow: hidden; }
 [data-composition-id="s19"] .shot img { position: absolute; display: block; left: 0; top: 0; }
-[data-composition-id="s19"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1020; }
+[data-composition-id="s19"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1A5C; }
 [data-composition-id="s19"] svg { overflow: visible; }
 
 [data-composition-id="s19"] #s19-stage { position: absolute; inset: 0; perspective: 1800px; }
-[data-composition-id="s19"] #s19-scr { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border-radius: 16px; overflow: hidden; transform-origin: 960px 540px; box-shadow: 0 60px 120px -50px rgba(0,0,0,.8); }
-[data-composition-id="s19"] #s19-pan { position: absolute; inset: 0; transform-origin: 0 0; }
-[data-composition-id="s19"] #s19-pan img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-[data-composition-id="s19"] .s19-hl { position: absolute; background: rgba(242,193,78,.62); mix-blend-mode: multiply; transform-origin: 0 50%; border-radius: 3px; }
-[data-composition-id="s19"] #s19-tag { left: 210px; top: 888px; font-size: 24px; color: #8FA3F5; display: flex; align-items: center; gap: 12px; }
-[data-composition-id="s19"] #s19-tag i { display: block; width: 10px; height: 10px; border-radius: 50%; background: #8FA3F5; }
-[data-composition-id="s19"] .s19-w { left: 1340px; width: 560px; font-size: 104px; line-height: .98; color: #fff; }
-[data-composition-id="s19"] #s19-w2 { color: #8FA3F5; }
+[data-composition-id="s19"] #s19-g { position: absolute; left: 105px; top: 180px; width: 1050px; transform-origin: 50% 50%; }
+[data-composition-id="s19"] #s19-card { position: relative; background: #fff; border-radius: 24px; padding: 54px 60px 57px; box-shadow: 0 50px 100px -50px rgba(4,10,48,.7); }
+[data-composition-id="s19"] .e-h { margin: 0; font-weight: 800; font-size: 51px; line-height: 1.12; letter-spacing: -0.02em; color: #0A1A5C; }
+[data-composition-id="s19"] .e-l { margin: 24px 0 0; font-weight: 600; font-size: 33px; line-height: 1.4; color: #0A1A5C; }
+[data-composition-id="s19"] .e-l2 { margin-top: 12px; color: #1E3CC8; }
+[data-composition-id="s19"] #s19-n, [data-composition-id="s19"] #s19-l1, [data-composition-id="s19"] #s19-l2 { background-repeat: no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+[data-composition-id="s19"] #s19-n { background-image: linear-gradient(#FF6B1A, #FF6B1A); background-position: 0 100%; background-size: 0% 9px; }
+[data-composition-id="s19"] #s19-l1 { background-image: linear-gradient(#FFD8BF, #FFD8BF); background-position: 0 50%; background-size: 0% 100%; }
+[data-composition-id="s19"] #s19-l2 { background-image: linear-gradient(#FF6B1A, #FF6B1A); background-position: 0 100%; background-size: 0% 4px; padding-bottom: 4px; }
+[data-composition-id="s19"] .e-btn { display: inline-flex; align-items: center; height: 60px; margin-top: 36px; padding: 0 33px; border-radius: 30px; background: #1E3CC8; color: #fff; font-weight: 700; font-size: 27px; }
+[data-composition-id="s19"] #s19-tag { display: inline-flex; align-items: center; height: 46px; margin-top: 30px; padding: 0 20px; border-radius: 23px; background: #fff; color: #0A1A5C; font-weight: 600; font-size: 24px; }
+[data-composition-id="s19"] .s19-w { left: 1260px; margin: 0; font-weight: 800; font-size: 105px; line-height: 1; letter-spacing: -0.03em; color: #fff; white-space: nowrap; }
+[data-composition-id="s19"] #s19-w2 span { background-image: linear-gradient(#FF6B1A, #FF6B1A); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 14px; padding-bottom: 6px; }
       </style>
       <div id="root" data-composition-id="s19" data-width="1920" data-height="1080">
         <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="s19-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="s19-mbg" stdDeviation="0 0"/></filter></svg>
         <div class="mv" id="s19-mv"><div class="cam" id="s19-cam">
 
-<div id="s19-stage"><div id="s19-scr"><div id="s19-pan">
-  <img src="assets/ui/run-error.png" alt="A real failed run: The audit stopped. Nothing was shown." />
-  <div class="s19-hl" id="s19-hl1" style="left:127px; top:356px; width:693px; height:34px;"></div>
-  <svg class="abs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
-    <path class="s19-st1" d="M130 458 H820" stroke="#1E3CC8" stroke-width="5" stroke-linecap="round"/>
-    <path class="s19-st2" d="M623 340 H1134" stroke="#1E3CC8" stroke-width="6" stroke-linecap="round"/>
-  </svg>
-</div></div></div>
-<p class="abs mono" id="s19-tag"><i></i>real run · Savant output unreadable · nothing shown</p>
-<p class="abs h s19-w" id="s19-w1" style="top:250px;">Never made up.</p>
-<p class="abs h s19-w" id="s19-w2" style="top:500px;">No guesses.</p>
+<div id="s19-stage"><div id="s19-g">
+  <div id="s19-card">
+    <p class="e-h">The audit stopped.<br /><span id="s19-n">Nothing was shown.</span></p>
+    <p class="e-l"><span id="s19-l1">Savant returned unreadable or non-object audit JSON.</span></p>
+    <p class="e-l e-l2"><span id="s19-l2">Elide never fills a gap with a made-up or partial answer.</span></p>
+    <span class="e-btn">Try again</span>
+  </div>
+  <p id="s19-tag">Real run · Savant output unreadable · nothing shown</p>
+</div></div>
+<p class="abs s19-w" id="s19-w1" style="top:300px;">Never<br />made up.</p>
+<p class="abs s19-w" id="s19-w2" style="top:555px;"><span>No guesses.</span></p>
         </div></div>
       </div>
       <script>
@@ -105,28 +110,30 @@ function probe() {
 }
 const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-// the back face of the proof card: same box, turning from edge-on
-tl.set("#s19-scr", { opacity: 0 }, 0);
-tl.set("#s19-scr", { opacity: 1 }, at(111.2));
-tl.fromTo("#s19-scr", { scale: 1100 / 1920, x: 0, y: -70.5, rotationY: -90 }, { rotationY: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, at(111.2));
-// it grows into a big framed window, the camera pushes into the error card, then the window steps back for the words
-tl.to("#s19-scr", { scale: 1500 / 1920, y: -88, duration: 0.8, ease: "power3.inOut" }, at(111.6));
-tl.fromTo("#s19-pan", { scale: 1, x: 0, y: 0 }, { scale: 1.32, x: -31, y: -134, duration: at(117.7) - at(112.2), ease: "sine.inOut" }, at(112.2));
-tl.to("#s19-scr", { scale: .62, x: -270, y: -60, duration: 0.9, ease: "power3.inOut" }, at(117.7));
-tl.to("#s19-pan", { scale: 1.36, x: -40, y: -142, duration: at(121.6) - at(117.7), ease: "none" }, at(117.7));
-POP("#s19-tag", 112.0, { y: 10, opacity: 0 }, 0.5);
-tl.to("#s19-tag", { x: -115, y: -48, duration: 0.9, ease: "power3.inOut" }, at(117.7));
-draw(".s19-st1", 112.56, 0.75, "power2.inOut");
-tl.fromTo("#s19-hl1", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power2.inOut" }, at(114.85));
-draw(".s19-st2", 116.7, 0.5, "power2.out");
+// poses of the card group (measured): the proof card's box at the flip, a big reading pose, then left for the words
+const PR = probe(), GH = PR.querySelector("#s19-g").offsetHeight; PR.remove();
+const C0 = [105 + 525, 180 + GH / 2];
+const pose = (cx, cy, s) => ({ x: cx - C0[0], y: cy - C0[1], scale: s });
+tl.set("#s19-g", { opacity: 0 }, 0);
+tl.set("#s19-g", { opacity: 1 }, at(111.2));
+tl.fromTo("#s19-g", { ...pose(960, 487.5, 1200 / 1050), rotationY: -90 }, { rotationY: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, at(111.2));
+tl.to("#s19-g", { ...pose(960, 450, 1.2), duration: 0.8, ease: "power3.inOut" }, at(111.6));
+tl.to("#s19-g", { ...pose(C0[0], C0[1], 1), duration: 0.9, ease: "power3.inOut" }, at(117.7));
+tl.set("#s19-tag", { opacity: 0 }, 0);
+tl.fromTo("#s19-tag", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, at(112.0));
+// "never fills a gap" underlined; the unreadable JSON line marked; "Nothing was shown." underlined
+tl.to("#s19-l2", { backgroundSize: "100% 4px", duration: 0.75, ease: "power2.inOut" }, at(112.56));
+tl.to("#s19-l1", { backgroundSize: "100% 100%", duration: 0.55, ease: "power2.inOut" }, at(114.85));
+tl.to("#s19-n", { backgroundSize: "100% 9px", duration: 0.5, ease: "power2.out" }, at(116.7));
 tl.fromTo("#s19-w1", { y: 60, opacity: 0 }, { ...Z, duration: 0.6, ease: "power3.out" }, at(118.2));
 tl.fromTo("#s19-w2", { y: 60, opacity: 0 }, { ...Z, duration: 0.6, ease: "power3.out" }, at(120.1));
-tl.to("#s19-w2", { keyframes: [ { scale: 1.05, duration: 0.1, ease: "power2.out" }, { scale: 1, duration: 0.4, ease: "power2.out" } ], transformOrigin: "0% 50%" }, at(120.75));
+tl.to("#s19-w2 span", { backgroundSize: "100% 14px", duration: 0.4, ease: "power2.out" }, at(120.75));
 pushOut("#s19-mv", "up");
           window.__timelines["s19"] = tl;
-
+          if (window.__hfForceTimelineRebind) window.__hfForceTimelineRebind();
           };
-          build();
+          // word flights are measured from the laid-out text, so the build waits for the fonts.
+          Promise.all([document.fonts.load('300 34px "Spectral"'), document.fonts.load('400 30px "Spectral"'), document.fonts.load('600 40px "Mona Sans"'), document.fonts.load('400 20px "IBM Plex Mono"'), document.fonts.load('700 40px "Caveat"')]).then(build, build);
         })();
       </script>
     </template>

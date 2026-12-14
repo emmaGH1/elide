@@ -28,12 +28,6 @@
    "what": "the odometer locks on 423,050 ('thousand')"
   },
   {
-   "t": 82.2,
-   "name": "flood",
-   "beat": "s16",
-   "what": "cobalt floods after 0.5 s of silence: 10.8 s from cache"
-  },
-  {
    "t": 143.2,
    "name": "mark-lock",
    "beat": "s21",
@@ -462,10 +456,10 @@
    "what": "the page splits at the break ('taken out')"
   },
   {
-   "t": 84.06,
-   "name": "mark-lock",
-   "gain": -9,
-   "what": "the watch locks on 10.8 s ('later')"
+   "t": 81.75,
+   "name": "air-swell",
+   "gain": -10,
+   "what": "the flood: a swell of air, peak on 82.2"
   },
   {
    "t": 84.86,

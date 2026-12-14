@@ -49,7 +49,7 @@ const world = `<!doctype html>
       <style>${FONTS}
 #root { position: absolute; inset: 0; overflow: hidden; }
 #w-base { position: absolute; inset: 0; background: ${C.cobalt}; }
-#w-ink { position: absolute; inset: 0; background-color: ${C.ink}; background-image: radial-gradient(rgba(201,211,245,.07) 1.2px, transparent 1.6px); background-size: 28px 28px; }
+#w-ink { position: absolute; inset: 0; background-color: ${C.cobalt}; }
 #w-white { position: absolute; inset: 0; background: #fff; }
 #w-sky { position: absolute; inset: 0; background: ${C.cobalt}; }
 #w-land { position: absolute; left: -10%; top: 470px; width: 120%; height: 760px; overflow: hidden; background: ${C.ground}; border-radius: 50% 50% 0 0 / 80px 80px 0 0; perspective: 520px; perspective-origin: 50% -40px; }
@@ -62,16 +62,11 @@ const world = `<!doctype html>
         <div id="w-ink"></div>
         <div id="w-white"></div>
         <div id="w-sky"></div>
-        <div id="w-land" data-layout-ignore><div id="w-plate"><div id="w-plane">${land}</div></div><div id="w-haze"></div></div>
       </div>
       <script>
         (function () {
           const tl = gsap.timeline({ paused: true });
-          // r2: the land stays below the frame through the opening and comes back for the outro (21)
-          tl.set("#w-land", { y: 720 }, 0);
-          tl.to("#w-land", { y: 290, duration: 1.4, ease: "power3.out" }, 141.7);
-          tl.fromTo("#w-plane", { y: 0 }, { y: 900, duration: 30, ease: "none" }, 0);
-          tl.to("#w-plane", { y: 1250, duration: 10.6, ease: "none" }, 141.4);
+          // r5: the 10-K land is gone from the outro (flat cobalt); the ink ground (106.2–121.6) is cobalt
           // grounds (r2), each changed while a scene's own shape covers the frame: cobalt → the site's cobalt
           // (under the lockup) → paper (under the button's disc) → cobalt (under the SubQ Savant disc) → app surface
           // (under the progress view) → ink → white → cobalt
@@ -98,10 +93,18 @@ const ALL = [...INTRO, ...A.filter((s) => !INTRO.some((x) => x.id === s.id)), ..
 for (const s of ALL) out(`compositions/${s.id}.html`, scene(s));
 
 // ---------- captions: one host, 3–6 word groups, word by word ----------
-// dark grounds (white words): beat 02 (cobalt, no land), 05 (cobalt), 18–19 (ink)
-// r2 opening: cobalt under the captions from the pull-back (3.9) to the button's disc (27.5), and from the SubQ Savant disc (40.0) to the progress wipe (47.6)
-const DARK = [[0, 27.0], [40.0, 47.6], [82.3, 84.3], [106.6, 111.6], [117.8, 121.6]];
-const groups = [];
+// r5 (§5): plain words, no halo or pill, a 2 px soft shadow only. Mona Sans 600 at 40 px, baseline y = 1026.
+// Only words already spoken are shown (pending words take their place in the line but are invisible).
+// Navy on light grounds, white on cobalt; the active word is cobalt (light) or white with an accent underline (cobalt).
+// dark grounds (white words) after the intro: the mark and input on cobalt (22–27), the count on cobalt (40–47.6),
+// the flood (82.3–84.3), the proof card and fail-closed on cobalt (106.6–121.6) and the cobalt outro (141.4 on).
+// Boundaries are when the new ground reaches the caption line (y ≈ 1000); a group that spans one switches colour there.
+const DARK = [[22.0, 28.15], [40.05, 47.9], [63.85, 70.09], [82.22, 84.6], [106.38, 121.8], [142.0, 152]];
+const themeAt = (t) => (DARK.some(([x, y]) => t >= x && t < y) ? "d" : "l");
+// §5: where kinetic text on screen already says the same words, the caption hides (film seconds).
+const HIDE = [[8.0, 10.2], [22.0, 24.8], [36.9, 39.8], [39.9, 44.4], [44.5, 47.4], [89.5, 91.6], [102.5, 106.0], [120.0, 121.6], [123.2, 128.1], [128.2, 141.4], [143.0, 147.6]];
+const hidden = (w) => HIDE.find(([a, b]) => w.s >= a - 0.005 && w.s < b);
+const groups0 = [];
 // phrases break at a sentence end, a comma, a 0.6 s gap or a clip change; long phrases split where the voice pauses,
 // never after a function word and never in front of a number (max 6 words a group)
 const phrases = [];
@@ -129,34 +132,49 @@ function split(p) {
   const k = best ? best.k : Math.ceil(p.length / 2);
   return [p.slice(0, k), ...split(p.slice(k))];
 }
-for (const p of phrases) groups.push(...split(p));
+for (const p of phrases) groups0.push(...split(p));
 // fold a lone trailing word into the group before it when they belong to one phrase
-for (let i = groups.length - 1; i > 0; i--) {
-  const g0 = groups[i - 1], g1 = groups[i];
-  if (g1.length === 1 && g0.length <= 6 && g0.at(-1).clip === g1[0].clip && !/[.?!]$/.test(g0.at(-1).t) && g1[0].s - g0.at(-1).e < 0.6) { groups[i - 1] = g0.concat(g1); groups.splice(i, 1); }
+for (let i = groups0.length - 1; i > 0; i--) {
+  const g0 = groups0[i - 1], g1 = groups0[i];
+  if (g1.length === 1 && g0.length <= 6 && g0.at(-1).clip === g1[0].clip && !/[.?!]$/.test(g0.at(-1).t) && g1[0].s - g0.at(-1).e < 0.6) { groups0[i - 1] = g0.concat(g1); groups0.splice(i, 1); }
 }
-// r4: in the analog intro (to 22.0 s) the caption sits on a pill of its own ground: paper ("p", ink words) on paper
-// and amber, ink ("k", warm white words) on the dark and crimson cards. The style follows the ground under most of the group.
+// hide: a group most of whose words fall in a hide range is dropped; otherwise it keeps the words said before the
+// range and ends where the range starts.
+const groups = [];
+groups0.forEach((g, gi) => {
+  const nh = g.filter(hidden).length;
+  if (nh * 2 > g.length) return;
+  const k = g.findIndex(hidden);
+  const next = groups0[gi + 1];
+  let end = Math.min(next ? next[0].s - 0.12 : LEN, g.at(-1).e + 0.9);
+  if (k >= 0) { end = Math.min(end, hidden(g[k])[0]); g = g.slice(0, k); }
+  const h = HIDE.find(([a, b]) => a > g[0].s && a < end);
+  if (h) end = h[0];
+  groups.push({ w: g, end });
+});
+// the intro's own grounds (scenes-intro.mjs GROUNDS) decide its caption colour; light names read navy, the rest white
+const LIGHT = new Set(["paper", "amber", "sky", "white", "light", "page"]);
 const groundAt = (t) => (GROUNDS.find(([a, b]) => t >= a && t < b) || [0, 0, "cobalt"])[2];
 const theme = (grp) => {
   const a = grp[0].s, b = grp.at(-1).e;
   if ((a + b) / 2 < 22.0) {
     let lightT = 0, darkT = 0;
-    for (let t = a; t < b; t += 0.02) { const g = groundAt(t); if (g === "paper" || g === "amber") lightT++; else darkT++; }
-    return lightT >= darkT ? "p" : "k";
+    for (let t = a; t < b; t += 0.02) { if (LIGHT.has(groundAt(t))) lightT++; else darkT++; }
+    return lightT >= darkT ? "l" : "d";
   }
-  const m = (a + b) / 2; return DARK.some(([x, y]) => m >= x && m < y) ? "d" : "l";
+  return themeAt(Math.max(a - 0.12, 0));
 };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 let capHtml = "", capJs = "";
-groups.forEach((grp, gi) => {
+groups.forEach(({ w: grp, end }, gi) => {
   const th = theme(grp);
   const start = Math.max(0.2, grp[0].s - 0.12);
-  const next = groups[gi + 1];
-  const end = Math.min(next ? next[0].s - 0.12 : LEN, grp.at(-1).e + 0.9);
-  capHtml += `        <p class="cg ${th}" id="cg${gi}"><span class="bx">${grp.map((w, wi) => `<span id="cg${gi}w${wi}">${esc(w.t)}</span>`).join(" ")}</span></p>\n`;
-  capJs += `          G(${gi}, ${start.toFixed(2)}, ${end.toFixed(2)}, "${th}", [${grp.map((w) => w.s.toFixed(2)).join(",")}]);\n`;
+  capHtml += `        <p class="cg ${th}" id="cg${gi}">${grp.map((w, wi) => `<span id="cg${gi}w${wi}">${esc(w.t)}</span>`).join(" ")}</p>\n`;
+  const sw = grp[0].s < 22.0 ? [] : DARK.flat().filter((b) => b > start && b < end).map((b) => `[${b},"${themeAt(b)}"]`);
+  capJs += `          G(${gi}, ${start.toFixed(2)}, ${end.toFixed(2)}, "${th}", [${grp.map((w) => w.s.toFixed(2)).join(",")}], [${sw.join(",")}]);\n`;
 });
+// CAP_TOP puts the 40 px line's baseline on y = 1026 (measured on a snapshot: Mona Sans 600, line-height 48 px)
+const CAP_TOP = 988;
 const captions = `<!doctype html>
 <html lang="en">
   <head><meta charset="UTF-8" /><!-- Generated by tools/build.mjs from the ElevenLabs alignment files. --></head>
@@ -164,31 +182,27 @@ const captions = `<!doctype html>
     <template>
       <style>${FONTS}
 #root { position: absolute; inset: 0; pointer-events: none; }
-[data-composition-id="captions"] .cg { position: absolute; left: 192px; right: 192px; top: 935px; margin: 0; text-align: center; font-family: "Mona Sans", sans-serif; font-weight: 600; font-size: 41px; line-height: 56px; letter-spacing: -0.005em; opacity: 0; visibility: hidden; }
-[data-composition-id="captions"] .cg .bx { display: inline-block; padding: 14px 110px 18px; border-radius: 999px; }
-[data-composition-id="captions"] .cg.l .bx { background: radial-gradient(closest-side, rgba(244,246,251,.97) 72%, rgba(244,246,251,0)); }
-[data-composition-id="captions"] .cg span span, [data-composition-id="captions"] .cg .bx > span { text-decoration-line: underline; text-decoration-thickness: 3px; text-underline-offset: 10px; text-decoration-color: rgba(0,0,0,0); }
-[data-composition-id="captions"] .cg.l .bx > span { color: rgba(10,16,32,.34); }
-[data-composition-id="captions"] .cg.d .bx > span { color: rgba(255,255,255,.42); }
-[data-composition-id="captions"] .cg.p .bx { background: radial-gradient(closest-side, rgba(236,232,223,.97) 72%, rgba(236,232,223,0)); }
-[data-composition-id="captions"] .cg.p .bx > span { color: rgba(22,19,15,.34); }
-[data-composition-id="captions"] .cg.k .bx { background: radial-gradient(closest-side, rgba(19,17,15,.94) 72%, rgba(19,17,15,0)); }
-[data-composition-id="captions"] .cg.k .bx > span { color: rgba(255,248,236,.42); }
+[data-composition-id="captions"] .cg { position: absolute; left: 120px; right: 120px; top: ${CAP_TOP}px; height: 48px; margin: 0; text-align: center; white-space: nowrap; font-family: "Mona Sans", sans-serif; font-weight: 600; font-size: 40px; line-height: 48px; letter-spacing: -0.005em; opacity: 0; visibility: hidden; }
+[data-composition-id="captions"] .cg > span { opacity: 0; }
+[data-composition-id="captions"] .cg.l > span { color: ${C.navy}; text-shadow: 0 0 2px #fff, 0 1px 3px rgba(255,255,255,.9); }
+[data-composition-id="captions"] .cg.l > span.a { color: ${C.cobalt}; }
+[data-composition-id="captions"] .cg.d > span { color: #ffffff; text-shadow: 0 1px 2px rgba(10,26,92,.55); }
+[data-composition-id="captions"] .cg.d > span.a { text-decoration-line: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; text-decoration-color: ${C.accent}; }
       </style>
       <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
 ${capHtml}      </div>
       <script>
         (function () {
           const tl = gsap.timeline({ paused: true });
-          const COL = { l: { said: "${C.ink}", active: "${C.cobalt}", ul: "rgba(0,0,0,0)" }, d: { said: "#ffffff", active: "#ffffff", ul: "${C.light}" }, p: { said: "${A4.ink}", active: "${A4.crimson}", ul: "rgba(0,0,0,0)" }, k: { said: "#FFF8EC", active: "#FFF8EC", ul: "${A4.amber}" } };
-          function G(i, start, end, th, ws) {
-            const g = document.getElementById("cg" + i), c = COL[th];
-            tl.set(g, { visibility: "visible" }, start);
-            tl.fromTo(g, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, start);
+          // colours are classes: the group's theme (l / d, switched where the ground changes) and the active word (a)
+          function G(i, start, end, th, ws, sw) {
+            const g = document.getElementById("cg" + i);
+            tl.set(g, { visibility: "visible", opacity: 1 }, start);
+            sw.forEach(([t, th2]) => tl.set(g, { attr: { class: "cg " + th2 } }, t));
             ws.forEach((t, wi) => {
               const w = document.getElementById("cg" + i + "w" + wi);
-              tl.set(w, { color: c.active, textDecorationColor: c.ul }, t);
-              tl.set(w, { color: c.said, textDecorationColor: "rgba(0,0,0,0)" }, wi < ws.length - 1 ? ws[wi + 1] : Math.min(end - 0.15, t + 0.6));
+              tl.set(w, { opacity: 1, attr: { class: "a" } }, t);
+              tl.set(w, { attr: { class: "" } }, wi < ws.length - 1 ? ws[wi + 1] : Math.min(end - 0.15, t + 0.6));
             });
             tl.to(g, { opacity: 0, duration: 0.12, ease: "power2.in" }, end - 0.12);
             tl.set(g, { opacity: 0, visibility: "hidden" }, end);
@@ -314,7 +328,6 @@ const cues = {
     { t: 23.1, name: "mark-lock", beat: "s04", what: "the mark locks and 'Elide' slides out; one ring" },
     { t: 27.42, name: "press", beat: "s05", what: "Run the audit pressed on 'Elide'; the disc grows" },
     { t: 42.84, name: "zero", beat: "s09", what: "the odometer locks on 423,050 ('thousand')" },
-    { t: 82.2, name: "flood", beat: "s16", what: "cobalt floods after 0.5 s of silence: 10.8 s from cache" },
     { t: 143.2, name: "mark-lock", beat: "s21", what: "the mark locks as 'Elide' is said" },
   ],
   seams: seams.map((s) => ({ ...s, move: MOVES[`${s.from}>${s.to}`] })),
@@ -353,7 +366,9 @@ const cues = {
     ...[12.26, 12.32, 12.38, 12.44, 12.5, 12.56, 12.62, 12.68, 12.74].map((t, i) => [t, "tick", i === 8 ? -16 : -26, i === 8 ? "9/9 in Note 23 ('away')" : "find next: " + (i + 2) + "/9"]),
     [14.9, "marker", -13, "the Note 23 sentence fills accent ('Note')"], [14.6, "key-enter", -22, "Esc: the find bar closes"],
     [19.76, "tick", -15, "the reading rule stops on the paragraph break ('never')"], [20.8, "tear", -14, "the page splits at the break ('taken out')"],
-    [84.06, "mark-lock", -9, "the watch locks on 10.8 s ('later')"], [84.86, "whoosh-b", -14, "the needle's pointer draws to Note 23"], [85.18, "paper", -14, "the answer unfurls from the pointer's tip"],
+    // r5 (5c): no slam on the flood: an air swell rises out of the silence and peaks (0.45 s in) as the flood opens at 82.2;
+    // it has decayed before "Eleven" (83.07). No hit when the needle locks on "later" (84.06).
+    [81.75, "air-swell", -10, "the flood: a swell of air, peak on 82.2"], [84.86, "whoosh-b", -14, "the needle's pointer draws to Note 23"], [85.18, "paper", -14, "the answer unfurls from the pointer's tip"],
     [89.6, "press", -14, "the empty dollar field"], [90.38, "strike", -9, "NOT STATED"],
   ].map(([t, name, gain, what]) => ({ t, name, gain, what })),
   stroke: [

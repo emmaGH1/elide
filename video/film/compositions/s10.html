@@ -13,7 +13,7 @@
 @font-face { font-family: "Spectral"; src: url("assets/fonts/Spectral-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
 @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat-700-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
 
-#root { position: absolute; inset: 0; overflow: hidden; font-family: "Mona Sans", sans-serif; color: #0A1020; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Mona Sans", sans-serif; color: #0A1A5C; }
 [data-composition-id="s10"] .mv, [data-composition-id="s10"] .cam { position: absolute; inset: 0; }
 [data-composition-id="s10"] .abs { position: absolute; margin: 0; }
 [data-composition-id="s10"] .h { font-weight: 600; letter-spacing: -0.03em; line-height: 0.95; }
@@ -22,19 +22,21 @@
 [data-composition-id="s10"] .serif { font-family: "Spectral", serif; font-weight: 300; }
 [data-composition-id="s10"] .shot { position: absolute; overflow: hidden; }
 [data-composition-id="s10"] .shot img { position: absolute; display: block; left: 0; top: 0; }
-[data-composition-id="s10"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1020; }
+[data-composition-id="s10"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1A5C; }
 [data-composition-id="s10"] svg { overflow: visible; }
 
 [data-composition-id="s10"] #s10-camv { position: absolute; inset: 0; transform-origin: 50% 30%; }
 [data-composition-id="s10"] #s10-img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 [data-composition-id="s10"] #s10-mask { left: 1540px; top: 262px; width: 310px; height: 118px; background: #ECEFF6; }
-[data-composition-id="s10"] #s10-cnt { right: 103px; top: 256px; display: flex; align-items: baseline; gap: 6px; font-weight: 500; color: #0A1020; }
+[data-composition-id="s10"] #s10-cnt { right: 103px; top: 256px; display: flex; align-items: baseline; gap: 6px; font-weight: 500; color: #0A1A5C; }
 [data-composition-id="s10"] #s10-n { font-size: 119px; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
-[data-composition-id="s10"] #s10-u { font-size: 30px; color: #4A5468; font-weight: 400; }
+[data-composition-id="s10"] #s10-u { font-size: 30px; color: #0A1A5C; font-weight: 400; }
 [data-composition-id="s10"] #s10-track { left: 72px; top: 440px; width: 1776px; height: 7px; background: #DCE1EC; }
 [data-composition-id="s10"] #s10-bar { position: absolute; left: 0; top: 0; width: 1776px; height: 7px; background: #1E3CC8; transform-origin: 0 50%; }
-[data-composition-id="s10"] #s10-tag { right: 120px; top: 800px; font-size: 26px; color: #4A5468; display: flex; align-items: center; gap: 12px; background: rgba(236,239,246,.94); padding: 8px 14px; border-radius: 6px; }
-[data-composition-id="s10"] #s10-tag i { display: block; width: 10px; height: 10px; border-radius: 50%; background: #1E3CC8; }
+[data-composition-id="s10"] #s10-mask2 { left: 60px; top: 668px; width: 1280px; height: 130px; background: #EDEFF6; }
+[data-composition-id="s10"] #s10-mask3 { left: 0; top: 956px; width: 1920px; height: 124px; background: #F9FAFC; }
+[data-composition-id="s10"] #s10-tag { right: 120px; top: 800px; height: 50px; font-weight: 600; font-size: 24px; color: #fff; display: flex; align-items: center; gap: 12px; background: #1E3CC8; padding: 0 22px; border-radius: 25px; }
+[data-composition-id="s10"] #s10-tag i { display: block; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
       </style>
       <div id="root" data-composition-id="s10" data-width="1920" data-height="1080">
         <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="s10-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="s10-mbg" stdDeviation="0 0"/></filter></svg>
@@ -43,10 +45,12 @@
 <div id="s10-camv">
   <img id="s10-img" src="assets/ui/progress.png" alt="Elide progress view: reading every page of BA's last five annual reports" />
   <div class="abs" id="s10-mask"></div>
+  <div class="abs" id="s10-mask2"></div>
+  <div class="abs" id="s10-mask3"></div>
   <p class="abs" id="s10-cnt"><span id="s10-n">0.0</span><span id="s10-u">s</span></p>
   <div class="abs" id="s10-track"><div id="s10-bar"></div></div>
 </div>
-<p class="abs mono" id="s10-tag"><i></i>62 s live run, sped up</p>
+<p class="abs" id="s10-tag"><i></i>62 s live run, sped up</p>
         </div></div>
       </div>
       <script>
