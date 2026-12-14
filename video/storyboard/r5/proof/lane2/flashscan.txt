@@ -1,0 +1,14 @@
+== 78-93 (1080p draft)
+frames 450  A-B-A flash events 0 []
+big luma flips (>40/255) 2; most in any 1 s window: 2 (limit 3)
+    4.233 s  jump 96.0
+    4.267 s  jump 71.5
+largest frame changes (MAD): 4.23s=96.3, 4.27s=72.0, 6.63s=22.3, 6.67s=27.0, 6.70s=27.1, 6.73s=19.4, 14.50s=18.3, 14.53s=18.8
+== 100-120 (1080p draft)
+frames 600  A-B-A flash events 0 []
+big luma flips (>40/255) 0; most in any 1 s window: 0 (limit 3)
+largest frame changes (MAD): 6.50s=31.1, 6.53s=34.5, 6.57s=39.0, 6.60s=44.2, 6.63s=45.9, 6.67s=36.4, 6.70s=33.6, 6.73s=28.0
+== 60-80 (1080p draft)
+frames 600  A-B-A flash events 0 []
+big luma flips (>40/255) 0; most in any 1 s window: 0 (limit 3)
+largest frame changes (MAD): 3.77s=34.0, 3.80s=42.0, 3.83s=46.4, 3.87s=44.8, 3.90s=32.7, 10.17s=34.0, 10.20s=42.5, 10.23s=43.0
