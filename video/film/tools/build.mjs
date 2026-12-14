@@ -97,7 +97,7 @@ for (const s of ALL) out(`compositions/${s.id}.html`, scene(s));
 
 // ---------- captions: one host, 3–6 word groups, word by word ----------
 // dark grounds (white words): beat 02 (cobalt, no land), 05 (cobalt), 18–19 (ink)
-const DARK = [[10.8, 17.4], [25.0, 27.6], [106.6, 119.6]];
+const DARK = [[10.8, 17.4], [25.0, 27.6], [30.0, 31.3], [106.6, 119.6]];
 const groups = [];
 // phrases break at a sentence end, a comma, a 0.6 s gap or a clip change; long phrases split where the voice pauses,
 // never after a function word and never in front of a number (max 6 words a group)
@@ -237,7 +237,11 @@ ALL.forEach((s, i) => {
 });
 hosts.push(`      <div id="grain" data-composition-id="grain" data-composition-src="compositions/grain.html" data-start="0" data-duration="${LEN}" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:40;"></div>`);
 hosts.push(`      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="${LEN}" data-track-index="4" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index:50;"></div>`);
-const audio = [
+// When video/tools/master.py has written assets/mix/master.wav (voice + ducked music + sound effects, -15 LUFS), it is the only audio.
+const MASTER = fs.existsSync(path.join(ROOT, "assets/mix/master.wav"));
+const audio = MASTER ? [
+  `      <audio id="master" src="assets/mix/master.wav" data-start="0" data-duration="${LEN}" data-track-index="5" data-volume="1"></audio>`,
+] : [
   `      <audio id="music" src="assets/music/bed-a.mp3" data-start="0" data-duration="${MUSIC_LEN}" data-media-start="${MUSIC_OFFSET}" data-track-index="5" data-volume="1" data-audio-group="music" data-automation='${automation}'></audio>`,
   ...clips.map((c) => `      <audio id="vo-${c.id}" src="${c.src}" data-start="${c.at}" data-duration="${c.len}"${c.from ? ` data-media-start="${c.from}"` : ""} data-track-index="6" data-volume="3.5" data-audio-group="voiceover"></audio>`),
 ];

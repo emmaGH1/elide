@@ -17,3 +17,6 @@ tsconfig.tsbuildinfo
 video/assets/**/*.webm
 video/assets/mix/
 video/renders/
+video/film/assets/mix/
+video/film/renders/
+video/film/.hyperframes/artifacts/
