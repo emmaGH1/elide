@@ -14,7 +14,7 @@ for i, v in enumerate(tl["voice"]):
     args += ["-i", v["file"]]
     trim = ""
     if "from" in v or "to" in v:
-        trim = f"atrim=start={v.get('from', 0)}" + (f":end={v['to']}" if "to" in v else "") + ",asetpts=PTS-STARTPTS,afade=t=out:st=" + (f"{v['to'] - v.get('from', 0) - 0.05}:d=0.05," if "to" in v else "0:d=0,")
+        trim = f"atrim=start={v.get('from', 0)}" + (f":end={v['to']}" if "to" in v else "") + ",asetpts=PTS-STARTPTS," + (f"afade=t=out:st={v['to'] - v.get('from', 0) - 0.05}:d=0.05," if "to" in v else "")
     ms = int(v["at"] * 1000)
     filters.append(f"[{i + 1}:a]{trim}loudnorm=I=-16:TP=-2:LRA=7,adelay={ms}|{ms},apad[v{i}]")
     labels.append(f"[v{i}]")

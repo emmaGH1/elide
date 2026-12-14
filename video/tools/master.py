@@ -28,9 +28,9 @@ for v in tl["voice"]:
     if "from" in v or "to" in v:
         trim = f"atrim=start={v.get('from', 0)}" + (f":end={v['to']}" if "to" in v else "") + ",asetpts=PTS-STARTPTS,"
     ms = int(v["at"] * 1000)
-    f.append(f"[{i}:a]{trim}loudnorm=I=-16:TP=-2:LRA=7,afade=t=in:d=0.02,adelay={ms}|{ms},apad,atrim=0:{L}[v{i}]")
+    f.append(f"[{i}:a]{trim}loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,adelay={ms}|{ms}:all=1[v{i}]")
     vl.append(f"[v{i}]")
-f.append(f"{''.join(vl)}amix=inputs={len(vl)}:normalize=0,asplit=2[vox][key]")
+f.append(f"{''.join(vl)}amix=inputs={len(vl)}:normalize=0:duration=longest,apad,atrim=0:{L},asplit=3[vox][key][vstem]")
 
 # sound effects: (file, time, gain dB)
 S = []
@@ -60,7 +60,7 @@ f.append(f"[duck][vox][sfx]amix=inputs=3:normalize=0,aresample=48000,atrim=0:{L}
 os.makedirs(f"{V}/film/assets/mix", exist_ok=True)
 outp = f"{V}/film/assets/mix/master.wav"
 raw = f"{V}/assets/mix/master-raw.wav"
-subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *ins, "-filter_complex", ";".join(f), "-map", "[out]", "-ac", "2", raw], check=True)
+subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *ins, "-filter_complex", ";".join(f), "-map", "[out]", "-ac", "2", raw, "-map", "[vstem]", "-ac", "1", f"{V}/assets/mix/voice-stem.wav"], check=True)
 import re
 def lufs(p):
     e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", p, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
