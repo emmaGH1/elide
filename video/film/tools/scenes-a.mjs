@@ -46,7 +46,7 @@ draw(".s01-strike2", 2.92, 0.46, "power3.out");
 tl.fromTo("#s01-deleted", { y: 70, opacity: 0, filter: "blur(12px)", scale: 1.04 }, { ...Z, duration: 0.6, ease: "power3.out" }, at(2.62));
 POP("#s01-gone", 3.5);
 draw(".s01-loop", 9.7, 0.8, "power2.in");
-OUT("#s01-mv", { rotation: -9, scale: 1.3, x: -220, y: -40, opacity: 0, filter: "blur(14px)" });`,
+pushOut("#s01-mv", "left");`,
   },
 
   // 02 · The stroke runs on as a thread to the real Note 23 page.
@@ -73,7 +73,7 @@ $ #s02-hl { color: ${C.ink}; font-weight: 400; background-image: linear-gradient
   <p class="serif t">${NOTE_LEAD}<span id="s02-hl">${NOTE_KEY}</span>${NOTE_TAIL}</p>
 </div></div>`,
     js: `
-IN("#s02-mv", { rotation: 7, scale: 1.18, opacity: 0, filter: "blur(10px)" });
+pushIn("#s02-mv", "left");
 DRIFT("#s02-cam", { scale: 1.05, rotation: -1.2, x: 30 }, { scale: 1, rotation: 0, x: -30 });
 tl.fromTo("#s02-arc", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.inOut" }, at(11.6));
 draw(".s02-thread", 10.6, 1.5, "power2.inOut");
@@ -81,7 +81,7 @@ tl.fromTo("#s02-page", { y: 520, rotation: 5, opacity: 0, filter: "blur(8px)" },
 POP("#s02-title", 14.6, { y: 30, opacity: 0, filter: "blur(8px)" }, 0.6);
 POP("#s02-meta", 14.7);
 tl.fromTo("#s02-hl", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.9, ease: "power2.inOut" }, at(14.9));
-OUT("#s02-mv", { y: 260, scale: .94, opacity: 0, filter: "blur(10px)" });`,
+pushOut("#s02-mv", "down");`,
   },
 
   // 03 · Search the latest filing for Flight 1282: 0.
@@ -105,14 +105,14 @@ $ #s03-sub { left: 1012px; top: 546px; font-size: 28px; color: ${C.pale}; }`,
 <p class="abs mono" id="s03-sub">in the latest risk factors</p>`,
     js: `
 DRIFT("#s03-cam", { scale: 1, y: 30 }, { scale: 1.06, y: -12 });
-tl.fromTo("#s03-pill", { y: -280, opacity: 0, filter: "blur(8px)" }, { ...Z, duration: 0.8, ease: "power3.out" }, 0);
+pushIn("#s03-mv", "down");
 typeText(document.getElementById("s03-q"), "Alaska Airlines Flight 1282", 17.55, 0.95);
 tl.fromTo("#s03-zero", { y: -460, scaleY: 1.3, scaleX: .9, opacity: 0, filter: "blur(10px)" }, { y: 0, scaleY: 1, scaleX: 1, opacity: 1, filter: "blur(0px)", duration: 0.42, ease: "power4.in" }, at(19.38));
 tl.to("#s03-zero", { keyframes: [ { scaleY: .86, scaleX: 1.08, duration: 0.08, ease: "power2.out" }, { scaleY: 1, scaleX: 1, duration: 0.45, ease: "elastic.out(1,0.45)" } ] }, at(19.8));
 POP("#s03-res", 19.95, { x: -20, opacity: 0, filter: "blur(6px)" });
 POP("#s03-sub", 20.3);
-tl.fromTo("#s03-zero", { y: 0, opacity: 1, filter: "blur(0px)" }, { y: 560, opacity: 0, filter: "blur(14px)", duration: 0.8, ease: "power3.in", immediateRender: false }, at(21.8));
-OUT(["#s03-pill", "#s03-res", "#s03-sub"], { y: -160, opacity: 0, filter: "blur(8px)" });`,
+tl.fromTo("#s03-zero", { y: 0, scaleY: 1 }, { y: 760, scaleY: 1.25, duration: 0.45, ease: "power3.in", immediateRender: false }, at(21.75));
+tl.fromTo(["#s03-pill", "#s03-res", "#s03-sub"], { y: 0 }, { y: -720, duration: 0.45, ease: "power3.in", stagger: 0.04, immediateRender: false }, at(21.75));`,
   },
 
   // 04 · "so we built Elide": the stroke draws the mark, the name types in.
@@ -128,11 +128,11 @@ $ #s04-caret { display: inline-block; width: 6px; height: 96px; background: #fff
 <p class="abs h" id="s04-name"><span id="s04-txt"></span><span id="s04-caret"></span></p>`,
     js: `
 DRIFT("#s04-cam", { scale: 1, x: 20 }, { scale: 1.05, x: -20 });
-draw(".s04-mark", 22.0, 1.05, "power2.inOut");
+draw(".s04-mark", 22.2, 0.9, "power2.inOut");
 typeText(document.getElementById("s04-txt"), "Elide", 23.1, 0.45);
 tl.set("#s04-caret", { opacity: 0 }, 0);
 blink("#s04-caret", 22.9, 25.0, 0.42);
-OUT("#s04-mv", { x: -900, opacity: 0, filter: "blur(16px)" }, { d: 0.7, e: "power2.in", t: at(24.8) });`,
+pushOut("#s04-mv", "left");`,
   },
 
   // 05 · Audit any company: the chip rolls and lands on Boeing.
@@ -149,30 +149,32 @@ $ #s05-reel .nm { font-size: 46px; font-weight: 500; }`,
 <p class="abs lbl" id="s05-label">Audit any company</p>
 <div id="s05-win" data-layout-ignore><div id="s05-reel">
 ${[["NVDA", "Nvidia"], ["TSLA", "Tesla"], ["META", "Meta"], ["SMCI", "Supermicro"], ["NVDA", "Nvidia"], ["BA", "Boeing"], ["TSLA", "Tesla"]]
-  .map(([t, n], i) => `  <div class="pill" style="top:${162 + i * 130}px;"><span class="mono tk">${t}</span><span class="nm">${n}</span></div>`).join("\n")}
+  .map(([t, n], i) => `  <div class="pill${i === 5 ? " s05-hero" : ""}" style="top:${162 + i * 130}px;"><span class="mono tk">${t}</span><span class="nm">${n}</span></div>`).join("\n")}
 </div></div>`,
     js: `
-IN("#s05-mv", { x: 520, opacity: 0, filter: "blur(10px)" }, { t: 0.25, d: 0.75 });
+pushIn("#s05-mv", "left");
 DRIFT("#s05-cam", { x: 30 }, { x: -50 });
 tl.fromTo("#s05-reel", { y: 0 }, { y: -650, duration: 1.5, ease: "power3.inOut" }, at(25.15));
 tl.fromTo("#s05-reel", { filter: "blur(0px)" }, { keyframes: [ { filter: "blur(9px)", duration: 0.7, ease: "power2.in" }, { filter: "blur(0px)", duration: 0.8, ease: "power2.out" } ] }, at(25.15));
-OUT("#s05-label", { x: -300, opacity: 0, filter: "blur(10px)" });
-OUT("#s05-win", { x: 460, y: -20, scale: 1.5, opacity: 0, filter: "blur(10px)" });`,
+tl.to("#s05-reel .pill:not(.s05-hero)", { opacity: 0, duration: 0.35, ease: "power1.in" }, at(27.0));
+tl.fromTo("#s05-label", { x: 0 }, { x: -1300, duration: 0.6, ease: "power3.in", immediateRender: false }, at(27.1));`,
   },
 
   // 06 · The real site: BA in the input, the cursor finds Run the audit, push in.
   {
     id: "s06",
     css: `
+$ #s06-o { position: absolute; inset: 0; }
 $ #s06-z { position: absolute; inset: 0; transform-origin: 1729px 504px; }
 $ #s06-img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }`,
     html: `
-<div id="s06-z">
+<div id="s06-o"><div id="s06-z">
   <img id="s06-img" src="assets/ui/hero-ba.png" alt="Elide home page with BA typed in the ticker input" />
   ${CURSOR("s06-cursor", 1250, 760)}
-</div>`,
+</div></div>`,
     js: `
-IN("#s06-mv", { scale: 1.14, opacity: 0, filter: "blur(10px)" });
+tl.fromTo("#s06-mv", { clipPath: "inset(492px 700px 492px 950px round 48px)" }, { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.75, ease: "power3.inOut" }, 0.05);
+tl.fromTo("#s06-o", { x: -190, y: 33 }, { x: 0, y: 0, duration: 0.75, ease: "power3.inOut" }, 0.05);
 DRIFT("#s06-cam", { scale: 1.0 }, { scale: 1.03 });
 tl.fromTo("#s06-cursor", { x: 0, y: 0 }, { x: 488, y: -246, duration: 1.15, ease: "power2.inOut" }, at(28.3));
 tl.to("#s06-cursor", { opacity: 0, duration: 0.2 }, at(29.9));
@@ -233,7 +235,7 @@ draw(".s08-br", 33.1, 0.9, "power2.inOut", 0.12);
 $$(".s08-lab").forEach((el, i) => POP(el, 33.85 + i * 0.16, { x: -18, opacity: 0, filter: "blur(6px)" }, 0.45));
 POP("#s08-src", 33.3);
 POP("#s08-title", 33.7, { y: 26, opacity: 0, filter: "blur(8px)" }, 0.6);
-OUT("#s08-mv", { x: -260, opacity: 0, filter: "blur(8px)" });`,
+pushOut("#s08-mv", "left");`,
   },
 
   // 09 · Follow the merge: five lines, one call to SubQ Savant; the count ticks to 423,050.
@@ -255,7 +257,7 @@ ${FILINGS.map(([y], i) => { const ny = 300 + i * 120; return `  <text class="s09
 <p class="abs h" id="s09-n">0</p>
 <p class="abs mono" id="s09-unit">tokens · 0% trimmed</p>`,
     js: `
-IN("#s09-mv", { x: 260, opacity: 0, filter: "blur(8px)" });
+pushIn("#s09-mv", "left");
 DRIFT("#s09-cam", { scale: 1, x: 40 }, { scale: 1.05, x: -90 });
 tl.fromTo(".s09-fy", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.06 }, at(35.9));
 draw(".s09-ln", 35.95, 1.1, "power2.inOut", 0.07);
@@ -267,6 +269,6 @@ tl.fromTo("#s09-n", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 
 tl.fromTo(o, { v: 0 }, { v: 423050, duration: 3.1, ease: "power2.inOut", onUpdate: () => { n.textContent = fmtInt(o.v); } }, at(39.9));
 tl.to("#s09-n", { keyframes: [ { scale: 1.05, duration: 0.12, ease: "power2.out" }, { scale: 1, duration: 0.4, ease: "power2.out" } ] }, at(43.0));
 POP("#s09-unit", 40.6);
-OUT("#s09-mv", { y: -200, opacity: 0, filter: "blur(8px)" });`,
+pushOut("#s09-mv", "up");`,
   },
 ];

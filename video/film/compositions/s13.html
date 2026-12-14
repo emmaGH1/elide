@@ -25,31 +25,35 @@
 [data-composition-id="s13"] svg { overflow: visible; }
 
 [data-composition-id="s13"] #s13-c1 { left: -300px; top: 120px; width: 1100px; height: 760px; filter: blur(9px); opacity: .8; border-radius: 18px; }
-[data-composition-id="s13"] #s13-c2 { left: 640px; top: 150px; width: 820px; height: 640px; border-radius: 12px; box-shadow: 0 40px 80px -40px rgba(10,16,32,.4); }
+[data-composition-id="s13"] #s13-c2 { left: 140px; top: 50px; width: 1640px; height: 830px; border-radius: 18px; box-shadow: 0 30px 70px -40px rgba(10,16,32,.35); transform-origin: 0 0; }
 [data-composition-id="s13"] #s13-c3 { left: 1500px; top: 280px; width: 560px; height: 430px; filter: blur(3px); opacity: .9; border-radius: 10px; }
+[data-composition-id="s13"] .s13-u { position: absolute; height: 5px; background: #1E3CC8; }
 [data-composition-id="s13"] .s13-tag { font-size: 28px; color: #1E3CC8; background: #fff; padding: 8px 14px; border-radius: 6px; box-shadow: 0 8px 20px -12px rgba(10,16,32,.3); }
       </style>
       <div id="root" data-composition-id="s13" data-width="1920" data-height="1080">
+        <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="s13-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="s13-mbg" stdDeviation="0 0"/></filter></svg>
         <div class="mv" id="s13-mv"><div class="cam" id="s13-cam">
 
 <div class="shot" id="s13-c1" data-layout-ignore><img src="assets/ui/card-1.png" style="width:1100px;" alt="Deleted risk: Spirit AeroSystems acquisition" /></div>
 <div class="shot" id="s13-c3" data-layout-ignore><img src="assets/ui/card-3.png" style="width:560px;" alt="Deleted risk: COVID-19 pandemic" /></div>
-<div class="shot" id="s13-c2"><img src="assets/ui/card-2.png" style="width:820px;" alt="Deleted risk: customer financing concentration" />
-  <svg class="abs" style="left:0; top:0;" width="820" height="640" viewBox="0 0 820 640" fill="none">
-    <path d="M69.7 245.6 H710.8" stroke="#1E3CC8" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M69.7 277.6 H729" stroke="#1E3CC8" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M69.7 309.6 H698" stroke="#1E3CC8" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M69.7 343.8 H149.2" stroke="#1E3CC8" stroke-width="3.5" stroke-linecap="round"/>
+<div class="shot" id="s13-c2"><img src="assets/ui/card-2.png" style="width:1640px;" alt="Deleted risk: customer financing concentration" />
+  <div class="s13-u" style="left:89.7px; top:128.1px; width:475.1px;"></div>
+  <div class="s13-u" style="left:576.6px; top:128.1px; width:432.4px;"></div>
+  <svg class="abs" style="left:0; top:0;" width="1640" height="830" viewBox="0 0 1640 830" fill="none">
+    <path d="M139.3 491.1 H1421.6" stroke="#1E3CC8" stroke-width="6" stroke-linecap="round"/>
+    <path d="M139.3 555.2 H1457.9" stroke="#1E3CC8" stroke-width="6" stroke-linecap="round"/>
+    <path d="M139.3 619.3 H1396" stroke="#1E3CC8" stroke-width="6" stroke-linecap="round"/>
+    <path d="M139.3 687.6 H298.4" stroke="#1E3CC8" stroke-width="6" stroke-linecap="round"/>
   </svg>
 </div>
 <p class="abs mono s13-tag" style="left:150px; top:66px;">01 · Spirit acquisition</p>
-<p class="abs mono s13-tag" style="left:640px; top:92px;">02 · Customer financing</p>
+<p class="abs mono s13-tag" style="left:640px; top:142px;">02 · Customer financing</p>
 <p class="abs mono s13-tag" style="left:1500px; top:222px;">03 · COVID-19</p>
         </div></div>
       </div>
       <script>
         (function () {
-          const S = 59.8, D = 4.4;
+          const S = 59.8, D = 4.4, ID = "s13";
 
 const at = (t) => Math.max(0, +(t - S).toFixed(3));
 const tl = gsap.timeline({ paused: true });
@@ -73,16 +77,29 @@ function typeText(el, text, t, d) {
   tl.fromTo(o, { n: 0 }, { n: text.length, duration: d, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(o.n)); } }, at(t));
 }
 function blink(sel, t0, t1, every = 0.5) { for (let t = t0, on = true; t < t1; t += every, on = !on) tl.set(sel, { opacity: on ? 1 : 0 }, at(t)); tl.set(sel, { opacity: 0 }, at(t1)); }
+// Seams. A push moves the whole scene one frame-length in dir, in lockstep with the next scene, which
+// pushes in from the opposite side with the same curve, so the two never sit on top of each other.
+// The motion blur is a directional SVG blur that peaks at the push's top speed.
+const VEC = { left: [-1920, 0], right: [1920, 0], up: [0, -1080], down: [0, 1080] };
+const MBF = document.getElementById(ID + "-mbg");
+function MB(sel, dir, t0, d) {
+  const v = dir === "left" || dir === "right" ? "34 0" : "0 26";
+  tl.set(sel, { filter: "url(#" + ID + "-mbf)" }, t0);
+  tl.fromTo(MBF, { attr: { stdDeviation: "0 0" } }, { keyframes: [ { attr: { stdDeviation: v }, duration: d * 0.5, ease: "power2.in" }, { attr: { stdDeviation: "0 0" }, duration: d * 0.5, ease: "power2.out" } ] }, t0);
+  tl.set(sel, { filter: "none" }, t0 + d);
+}
+function pushOut(sel, dir, t0 = +(D - 0.8).toFixed(3), d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: 0, y: 0 }, { x, y, duration: d, ease: e, immediateRender: false }, t0); MB(sel, dir, t0, d); }
+function pushIn(sel, dir, t0 = 0, d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: -x, y: -y }, { x: 0, y: 0, duration: d, ease: e }, t0); MB(sel, dir, t0, d); }
 const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-tl.fromTo("#s13-c2", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, at(60.35));
-tl.fromTo("#s13-c1", { x: -520, opacity: 0 }, { x: 0, opacity: .8, duration: 0.9, ease: "power3.out" }, 0);
-tl.fromTo("#s13-c3", { x: 420, opacity: 0 }, { x: 0, opacity: .9, duration: 0.9, ease: "power3.out" }, 0.1);
-tl.fromTo("#s13-cam", { x: 0 }, { x: -40, duration: D, ease: "none" }, 0);
-tl.to("#s13-c1", { x: 170, duration: D - 0.9, ease: "none" }, 0.9);
-tl.to("#s13-c3", { x: -130, duration: D - 1.0, ease: "none" }, 1.0);
-$$(".s13-tag").forEach((el, i) => POP(el, 61.55 + i * 0.2, { y: 16, opacity: 0, filter: "blur(4px)" }, 0.4));
-OUT("#s13-mv", { x: -640, opacity: 0, filter: "blur(10px)" });
+tl.fromTo("#s13-c2", { scale: 1, x: 0, y: 0 }, { scale: .5, x: 500, y: 150, duration: 0.8, ease: "power3.inOut" }, 0);
+tl.fromTo("#s13-c1", { x: -1300 }, { x: 0, duration: 0.85, ease: "power3.out" }, 0.05);
+tl.fromTo("#s13-c3", { x: 900 }, { x: 0, duration: 0.85, ease: "power3.out" }, 0.12);
+tl.fromTo("#s13-cam", { x: 0 }, { x: -40, duration: D - 0.8, ease: "none" }, 0);
+tl.to("#s13-c1", { x: 170, duration: D - 1.7, ease: "none" }, 0.9);
+tl.to("#s13-c3", { x: -130, duration: D - 1.8, ease: "none" }, 1.0);
+$$(".s13-tag").forEach((el, i) => POP(el, 61.82 + i * 0.16, { y: 16, opacity: 0, filter: "blur(4px)" }, 0.4));
+pushOut("#s13-mv", "left");
           window.__timelines["s13"] = tl;
         })();
       </script>

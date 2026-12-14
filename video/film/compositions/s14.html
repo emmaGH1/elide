@@ -24,17 +24,16 @@
 [data-composition-id="s14"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1020; }
 [data-composition-id="s14"] svg { overflow: visible; }
 
-[data-composition-id="s14"] #s14-bg { left: -520px; top: 200px; width: 900px; height: 700px; opacity: .42; filter: blur(12px); }
-[data-composition-id="s14"] #s14-win { left: 540px; top: 40px; width: 845px; height: 830px; border-radius: 16px; box-shadow: 0 30px 70px -40px rgba(10,16,32,.35); background: #fff; }
+[data-composition-id="s14"] #s14-win { left: 540px; top: 40px; width: 845px; height: 840px; border-radius: 16px; box-shadow: 0 30px 70px -40px rgba(10,16,32,.35); background: #fff; }
 [data-composition-id="s14"] #s14-doc { position: absolute; left: 0; top: 0; width: 845px; }
 [data-composition-id="s14"] #s14-doc img { width: 845px; }
 [data-composition-id="s14"] .s14-u { position: absolute; height: 4px; background: #1E3CC8; transform-origin: 0 50%; opacity: .55; }
 [data-composition-id="s14"] #s14-note { left: 1430px; top: 300px; font-size: 28px; line-height: 1.45; color: #4A5468; width: 420px; }
       </style>
       <div id="root" data-composition-id="s14" data-width="1920" data-height="1080">
+        <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="s14-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="s14-mbg" stdDeviation="0 0"/></filter></svg>
         <div class="mv" id="s14-mv"><div class="cam" id="s14-cam">
 
-<div class="shot" id="s14-bg" data-layout-ignore><img src="assets/ui/card-3.png" style="width:900px;" alt="" /></div>
 <div class="shot" id="s14-win"><div id="s14-doc">
   <img src="assets/ui/moved.png" alt="Moved, not deleted panel from the live result" />
   <div class="s14-u" style="left:66px; top:177.1px; width:708.4px;"></div>
@@ -46,7 +45,7 @@
       </div>
       <script>
         (function () {
-          const S = 63.4, D = 7.2;
+          const S = 63.4, D = 7.2, ID = "s14";
 
 const at = (t) => Math.max(0, +(t - S).toFixed(3));
 const tl = gsap.timeline({ paused: true });
@@ -70,16 +69,28 @@ function typeText(el, text, t, d) {
   tl.fromTo(o, { n: 0 }, { n: text.length, duration: d, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(o.n)); } }, at(t));
 }
 function blink(sel, t0, t1, every = 0.5) { for (let t = t0, on = true; t < t1; t += every, on = !on) tl.set(sel, { opacity: on ? 1 : 0 }, at(t)); tl.set(sel, { opacity: 0 }, at(t1)); }
+// Seams. A push moves the whole scene one frame-length in dir, in lockstep with the next scene, which
+// pushes in from the opposite side with the same curve, so the two never sit on top of each other.
+// The motion blur is a directional SVG blur that peaks at the push's top speed.
+const VEC = { left: [-1920, 0], right: [1920, 0], up: [0, -1080], down: [0, 1080] };
+const MBF = document.getElementById(ID + "-mbg");
+function MB(sel, dir, t0, d) {
+  const v = dir === "left" || dir === "right" ? "34 0" : "0 26";
+  tl.set(sel, { filter: "url(#" + ID + "-mbf)" }, t0);
+  tl.fromTo(MBF, { attr: { stdDeviation: "0 0" } }, { keyframes: [ { attr: { stdDeviation: v }, duration: d * 0.5, ease: "power2.in" }, { attr: { stdDeviation: "0 0" }, duration: d * 0.5, ease: "power2.out" } ] }, t0);
+  tl.set(sel, { filter: "none" }, t0 + d);
+}
+function pushOut(sel, dir, t0 = +(D - 0.8).toFixed(3), d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: 0, y: 0 }, { x, y, duration: d, ease: e, immediateRender: false }, t0); MB(sel, dir, t0, d); }
+function pushIn(sel, dir, t0 = 0, d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: -x, y: -y }, { x: 0, y: 0, duration: d, ease: e }, t0); MB(sel, dir, t0, d); }
 const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-IN("#s14-mv", { x: 560, opacity: 0, filter: "blur(10px)" });
-DRIFT("#s14-bg", { x: 0 }, { x: 120 });
-tl.fromTo("#s14-doc", { y: 0 }, { y: -420, duration: 3.0, ease: "sine.inOut" }, at(67.3));
+pushIn("#s14-mv", "left");
+tl.fromTo("#s14-doc", { y: 0 }, { y: -420, duration: 2.6, ease: "sine.inOut" }, at(67.2));
 draw(".s14-st", 64.35, 0.45, "power2.out");
 undraw(".s14-st", 65.0, 0.5, "power2.inOut");
 tl.fromTo(".s14-u", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out", stagger: 0.18 }, at(66.4));
 POP("#s14-note", 66.7, { x: -16, opacity: 0, filter: "blur(6px)" });
-OUT("#s14-mv", { y: -720, opacity: 0, filter: "blur(8px)" });
+pushOut("#s14-mv", "up");
           window.__timelines["s14"] = tl;
         })();
       </script>

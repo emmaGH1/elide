@@ -32,6 +32,7 @@
 [data-composition-id="s05"] #s05-reel .nm { font-size: 46px; font-weight: 500; }
       </style>
       <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
+        <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="s05-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="s05-mbg" stdDeviation="0 0"/></filter></svg>
         <div class="mv" id="s05-mv"><div class="cam" id="s05-cam">
 
 <p class="abs lbl" id="s05-label">Audit any company</p>
@@ -41,14 +42,14 @@
   <div class="pill" style="top:422px;"><span class="mono tk">META</span><span class="nm">Meta</span></div>
   <div class="pill" style="top:552px;"><span class="mono tk">SMCI</span><span class="nm">Supermicro</span></div>
   <div class="pill" style="top:682px;"><span class="mono tk">NVDA</span><span class="nm">Nvidia</span></div>
-  <div class="pill" style="top:812px;"><span class="mono tk">BA</span><span class="nm">Boeing</span></div>
+  <div class="pill s05-hero" style="top:812px;"><span class="mono tk">BA</span><span class="nm">Boeing</span></div>
   <div class="pill" style="top:942px;"><span class="mono tk">TSLA</span><span class="nm">Tesla</span></div>
 </div></div>
         </div></div>
       </div>
       <script>
         (function () {
-          const S = 24.8, D = 3.4;
+          const S = 24.8, D = 3.4, ID = "s05";
 
 const at = (t) => Math.max(0, +(t - S).toFixed(3));
 const tl = gsap.timeline({ paused: true });
@@ -72,14 +73,27 @@ function typeText(el, text, t, d) {
   tl.fromTo(o, { n: 0 }, { n: text.length, duration: d, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(o.n)); } }, at(t));
 }
 function blink(sel, t0, t1, every = 0.5) { for (let t = t0, on = true; t < t1; t += every, on = !on) tl.set(sel, { opacity: on ? 1 : 0 }, at(t)); tl.set(sel, { opacity: 0 }, at(t1)); }
+// Seams. A push moves the whole scene one frame-length in dir, in lockstep with the next scene, which
+// pushes in from the opposite side with the same curve, so the two never sit on top of each other.
+// The motion blur is a directional SVG blur that peaks at the push's top speed.
+const VEC = { left: [-1920, 0], right: [1920, 0], up: [0, -1080], down: [0, 1080] };
+const MBF = document.getElementById(ID + "-mbg");
+function MB(sel, dir, t0, d) {
+  const v = dir === "left" || dir === "right" ? "34 0" : "0 26";
+  tl.set(sel, { filter: "url(#" + ID + "-mbf)" }, t0);
+  tl.fromTo(MBF, { attr: { stdDeviation: "0 0" } }, { keyframes: [ { attr: { stdDeviation: v }, duration: d * 0.5, ease: "power2.in" }, { attr: { stdDeviation: "0 0" }, duration: d * 0.5, ease: "power2.out" } ] }, t0);
+  tl.set(sel, { filter: "none" }, t0 + d);
+}
+function pushOut(sel, dir, t0 = +(D - 0.8).toFixed(3), d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: 0, y: 0 }, { x, y, duration: d, ease: e, immediateRender: false }, t0); MB(sel, dir, t0, d); }
+function pushIn(sel, dir, t0 = 0, d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: -x, y: -y }, { x: 0, y: 0, duration: d, ease: e }, t0); MB(sel, dir, t0, d); }
 const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-IN("#s05-mv", { x: 520, opacity: 0, filter: "blur(10px)" }, { t: 0.25, d: 0.75 });
+pushIn("#s05-mv", "left");
 DRIFT("#s05-cam", { x: 30 }, { x: -50 });
 tl.fromTo("#s05-reel", { y: 0 }, { y: -650, duration: 1.5, ease: "power3.inOut" }, at(25.15));
 tl.fromTo("#s05-reel", { filter: "blur(0px)" }, { keyframes: [ { filter: "blur(9px)", duration: 0.7, ease: "power2.in" }, { filter: "blur(0px)", duration: 0.8, ease: "power2.out" } ] }, at(25.15));
-OUT("#s05-label", { x: -300, opacity: 0, filter: "blur(10px)" });
-OUT("#s05-win", { x: 460, y: -20, scale: 1.5, opacity: 0, filter: "blur(10px)" });
+tl.to("#s05-reel .pill:not(.s05-hero)", { opacity: 0, duration: 0.35, ease: "power1.in" }, at(27.0));
+tl.fromTo("#s05-label", { x: 0 }, { x: -1300, duration: 0.6, ease: "power3.in", immediateRender: false }, at(27.1));
           window.__timelines["s05"] = tl;
         })();
       </script>

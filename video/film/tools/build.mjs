@@ -10,7 +10,7 @@ import { B } from "./scenes-b.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const out = (p, s) => { fs.mkdirSync(path.dirname(path.join(ROOT, p)), { recursive: true }); fs.writeFileSync(path.join(ROOT, p), s); };
-const LEN = 151;
+const LEN = 152;
 
 // ---------- voice: word timings in film seconds ----------
 const TL = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/voice/timeline.json"), "utf8"));
@@ -72,15 +72,15 @@ const world = `<!doctype html>
           tl.to("#w-land", { y: 130, duration: 1.0, ease: "power3.out" }, 17.3);
           tl.to("#w-land", { y: 290, duration: 0.8, ease: "power2.inOut" }, 21.8);
           tl.to("#w-land", { y: 720, duration: 0.8, ease: "power2.in" }, 24.8);
-          tl.to("#w-land", { y: 290, duration: 1.4, ease: "power3.out" }, 139.5);
+          tl.to("#w-land", { y: 290, duration: 1.4, ease: "power3.out" }, 141.7);
           tl.fromTo("#w-plane", { y: 0 }, { y: 900, duration: 30, ease: "none" }, 0);
-          tl.to("#w-plane", { y: 1250, duration: 11.6, ease: "none" }, 139.4);
+          tl.to("#w-plane", { y: 1250, duration: 10.6, ease: "none" }, 141.4);
           // grounds: cobalt → white (under the push into the button) → app surface → ink → white → cobalt
           tl.set("#w-base", { backgroundColor: "#ffffff" }, 30.45);
           tl.to("#w-base", { backgroundColor: "${C.surface}", duration: 0.8, ease: "power1.inOut" }, 43.4);
           tl.fromTo("#w-ink", { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: "power3.inOut" }, 106.2);
-          tl.fromTo("#w-white", { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: "power3.inOut" }, 119.2);
-          tl.fromTo("#w-sky", { yPercent: -100 }, { yPercent: 0, duration: 1.0, ease: "power3.inOut" }, 139.4);
+          tl.fromTo("#w-white", { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: "power3.inOut" }, 121.6);
+          tl.fromTo("#w-sky", { yPercent: -100 }, { yPercent: 0, duration: 0.8, ease: "power3.inOut" }, 141.4);
           tl.to({}, { duration: 0.01 }, ${LEN - 0.01});
           window.__timelines["world"] = tl;
         })();
@@ -97,7 +97,7 @@ for (const s of ALL) out(`compositions/${s.id}.html`, scene(s));
 
 // ---------- captions: one host, 3–6 word groups, word by word ----------
 // dark grounds (white words): beat 02 (cobalt, no land), 05 (cobalt), 18–19 (ink)
-const DARK = [[10.8, 17.4], [25.0, 27.6], [30.0, 31.3], [106.6, 119.6]];
+const DARK = [[10.8, 17.4], [25.0, 27.6], [30.0, 31.3], [82.3, 84.3], [106.6, 111.6], [117.8, 121.6]];
 const groups = [];
 // phrases break at a sentence end, a comma, a 0.6 s gap or a clip change; long phrases split where the voice pauses,
 // never after a function word and never in front of a number (max 6 words a group)
@@ -150,7 +150,7 @@ const captions = `<!doctype html>
     <template>
       <style>${FONTS}
 #root { position: absolute; inset: 0; pointer-events: none; }
-[data-composition-id="captions"] .cg { position: absolute; left: 192px; right: 192px; top: 900px; margin: 0; text-align: center; font-family: "Mona Sans", sans-serif; font-weight: 600; font-size: 41px; line-height: 56px; letter-spacing: -0.005em; opacity: 0; visibility: hidden; }
+[data-composition-id="captions"] .cg { position: absolute; left: 192px; right: 192px; top: 935px; margin: 0; text-align: center; font-family: "Mona Sans", sans-serif; font-weight: 600; font-size: 41px; line-height: 56px; letter-spacing: -0.005em; opacity: 0; visibility: hidden; }
 [data-composition-id="captions"] .cg .bx { display: inline-block; padding: 14px 110px 18px; border-radius: 999px; }
 [data-composition-id="captions"] .cg.l .bx { background: radial-gradient(closest-side, rgba(244,246,251,.97) 72%, rgba(244,246,251,0)); }
 [data-composition-id="captions"] .cg span span, [data-composition-id="captions"] .cg .bx > span { text-decoration-line: underline; text-decoration-thickness: 3px; text-underline-offset: 10px; text-decoration-color: rgba(0,0,0,0); }
@@ -275,16 +275,16 @@ ${audio.join("\n")}
 const ids = Object.keys(SLOTS).filter((k) => k !== "world");
 const seams = ids.slice(1).map((id, i) => ({ from: ids[i], to: id, start: SLOTS[id][0], end: SLOTS[ids[i]][1] }));
 const MOVES = {
-  "s01>s02": "spiral out through the stroke's loop", "s02>s03": "page tips away, search pill drops in", "s03>s04": "the 0 sinks into the ground",
-  "s04>s05": "mark slides left, chip reel rolls in", "s05>s06": "chip flies into the real input", "s06>s07": "push into the button",
-  "s07>s08": "button collapses into the thread", "s08>s09": "branches fold into one", "s09>s10": "line lifts into the progress view",
-  "s10>s11": "progress resolves into the result", "s11>s12": "push into the card", "s12>s13": "pull back into depth",
-  "s13>s14": "cards slide off, Moved panel slides in", "s14>s15": "tilt down to the follow-up", "s15>s16": "answer pushes up",
-  "s16>s17": "flood rolls up, receipt prints", "s17>s18": "proof card lifts off, ink rises", "s18>s19": "card spins out, dolly through ink",
-  "s19>s20": "drop, white rises", "s20>s21": "strikes fly up, sky comes down",
+  "s01>s02": "push left along the stroke's loop", "s02>s03": "push down: page falls, search pill drops in", "s03>s04": "the 0 sinks, the search flies up, the mark draws",
+  "s04>s05": "push left to the chip reel", "s05>s06": "the Boeing chip opens into the real site", "s06>s07": "push into the button",
+  "s07>s08": "button collapses into the thread", "s08>s09": "push left along the thread", "s09>s10": "push up into the progress view",
+  "s10>s11": "the finished bar splits the frame open onto the result", "s11>s12": "push up (scroll) to the card", "s12>s13": "card pulls back into its place among three",
+  "s13>s14": "push left to the Moved panel", "s14>s15": "push up to the follow-up", "s15>s16": "cobalt floods out of Ask Savant",
+  "s16>s17": "push up, receipt prints", "s17>s18": "push up, ink rises with the proof card", "s18>s19": "card flips: its back is the failed run",
+  "s19>s20": "push up, white rises", "s20>s21": "push down, sky comes down, the stroke races in",
 };
 const cues = {
-  note: "All times in film seconds (30 fps, 151 s). Generated by tools/build.mjs from the same grid as the picture. Sound effects are not made yet; place them on these.",
+  note: "All times in film seconds (30 fps, 152 s). Generated by tools/build.mjs from the same grid as the picture. Sound effects are not made yet; place them on these.",
   length: LEN,
   silence: [{ start: 81.62, end: 82.15, why: "true silence before the flood (music envelope goes to 0)" }],
   hero: [
@@ -292,14 +292,16 @@ const cues = {
     { t: 19.8, name: "zero", beat: "s03", what: "the 0 lands and squashes" },
     { t: 30.9, name: "press", beat: "s07", what: "Run the audit squashes; ripple" },
     { t: 82.2, name: "flood", beat: "s16", what: "cobalt floods after 0.5 s of silence: 10.8 s from cache" },
-    { t: 141.2, name: "mark-lock", beat: "s21", what: "the mark locks as 'Elide' is said" },
+    { t: 143.2, name: "mark-lock", beat: "s21", what: "the mark locks as 'Elide' is said" },
   ],
   seams: seams.map((s) => ({ ...s, move: MOVES[`${s.from}>${s.to}`] })),
-  whoosh: seams.map((s) => ({ t: s.start, dur: +(s.end - s.start).toFixed(2), move: MOVES[`${s.from}>${s.to}`] })),
+  // no whoosh into the flood: that seam is the 0.5 s of silence, then the flood hit itself
+  whoosh: seams.filter((s) => `${s.from}>${s.to}` !== "s15>s16").map((s) => ({ t: s.start, dur: +(s.end - s.start).toFixed(2), move: MOVES[`${s.from}>${s.to}`] })),
   keys: [
     { t: 17.55, dur: 0.95, what: "search pill types 'Alaska Airlines Flight 1282'" },
     { t: 23.1, dur: 0.45, what: "'Elide' types in" },
-    { t: 75.9, dur: 3.6, what: "follow-up question typed into the real box" },
+    { t: 76.15, dur: 3.2, what: "follow-up question typed into the real box" },
+    { t: 144.64, dur: 2.7, what: "the link types in" },
   ],
   click: [
     { t: 30.9, what: "Run the audit pressed" },
@@ -312,10 +314,10 @@ const cues = {
     { t: 59.8, what: "cards pass in depth" },
     { t: 63.4, what: "Moved panel slides in" },
   ],
-  printer: [{ t: 92.9, dur: 1.8, what: "receipt prints from the slot" }],
+  printer: [{ t: 92.75, dur: 1.95, what: "receipt prints from the slot" }],
   cardSpin: [
     { t: 106.2, what: "proof card lifts and turns" },
-    { t: 110.8, what: "proof card spins out" },
+    { t: 110.8, what: "proof card flips to the failed run" },
   ],
   ticks: [
     { t: 39.9, dur: 3.1, what: "token count ticks to 423,050" },
@@ -323,8 +325,9 @@ const cues = {
   ],
   stroke: [
     { t: 2.5, what: "strike line 1" }, { t: 10.6, what: "thread draws to Note 23" }, { t: 14.9, what: "amber highlight sweeps" },
-    { t: 22.0, what: "mark draws" }, { t: 58.25, what: "removed quote struck" }, { t: 64.35, what: "strike draws, then back at 65.0" },
-    { t: 85.45, what: "Note 23 highlight" }, { t: 112.3, what: "stroke draws, retracts at 114.6" }, { t: 140.1, what: "outro mark draws" },
+    { t: 22.2, what: "mark draws" }, { t: 58.3, what: "removed quote struck" }, { t: 64.35, what: "strike draws, then back at 65.0" },
+    { t: 85.45, what: "Note 23 highlight" }, { t: 112.56, what: "stroke underlines 'Elide never fills a gap'" }, { t: 128.95, what: "the five chips fold into the mark's stroke" },
+    { t: 141.95, what: "outro stroke races across and loops into the mark" },
   ],
 };
 out("cues.json", JSON.stringify(cues, null, 1) + "\n");

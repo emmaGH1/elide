@@ -34,6 +34,7 @@
 [data-composition-id="s02"] #s02-hl { color: #0A1020; font-weight: 400; background-image: linear-gradient(rgba(242,193,78,.62), rgba(242,193,78,.62)); background-repeat: no-repeat; background-size: 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 4px; }
       </style>
       <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+        <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="s02-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="s02-mbg" stdDeviation="0 0"/></filter></svg>
         <div class="mv" id="s02-mv"><div class="cam" id="s02-cam">
 
 <svg class="abs" id="s02-arc" width="1100" height="1300" viewBox="0 0 1100 1300" fill="none"><path d="M1000 1300 C1100 800 860 380 560 380 C290 380 150 640 290 860" stroke="#172FA3" stroke-width="160" stroke-linecap="round"/></svg>
@@ -50,7 +51,7 @@
       </div>
       <script>
         (function () {
-          const S = 10.4, D = 7.2;
+          const S = 10.4, D = 7.2, ID = "s02";
 
 const at = (t) => Math.max(0, +(t - S).toFixed(3));
 const tl = gsap.timeline({ paused: true });
@@ -74,9 +75,22 @@ function typeText(el, text, t, d) {
   tl.fromTo(o, { n: 0 }, { n: text.length, duration: d, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(o.n)); } }, at(t));
 }
 function blink(sel, t0, t1, every = 0.5) { for (let t = t0, on = true; t < t1; t += every, on = !on) tl.set(sel, { opacity: on ? 1 : 0 }, at(t)); tl.set(sel, { opacity: 0 }, at(t1)); }
+// Seams. A push moves the whole scene one frame-length in dir, in lockstep with the next scene, which
+// pushes in from the opposite side with the same curve, so the two never sit on top of each other.
+// The motion blur is a directional SVG blur that peaks at the push's top speed.
+const VEC = { left: [-1920, 0], right: [1920, 0], up: [0, -1080], down: [0, 1080] };
+const MBF = document.getElementById(ID + "-mbg");
+function MB(sel, dir, t0, d) {
+  const v = dir === "left" || dir === "right" ? "34 0" : "0 26";
+  tl.set(sel, { filter: "url(#" + ID + "-mbf)" }, t0);
+  tl.fromTo(MBF, { attr: { stdDeviation: "0 0" } }, { keyframes: [ { attr: { stdDeviation: v }, duration: d * 0.5, ease: "power2.in" }, { attr: { stdDeviation: "0 0" }, duration: d * 0.5, ease: "power2.out" } ] }, t0);
+  tl.set(sel, { filter: "none" }, t0 + d);
+}
+function pushOut(sel, dir, t0 = +(D - 0.8).toFixed(3), d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: 0, y: 0 }, { x, y, duration: d, ease: e, immediateRender: false }, t0); MB(sel, dir, t0, d); }
+function pushIn(sel, dir, t0 = 0, d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: -x, y: -y }, { x: 0, y: 0, duration: d, ease: e }, t0); MB(sel, dir, t0, d); }
 const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-IN("#s02-mv", { rotation: 7, scale: 1.18, opacity: 0, filter: "blur(10px)" });
+pushIn("#s02-mv", "left");
 DRIFT("#s02-cam", { scale: 1.05, rotation: -1.2, x: 30 }, { scale: 1, rotation: 0, x: -30 });
 tl.fromTo("#s02-arc", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.inOut" }, at(11.6));
 draw(".s02-thread", 10.6, 1.5, "power2.inOut");
@@ -84,7 +98,7 @@ tl.fromTo("#s02-page", { y: 520, rotation: 5, opacity: 0, filter: "blur(8px)" },
 POP("#s02-title", 14.6, { y: 30, opacity: 0, filter: "blur(8px)" }, 0.6);
 POP("#s02-meta", 14.7);
 tl.fromTo("#s02-hl", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.9, ease: "power2.inOut" }, at(14.9));
-OUT("#s02-mv", { y: 260, scale: .94, opacity: 0, filter: "blur(10px)" });
+pushOut("#s02-mv", "down");
           window.__timelines["s02"] = tl;
         })();
       </script>

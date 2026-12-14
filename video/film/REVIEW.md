@@ -1,6 +1,6 @@
-# Elide launch film: composition review (2026-12-14)
+# Elide launch film: composition review (2026-12-14, r1 after the human's first review)
 
-Composition only. Nothing has been rendered. `npx hyperframes check` passes (0 errors; 7 warnings kept on purpose, listed below). The board this follows is `docs/storyboard/` (plan v5, 21 beats), which the human approved at GATE film on 2026-12-14.
+r1 is at the bottom: [Human review r1](#human-review-r1-2026-12-14). The sections above it describe the composition as it now stands. `npx hyperframes check` passes (0 errors; the warnings kept on purpose are listed below). The board this follows is `docs/storyboard/` (plan v5, 21 beats), which the human approved at GATE film on 2026-12-14.
 
 ## How it is built
 
@@ -9,46 +9,43 @@ Composition only. Nothing has been rendered. `npx hyperframes check` passes (0 e
   - Re-run `node tools/build.mjs` only when retiming, because it overwrites the HTML.
 - **Layers:**
   - `world`: the ground (cobalt sky and the 10-K landscape, the app surface, ink, white), changing by wipes at the seams.
-  - 21 scene sub-compositions (`s01`–`s21`), each overlapping the next by 0.8 s (24 frames).
+  - 21 scene sub-compositions (`s01`–`s21`), each overlapping the next by 0.8 s (24 frames). Every seam is a designed move (see r1): a push in lockstep (both scenes travel one frame-length on the same curve, with a directional SVG motion blur peaking at top speed, `pushIn`/`pushOut` in `tools/lib.mjs`), a wipe driven by a scene element, a FLIP, a flip in depth, or a match.
   - `grain`: a static overlay.
   - `captions`: one host, 72 groups, word by word.
-  - The voice: 9 clips. p4 is split at 9.5 s for the payoff breath.
-  - The music: one `<audio id="music">`.
+  - Audio: one premixed `assets/mix/master.wav` (`<audio id="master">`), made by `python3 video/tools/master.py bed-f 0` from the voice timeline, the bed and `cues.json`. Without that file, build.mjs falls back to the separate voice clips and `<audio id="music">`.
 - **Captions:**
-  - **Look:** Mona Sans 600 at 41 px, top at y = 900, inside title-safe. Words not yet said are at 34%, said words are full ink, and the active word is cobalt. On cobalt or ink grounds, the active word is white with a light-cobalt underline (per FILM.md).
+  - **Look:** Mona Sans 600 at 41 px, top at y = 935 (baseline about y = 991), inside title-safe. Words not yet said are at 34%, said words are full ink, and the active word is cobalt. On cobalt or ink grounds, the active word is white with a light-cobalt underline (per FILM.md).
   - **Halo:** a soft paper-coloured radial halo sits behind light-ground captions, so they read over real UI. It is not a box.
   - **Grouping:** groups break on the voice's own pauses and never split "Note / 23".
-- **Music:**
-  - **Placeholder:** `assets/music/bed-a.mp3`, with a 2.3 s media offset. To change the bed, swap the `src` and `data-duration` on `<audio id="music">`, or change the file and offset in `tools/build.mjs`.
-  - **Ducking:** a volume automation drawn from the voice clip spans: 0.19 open and 0.045 under the voice, 0 for 81.62–82.15 s (the true silence before the flood), and a fade at the end.
-  - **Length:** bed-a ends at 142.7 s of film time. The new bed should run 151 s.
-- **Voice gain:** each voice clip is at `data-volume="3.5"` (+10.9 dB). The takes measure about −34 LUFS against about −11 LUFS for the bed. **These levels were measured, not heard.**
+- **Mix:** `master.py` (parent's tool) sets the voice to −16 LUFS with a static gain, ducks bed F under it, holds true silence for 81.62–82.15 s before the flood, places the sound effects on `cues.json`, and masters to −15 LUFS. r1 measured: −15.0 LUFS, −1.7 dBTP; −35.9 dB mean in the silence window. There is no whoosh on the 15 → 16 seam, because that seam is the silence.
 
 ## Beat grid (seconds; each key visual lands as the voice says it)
+
+Length is 152 s (r1). The voice timeline is `assets/voice/timeline.json`, a copy of `video/tools/timeline.json`.
 
 | Beat | Slot | Lands on |
 |---|---|---|
 | 01 hook | 0–11.2 | strike 2.5 ("dropped"); *deleted* 2.6 |
 | 02 Note 23 | 10.4–17.6 | amber sweep 14.9; "Still in Note 23." 14.6 |
 | 03 search | 16.8–22.6 | **0** lands 19.8 ("never") |
-| 04 mark | 21.8–25.6 | mark draws 22.0; "Elide" types 23.1 |
+| 04 mark | 21.8–25.6 | mark draws 22.2; "Elide" types 23.1 |
 | 05 chip | 24.8–28.2 | reel lands on Boeing at 26.6 ("ticker") |
-| 06 real site | 27.4–31.0 | cursor to Run the audit; push in |
+| 06 real site | 27.4–31.0 | opens out of the Boeing chip; cursor to Run the audit; push in |
 | 07 press | 30.2–33.4 | squash and ripple at 30.9 |
 | 08 filings | 32.6–36.6 | five real 10-Ks with accession numbers |
 | 09 one call | 35.8–44.2 | the count ticks to 423,050 at 43.0 |
-| 10 progress | 43.4–50.4 | the real run recording; "62 s live run, sped up" |
-| 11 heading | 49.6–55.0 | match cut on the recording's last frame |
-| 12 card | 54.2–60.6 | removed quote struck at 58.25 ("disappeared") |
-| 13 three cards | 59.8–64.2 | tags 01 / 02 / 03 at 61.55 ("three") |
+| 10 progress | 43.4–50.4 | the real 2× progress still; live counter 0.0 → 61.4 s and bar (43.9–49.35) |
+| 11 heading | 49.6–55.0 | the finished bar splits the frame open onto the result (49.6–50.35) |
+| 12 card | 54.2–60.6 | arrives on "warning" 55.2; removed quote struck at 58.3 ("disappeared") |
+| 13 three cards | 59.8–64.2 | card pulls back into place; tags 01 / 02 / 03 at 61.82 ("three") |
 | 14 moved | 63.4–70.6 | strike draws, then draws back at 65.0 ("moved") |
-| 15 follow-up | 69.8–81.2 | cached at 73.2; question typed 75.9–79.5; Ask Savant 80.5 |
-| 16 payoff | 80.4–93.0 | flood 82.2; Note 23 at 85.45; "no dollar figure" at 89.55 |
-| 17 receipt | 92.2–107.0 | $0.0066 at 94.45; cold-read label 99.35; Haiku 103.9 |
-| 18 proof card | 106.2–111.6 | 3D turn; spins out at 110.75 |
-| 19 fail-closed | 110.8–120.0 | the real failed run (`run-error.png`) |
-| 20 benefits | 119.2–140.2 | chips as named; 15/15 at 128.8; 0/15 at 134.55; $0.1609 at 137.85 |
-| 21 outro | 139.4–151.0 | the mark locks at 141.2; still drifting on the last frame |
+| 15 follow-up | 69.8–82.9 | cached at 73.2; push onto the box; question typed 76.15–79.35; Ask Savant 80.5 |
+| 16 payoff | 82.1–93.0 | flood out of Ask Savant 82.2; "10.8 s" 82.35; answer 84.3; Note 23 85.45; quote 86.75–88.0; "no dollar figure" 89.55 |
+| 17 receipt | 92.2–107.0 | prints 92.75; $0.0066 at 94.45; cold-read label 99.35; Haiku 103.9 |
+| 18 proof card | 106.2–111.6 | rises with the ink; 3D turn; flips edge-on at 110.8–111.2 |
+| 19 fail-closed | 110.8–122.4 | back face = `run-error.png`; underline 112.56 ("never"); amber 114.85; "Nothing was shown." 116.7; "Never made up." 118.2; "No guesses." 120.1 ("guess") |
+| 20 benefits | 121.6–142.2 | chips as named 123.4–127.5; fold into the mark 128.75; 15 at 128.76; /15 at 131.0; 0/15 at 136.95; $0.1609 at 140.3 |
+| 21 outro | 141.4–152.0 | stroke races in 141.95; loop 142.45–143.2; lock + echoes 143.2 ("Elide" 143.0); link types 144.64–147.3; Built on SubQ Savant 147.9; camera still drifting at 152 |
 
 ## Creative calls
 
@@ -60,11 +57,12 @@ Composition only. Nothing has been rendered. `npx hyperframes check` passes (0 e
   - 61.4 s on the receipt;
   - the follow-up answered in 10.8 s, with 423,040 of 423,086 tokens from cache.
 - **Honest cost label (beat 17):** "cached read · a cold read cost $0.0440 (25× less than Haiku), run chatcmpl-mxmwuz41_si3xpt". In it, $0.0440 turns ink at 101.4 and 25× turns cobalt at 102.5, as the voice says them.
-- **Beat 10 uses the real recording.** `run.webm` holds the 1280×720 page in the top-left quarter of a 2560×1440 canvas, with grey padding. I cropped that region, sped 63.4 s up 9.46×, and upscaled it to 1080p as `assets/ui/progress-fast.webm` (1.3 MB). The picture is softer than the PNGs, because the source is 720p. Its last frame matches `result-top.png`, so 10 → 11 is a match cut at 50.02 s.
+- **Beat 10 (r1) uses the 2× still, not the video.** `assets/ui/progress.png` is `progress-45s.png` (2560×1440). Over it sit a masked live counter (Mona Sans 500, matched to the app's own counter pixel for pixel at 45.1 s) and a live bar. The bar's fill follows the app's own measured rate: fraction = 0.01815 × seconds − 0.0035, fitted on the 3.1 s, 10.1 s, 25.3 s and 45.1 s stills, capped at 0.985 until the 61.4 s finish. The counter runs 0.0 → 61.4 s, the receipt's own time; the tag still says "62 s live run, sped up". `progress-fast.webm` is no longer used.
 - **Clean crops:** the cards, Moved panel and receipt are cropped clean from `fullpage.png`.
   - Card 3 had the sticky header over its top. I rebuilt it from the clean top rows in `fullpage.png` and the rest of `card-3.png`.
-  - The follow-up beats use `followup-answer.png`. The typed question sits over a white mask of the box, at the capture's own size and position. The amber highlights are measured from that image.
-- **Beat 19** uses only the genuine failure capture, `ui-real-fail/run-error.png`.
+  - Beat 15 uses `followup-answer.png`, cropped from "Your question" to below Ask Savant. The question is typed one character at a time over a white mask of the box, wrapped exactly where the capture wraps it ("…still mention / the Flight 1282 lawsuits?").
+  - **Beat 16 is re-set as text, verbatim.** The capture is a 768 px phone-width column, and its answer runs 1,350 px tall, so it cannot be framed whole and readable at 1080p (that was the r0 problem). The answer card now sets Savant's answer word for word from the capture: Spectral, the app's bold spans, and the app's own footer line. It is tagged "SubQ Savant · answer · verbatim from the live run". That makes the amber word-synced HTML highlights, not measured rectangles.
+- **Beat 19** uses only the genuine failure capture, `ui-real-fail/run-error.png`, full and uncut. The underlines and the amber mark sit on its own sentences (pixel-scanned).
 - **Not built:** Three.js for the ground. The 10-K landscape is the board's own CSS perspective plane, filled with real Boeing 10-K text from `docs/storyboard/text.js`. Depth of field and motion blur are done with blur on moving layers.
 
 ## What was measured, what was only looked at
@@ -96,31 +94,98 @@ Composition only. Nothing has been rendered. `npx hyperframes check` passes (0 e
 
 - `container_overflow` on `#w-ink`, `#w-white` and `#w-sky`: the world's wipe panels wait off-canvas (`yPercent`) until their seam.
 - `contrast_aa_failure` on caption words not yet said: FILM.md specifies 34% ink for those, and said words are full ink.
-- `text_below_floor` on the tickers in the beat 20 chips (22–24 px): each sits beside the company name at 34 px.
+- `text_below_floor` on small honest tags: "62 s live run, sped up", "real run · Savant output unreadable · nothing shown", the answer card's source line, the station tickers in beat 20, and the token line in beat 16's side card.
+- `line_unread` on Savant's answer paragraph: it is on screen for 8 s, with the voice pointing at its three highlighted parts.
+- `panel_out_of_canvas` on the outro SVG: the stroke's lead-in starts off-canvas left on purpose.
 
 ## Weakest shots, and what I would change with more time
 
-1. **Beats 13–15 seams.** Two real panels pass through each other for 0.8 s (13 → 14, 14 → 15, 15 → 16). They read as one tilt, but the overlap is busy.
-   - **With more time:** a masked wipe along the move direction instead of an opacity crossfade.
-2. **Beat 11 at 52–54 s.** The pan to the five FY links puts real UI under the caption. The halo carries it, but it is the least clean caption frame.
-3. **Beat 10 softness.** The source is 720p. A 2× re-record of the progress view would fix it.
-4. **Beat 20 is long (21 s).** It holds on new elements every 3–5 s, but it is the slowest section.
-   - **With more time:** a second camera move after $0.1609.
+1. **Beat 16 is re-set, not captured.** The answer is verbatim, but the card is the film's own layout, not a screenshot. A desktop-width capture of the live follow-up would let it be the real UI. That needs a new live run, which I did not do.
+2. **The 15 → 16 hold (80.25–82.2).** The camera is on the wide shot, slowly pushing on Ask Savant while the voice is silent. It is meant to breathe, but some will find it long.
+3. **The 06 → 07 push into the button (30.2–31.0)** is unchanged from r0. The zoomed site blurs to white while the button matches. It is a match, but the softest seam left.
+4. **Seam 10 → 11** splits at the bar. For about 0.15 s the moving top edge cuts through the heading line, with the old heading below the edge and the new one above it.
 
 ## Cues for sound
 
 `cues.json` holds every cue in film seconds:
 
 - **Seams:** 20, each with its move.
-- **Hero hits:** strike 2.5, zero 19.8, press 30.9, flood 82.2, mark-lock 141.2.
+- **Hero hits:** strike 2.5, zero 19.8, press 30.9, flood 82.2, mark-lock 143.2.
 - **Effects:**
   - a whoosh at every seam;
-  - keys: 17.55, 23.1, 75.9;
+  - keys: 17.55, 23.1, 76.15, 144.64;
   - clicks: 30.9, 80.5;
   - paper;
-  - the printer at 92.9;
-  - card spins: 106.2, 110.75;
+  - the printer at 92.75;
+  - card spins: 106.2, 110.8 (the flip);
   - tick runs and stroke moments.
 - **Silence:** 81.62–82.15.
 
-No sound effects were generated.
+The effects live in `video/assets/sfx/`, and `video/tools/master.py` places them on these cues.
+
+## Human review r1 (2026-12-14)
+
+The notes are from the human's review of the 151 s render (`video/renders/elide-film-review-720.mp4`). Times are in the new 152 s film.
+
+Every fix was verified on frames, as the human asked. I ran `npx hyperframes snapshot --at …` across each seam at 0.1 s steps and around each note, built contact sheets with PIL, and looked at every sheet. I fixed what I saw and snapshotted again. I also ran `snapshot --review` over the whole film. Then I extracted frames from the draft render (below).
+
+1. **Captions lower.** The caption top moved from y = 900 to 935, putting the baseline at about y = 991 at 1080p, still inside title-safe.
+   - *Verified:* all 43 review beat frames.
+   - *Reframed:* beat 11's push, moved up 100 px, so the Spirit card heading and the FY links clear the caption (52.3 s).
+   - *Veiled:* in beat 15, while the camera is pushed onto the question box, the rest of the panel sinks under a paper veil, so the caption sits on clean paper rather than on the suggestion chips (76–79.4 s).
+   - *Outro:* captions there are ink on the pale land; r0 had them white on the land.
+2. **Every seam is a designed transition.** There is no longer an opacity crossfade of two layouts anywhere.
+   - *Pushes in lockstep:* the outgoing and incoming scenes move one frame-length on the same `power3.inOut` curve, with a directional motion blur. They are adjacent, never stacked. These are 01→02, 04→05 and 08→09 (left), 02→03 and 20→21 (down), and 09→10, 11→12, 14→15, 16→17 and 19→20 (up).
+   - *Grounds in step:* the ink (106.2), white (121.6) and sky (141.4) grounds move on the same curve and duration as those pushes.
+   - *03→04:* the 0 sinks and the search flies up and out in 0.45 s, then the mark draws on a clear frame.
+   - *05→06:* the Boeing chip becomes the window the real site opens out of, a rounded-rect iris from the chip's own box.
+   - *10→11:* the finished progress bar splits the frame open onto the result.
+   - *12→13:* the struck card pulls back into its place among the three. It is a FLIP inside beat 13, so the neighbours slide in behind it.
+   - *15→16:* cobalt floods out of the Ask Savant button.
+   - *18→19:* the proof card flips edge-on, and its back face is the failed run.
+   - *Unchanged:* 06→07 (push into the button) and 07→08 (the button collapses into the thread) were already matches.
+   - *Verified:* every seam at 0.1 s steps (sheets: 10.4–11.2, 16.8–17.6, 21.8–22.6, 24.8–25.6, 27.3–28.1, 30.2–31.0, 32.6–33.4, 35.8–36.6, 43.4–44.2, 49.6–50.4, 54.2–55.0, 59.7–60.6, 63.4–64.2, 69.9–70.5, 82.0–82.9, 92.2–93.4, 106.3–107.0, 110.6–111.8, 121.3–122.4 and 141.0–143.5).
+3. **The progress beat (43.4–50.4).** The soft, cropped `run.webm` upscale is replaced by the 2× still `progress-45s.png`, shown whole at 1920 × 1080. A live counter and bar sit over it.
+   - *Counter:* it matches the app's own glyphs. This was checked by overlaying the counter at 45.1 on the original.
+   - *Camera:* it eases from 1.07 to the full frame.
+   - *Flashing:* there is no video, so nothing decodes or flashes.
+   - *Verified:* frames 43.4–51.0, and the draft render frames listed below.
+4. **The 55–62 s cards.**
+   - *Beat 12:* the card scrolls up into place by 55.0, before "warning" at 55.2. The beat 11 page leaves in the same move.
+   - *Beat 13:* the card pulls back on top while cards 1 and 3 slide in behind it. In r0, card 1 was painted over the shrinking card.
+   - *Tags:* 01/02/03 land on "three" (61.82).
+   - *Beat 14:* the Moved panel pushes in by 64.2, before "moved" at 64.98.
+5. **The "Your question" panel is framed whole.** The crop runs from "Your question" to below Ask Savant (960 × 831 at y = 52–883). The wide shot shows it and the cached list complete.
+   - *Verified:* 71.0, 73.6, 80.3 and 82.0.
+6. **Typewriter and camera.** The real text, "Where does the latest 10-K still mention the Flight 1282 lawsuits?", types one character at a time from 76.15 to 79.35, with small irregular gaps, a beat at each space and a caret.
+   - *Camera:* it pushes onto the box (×1.5), drifts with the line as it types, pulls back to the wide shot for the click at 80.42, then pushes slowly on Ask Savant through the silence.
+   - *Verified:* 75.9–80.6.
+7. **The payoff is redesigned (82.1–93.0).**
+   - *Flood:* after the silence, cobalt floods out of Ask Savant (82.2).
+   - *Stat:* "10.8 s / from cache / 423,040 of 423,086 tokens" lands full-frame on "Eleven seconds later".
+   - *The fold:* at 84.3 the flood folds into a side card, carrying the stat, and the whole answer is underneath, framed.
+   - *Highlights:* "Item 8, Note 23, Legal Proceedings" turns amber at 85.45. The quote turns amber word by word from 86.75 ("quoted it"). "No separate dollar figure is stated…" turns amber at 89.55 ("no dollar figure").
+   - *Exit:* a clean push up.
+   - *Verified:* 82.0–93.4. See "Weakest shots" 1 for why the answer is set as verbatim text.
+8. **Payoff → receipt.** The half-blue band and the stacked frames are gone. Beat 16 pushes up and the receipt scene pushes in on the same curve. The receipt starts printing at 92.75, so the frame is never empty.
+   - *Verified:* 92.2–93.4 at 0.2 s steps.
+9. **Fail-closed is reframed as a strength (110.8–122.4).**
+   - *The flip:* the proof card flips, and its back is the real failed-run screen, `run-error.png`, shown whole in a framed window.
+   - *Camera:* it pushes into the error card.
+   - *On the screen's own sentences:* a cobalt stroke underlines "Elide never fills a gap with a made-up or partial answer." on "never" (112.56). Amber marks "Savant returned unreadable or non-object audit JSON." on "can't be completed". A stroke underlines "Nothing was shown." on "tells you so".
+   - *The words:* the window steps back and "Never made up." (118.2) and "No guesses." (120.1, on "guess") land big on ink.
+   - *Tag:* "real run · Savant output unreadable · nothing shown". The old label is gone.
+   - *Verified:* 110.6–122.4.
+10. **"Five companies".** The chips land as named. "3 deleted" appears on each, then on "fifteen" each chip folds into a station on the Elide mark's stroke, which draws through all five. "15" lands on "fifteen", "/15" on "every one", "0/15" on "none" and "$0.1609" on "sixteen cents".
+    - *Verified:* 122.5–141.6. The numbers moved down 80 px after the first pass showed "15" landing on a chip still in place.
+11. **The outro.**
+    - *Sky:* it comes down in lockstep with the push.
+    - *The stroke:* the hook's strike line races across a 5× close-up, then the camera follows the loop as it draws (×2.3 with a roll), then pulls back until the loop *is* the mark.
+    - *Lock:* at 143.2 ("Elide" 143.0) the mark pops and two echoes ring out. "Elide" wipes on.
+    - *Link:* the stroke runs on from the mark's tail to underline the link as it types on the voice (144.64–147.3). "Built on SubQ Savant" lands at 147.9.
+    - *End:* the camera is still drifting at 152.
+    - *Verified:* 142.0–143.5 at 0.1 s steps, then 144–151.95.
+12. **Empirical checks.**
+    - *check:* `npx hyperframes check --json` is ok, with 0 errors in every section.
+    - *Caption sync:* I spot-checked six words against `video/tools/timeline.json` plus the alignment files: dropped 2.50, Elide. 23.10, Eleven 83.07, never 112.56, fifteen 128.76 and Elide 143.00. All six match the caption word times exactly.
+    - *Mix:* rebuilt with `master.py bed-f 0` after the retime (152.0 s).

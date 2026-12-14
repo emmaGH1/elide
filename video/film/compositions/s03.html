@@ -32,6 +32,7 @@
 [data-composition-id="s03"] #s03-sub { left: 1012px; top: 546px; font-size: 28px; color: #C9D3F5; }
       </style>
       <div id="root" data-composition-id="s03" data-width="1920" data-height="1080">
+        <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="s03-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="s03-mbg" stdDeviation="0 0"/></filter></svg>
         <div class="mv" id="s03-mv"><div class="cam" id="s03-cam">
 
 <div class="pill" id="s03-pill">
@@ -46,7 +47,7 @@
       </div>
       <script>
         (function () {
-          const S = 16.8, D = 5.8;
+          const S = 16.8, D = 5.8, ID = "s03";
 
 const at = (t) => Math.max(0, +(t - S).toFixed(3));
 const tl = gsap.timeline({ paused: true });
@@ -70,17 +71,30 @@ function typeText(el, text, t, d) {
   tl.fromTo(o, { n: 0 }, { n: text.length, duration: d, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(o.n)); } }, at(t));
 }
 function blink(sel, t0, t1, every = 0.5) { for (let t = t0, on = true; t < t1; t += every, on = !on) tl.set(sel, { opacity: on ? 1 : 0 }, at(t)); tl.set(sel, { opacity: 0 }, at(t1)); }
+// Seams. A push moves the whole scene one frame-length in dir, in lockstep with the next scene, which
+// pushes in from the opposite side with the same curve, so the two never sit on top of each other.
+// The motion blur is a directional SVG blur that peaks at the push's top speed.
+const VEC = { left: [-1920, 0], right: [1920, 0], up: [0, -1080], down: [0, 1080] };
+const MBF = document.getElementById(ID + "-mbg");
+function MB(sel, dir, t0, d) {
+  const v = dir === "left" || dir === "right" ? "34 0" : "0 26";
+  tl.set(sel, { filter: "url(#" + ID + "-mbf)" }, t0);
+  tl.fromTo(MBF, { attr: { stdDeviation: "0 0" } }, { keyframes: [ { attr: { stdDeviation: v }, duration: d * 0.5, ease: "power2.in" }, { attr: { stdDeviation: "0 0" }, duration: d * 0.5, ease: "power2.out" } ] }, t0);
+  tl.set(sel, { filter: "none" }, t0 + d);
+}
+function pushOut(sel, dir, t0 = +(D - 0.8).toFixed(3), d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: 0, y: 0 }, { x, y, duration: d, ease: e, immediateRender: false }, t0); MB(sel, dir, t0, d); }
+function pushIn(sel, dir, t0 = 0, d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: -x, y: -y }, { x: 0, y: 0, duration: d, ease: e }, t0); MB(sel, dir, t0, d); }
 const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
 DRIFT("#s03-cam", { scale: 1, y: 30 }, { scale: 1.06, y: -12 });
-tl.fromTo("#s03-pill", { y: -280, opacity: 0, filter: "blur(8px)" }, { ...Z, duration: 0.8, ease: "power3.out" }, 0);
+pushIn("#s03-mv", "down");
 typeText(document.getElementById("s03-q"), "Alaska Airlines Flight 1282", 17.55, 0.95);
 tl.fromTo("#s03-zero", { y: -460, scaleY: 1.3, scaleX: .9, opacity: 0, filter: "blur(10px)" }, { y: 0, scaleY: 1, scaleX: 1, opacity: 1, filter: "blur(0px)", duration: 0.42, ease: "power4.in" }, at(19.38));
 tl.to("#s03-zero", { keyframes: [ { scaleY: .86, scaleX: 1.08, duration: 0.08, ease: "power2.out" }, { scaleY: 1, scaleX: 1, duration: 0.45, ease: "elastic.out(1,0.45)" } ] }, at(19.8));
 POP("#s03-res", 19.95, { x: -20, opacity: 0, filter: "blur(6px)" });
 POP("#s03-sub", 20.3);
-tl.fromTo("#s03-zero", { y: 0, opacity: 1, filter: "blur(0px)" }, { y: 560, opacity: 0, filter: "blur(14px)", duration: 0.8, ease: "power3.in", immediateRender: false }, at(21.8));
-OUT(["#s03-pill", "#s03-res", "#s03-sub"], { y: -160, opacity: 0, filter: "blur(8px)" });
+tl.fromTo("#s03-zero", { y: 0, scaleY: 1 }, { y: 760, scaleY: 1.25, duration: 0.45, ease: "power3.in", immediateRender: false }, at(21.75));
+tl.fromTo(["#s03-pill", "#s03-res", "#s03-sub"], { y: 0 }, { y: -720, duration: 0.45, ease: "power3.in", stagger: 0.04, immediateRender: false }, at(21.75));
           window.__timelines["s03"] = tl;
         })();
       </script>

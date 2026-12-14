@@ -1,6 +1,6 @@
 {
  "note": "Master audio timeline in seconds. p4 is split at its 9.5 s pause so the payoff gets a breath before 'Eleven seconds later'.",
- "length": 151,
+ "length": 152,
  "voice": [
   {
    "id": "p1",
@@ -43,12 +43,12 @@
   {
    "id": "p7",
    "file": "assets/voice/p7.mp3",
-   "at": 120.2
+   "at": 122.6
   },
   {
    "id": "p8",
    "file": "assets/voice/p8.mp3",
-   "at": 141.2
+   "at": 143.0
   }
  ]
 }

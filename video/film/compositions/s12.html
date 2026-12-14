@@ -30,6 +30,7 @@
 [data-composition-id="s12"] .s12-u { position: absolute; height: 5px; background: #1E3CC8; transform-origin: 0 50%; }
       </style>
       <div id="root" data-composition-id="s12" data-width="1920" data-height="1080">
+        <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="s12-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="s12-mbg" stdDeviation="0 0"/></filter></svg>
         <div class="mv" id="s12-mv"><div class="cam" id="s12-cam">
 
 <div class="shot" id="s12-win">
@@ -47,7 +48,7 @@
       </div>
       <script>
         (function () {
-          const S = 54.2, D = 6.4;
+          const S = 54.2, D = 6.4, ID = "s12";
 
 const at = (t) => Math.max(0, +(t - S).toFixed(3));
 const tl = gsap.timeline({ paused: true });
@@ -71,17 +72,29 @@ function typeText(el, text, t, d) {
   tl.fromTo(o, { n: 0 }, { n: text.length, duration: d, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(o.n)); } }, at(t));
 }
 function blink(sel, t0, t1, every = 0.5) { for (let t = t0, on = true; t < t1; t += every, on = !on) tl.set(sel, { opacity: on ? 1 : 0 }, at(t)); tl.set(sel, { opacity: 0 }, at(t1)); }
+// Seams. A push moves the whole scene one frame-length in dir, in lockstep with the next scene, which
+// pushes in from the opposite side with the same curve, so the two never sit on top of each other.
+// The motion blur is a directional SVG blur that peaks at the push's top speed.
+const VEC = { left: [-1920, 0], right: [1920, 0], up: [0, -1080], down: [0, 1080] };
+const MBF = document.getElementById(ID + "-mbg");
+function MB(sel, dir, t0, d) {
+  const v = dir === "left" || dir === "right" ? "34 0" : "0 26";
+  tl.set(sel, { filter: "url(#" + ID + "-mbf)" }, t0);
+  tl.fromTo(MBF, { attr: { stdDeviation: "0 0" } }, { keyframes: [ { attr: { stdDeviation: v }, duration: d * 0.5, ease: "power2.in" }, { attr: { stdDeviation: "0 0" }, duration: d * 0.5, ease: "power2.out" } ] }, t0);
+  tl.set(sel, { filter: "none" }, t0 + d);
+}
+function pushOut(sel, dir, t0 = +(D - 0.8).toFixed(3), d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: 0, y: 0 }, { x, y, duration: d, ease: e, immediateRender: false }, t0); MB(sel, dir, t0, d); }
+function pushIn(sel, dir, t0 = 0, d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: -x, y: -y }, { x: 0, y: 0, duration: d, ease: e }, t0); MB(sel, dir, t0, d); }
 const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-IN("#s12-mv", { scale: .9, y: 140, filter: "blur(8px)" });
-tl.fromTo("#s12-mv", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 0);
-tl.fromTo("#s12-cam", { x: 0, y: 0, scale: 1 }, { x: -46, y: -36, scale: 1.04, duration: D - 0.8, ease: "none" }, 0);
-tl.to("#s12-cam", { x: 0, y: 0, scale: 1, duration: 0.8, ease: "power2.inOut" }, D - 0.8);
+pushIn("#s12-mv", "up");
+tl.fromTo("#s12-cam", { x: 0, y: 0, scale: 1 }, { x: -46, y: -36, scale: 1.04, duration: D - 2.4, ease: "sine.inOut" }, 0.8);
+tl.to("#s12-cam", { x: 0, y: 0, scale: 1, duration: 0.8, ease: "power2.inOut" }, D - 1.6);
 tl.fromTo("#s12-u1", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, at(55.8));
 tl.fromTo("#s12-u2", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, at(57.5));
-draw(".s12-st", 58.25, 0.3, "power2.inOut", 0.2);
-tl.fromTo("#s12-mv", { scale: 1, x: 0, y: 0 }, { scale: .5, x: 500, y: 100, duration: 0.8, ease: "power2.inOut", immediateRender: false }, at(59.8));
-tl.to("#s12-mv", { opacity: 0, duration: 0.2 }, at(60.4));
+draw(".s12-st", 58.3, 0.3, "power2.inOut", 0.2);
+// at 59.8 beat 13 takes over with an identical copy of this card on top and pulls it back (FLIP)
+tl.set("#s12-mv", { opacity: 0 }, at(59.9));
           window.__timelines["s12"] = tl;
         })();
       </script>

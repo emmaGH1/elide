@@ -24,23 +24,33 @@
 [data-composition-id="s10"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1020; }
 [data-composition-id="s10"] svg { overflow: visible; }
 
-[data-composition-id="s10"] #s10-vid { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-[data-composition-id="s10"] #s10-tag { right: 120px; top: 830px; font-size: 28px; color: #4A5468; display: flex; align-items: center; gap: 12px; background: rgba(236,239,246,.92); padding: 8px 14px; border-radius: 6px; }
+[data-composition-id="s10"] #s10-camv { position: absolute; inset: 0; transform-origin: 50% 30%; }
+[data-composition-id="s10"] #s10-img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+[data-composition-id="s10"] #s10-mask { left: 1540px; top: 262px; width: 310px; height: 118px; background: #ECEFF6; }
+[data-composition-id="s10"] #s10-cnt { right: 103px; top: 256px; display: flex; align-items: baseline; gap: 6px; font-weight: 500; color: #0A1020; }
+[data-composition-id="s10"] #s10-n { font-size: 119px; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+[data-composition-id="s10"] #s10-u { font-size: 30px; color: #4A5468; font-weight: 400; }
+[data-composition-id="s10"] #s10-track { left: 72px; top: 440px; width: 1776px; height: 7px; background: #DCE1EC; }
+[data-composition-id="s10"] #s10-bar { position: absolute; left: 0; top: 0; width: 1776px; height: 7px; background: #1E3CC8; transform-origin: 0 50%; }
+[data-composition-id="s10"] #s10-tag { right: 120px; top: 800px; font-size: 26px; color: #4A5468; display: flex; align-items: center; gap: 12px; background: rgba(236,239,246,.94); padding: 8px 14px; border-radius: 6px; }
 [data-composition-id="s10"] #s10-tag i { display: block; width: 10px; height: 10px; border-radius: 50%; background: #1E3CC8; }
-[data-composition-id="s10"] #s10-camv { position: absolute; inset: 0; transform-origin: 28% 24%; }
       </style>
       <div id="root" data-composition-id="s10" data-width="1920" data-height="1080">
+        <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="s10-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="s10-mbg" stdDeviation="0 0"/></filter></svg>
         <div class="mv" id="s10-mv"><div class="cam" id="s10-cam">
 
 <div id="s10-camv">
-  <video id="s10-vid" class="clip" src="assets/ui/progress-fast.webm" data-start="0" data-duration="6.7" data-track-index="0" muted playsinline></video>
+  <img id="s10-img" src="assets/ui/progress.png" alt="Elide progress view: reading every page of BA's last five annual reports" />
+  <div class="abs" id="s10-mask"></div>
+  <p class="abs" id="s10-cnt"><span id="s10-n">0.0</span><span id="s10-u">s</span></p>
+  <div class="abs" id="s10-track"><div id="s10-bar"></div></div>
 </div>
 <p class="abs mono" id="s10-tag"><i></i>62 s live run, sped up</p>
         </div></div>
       </div>
       <script>
         (function () {
-          const S = 43.4, D = 7;
+          const S = 43.4, D = 7, ID = "s10";
 
 const at = (t) => Math.max(0, +(t - S).toFixed(3));
 const tl = gsap.timeline({ paused: true });
@@ -64,12 +74,29 @@ function typeText(el, text, t, d) {
   tl.fromTo(o, { n: 0 }, { n: text.length, duration: d, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(o.n)); } }, at(t));
 }
 function blink(sel, t0, t1, every = 0.5) { for (let t = t0, on = true; t < t1; t += every, on = !on) tl.set(sel, { opacity: on ? 1 : 0 }, at(t)); tl.set(sel, { opacity: 0 }, at(t1)); }
+// Seams. A push moves the whole scene one frame-length in dir, in lockstep with the next scene, which
+// pushes in from the opposite side with the same curve, so the two never sit on top of each other.
+// The motion blur is a directional SVG blur that peaks at the push's top speed.
+const VEC = { left: [-1920, 0], right: [1920, 0], up: [0, -1080], down: [0, 1080] };
+const MBF = document.getElementById(ID + "-mbg");
+function MB(sel, dir, t0, d) {
+  const v = dir === "left" || dir === "right" ? "34 0" : "0 26";
+  tl.set(sel, { filter: "url(#" + ID + "-mbf)" }, t0);
+  tl.fromTo(MBF, { attr: { stdDeviation: "0 0" } }, { keyframes: [ { attr: { stdDeviation: v }, duration: d * 0.5, ease: "power2.in" }, { attr: { stdDeviation: "0 0" }, duration: d * 0.5, ease: "power2.out" } ] }, t0);
+  tl.set(sel, { filter: "none" }, t0 + d);
+}
+function pushOut(sel, dir, t0 = +(D - 0.8).toFixed(3), d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: 0, y: 0 }, { x, y, duration: d, ease: e, immediateRender: false }, t0); MB(sel, dir, t0, d); }
+function pushIn(sel, dir, t0 = 0, d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: -x, y: -y }, { x: 0, y: 0, duration: d, ease: e }, t0); MB(sel, dir, t0, d); }
 const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-IN("#s10-mv", { y: 220, opacity: 0, filter: "blur(8px)" });
-tl.fromTo("#s10-camv", { scale: 1.24 }, { scale: 1.0, duration: 6.6, ease: "none" }, 0);
-POP("#s10-tag", 44.2);
-tl.to("#s10-tag", { opacity: 0, duration: 0.3 }, at(49.6));
+pushIn("#s10-mv", "up");
+tl.fromTo("#s10-camv", { scale: 1.07 }, { scale: 1.0, duration: at(49.4), ease: "sine.inOut" }, 0);
+const n10 = document.getElementById("s10-n"), bar10 = document.getElementById("s10-bar"), o10 = { v: 0 };
+const paint10 = () => { n10.textContent = o10.v.toFixed(1); bar10.style.transform = "scaleX(" + (o10.v >= 61.4 ? 1 : Math.max(0.004, Math.min(0.985, 0.01815 * o10.v - 0.0035))) + ")"; };
+paint10();
+tl.fromTo(o10, { v: 0 }, { v: 61.4, duration: 5.45, ease: "none", onUpdate: paint10 }, at(43.9));
+tl.fromTo("#s10-cnt", { scale: 1 }, { keyframes: [ { scale: 1.06, duration: 0.1, ease: "power2.out" }, { scale: 1, duration: 0.35, ease: "power2.out" } ], transformOrigin: "100% 80%" }, at(49.35));
+POP("#s10-tag", 44.3);
           window.__timelines["s10"] = tl;
         })();
       </script>

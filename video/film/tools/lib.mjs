@@ -7,13 +7,13 @@ export const C = {
 
 // Beat slots (absolute seconds). Each seam overlaps the next slot by 0.8 s (24 frames).
 export const SLOTS = {
-  world: [0, 151],
+  world: [0, 152],
   s01: [0.0, 11.2], s02: [10.4, 17.6], s03: [16.8, 22.6], s04: [21.8, 25.6],
   s05: [24.8, 28.2], s06: [27.4, 31.0], s07: [30.2, 33.4], s08: [32.6, 36.6],
   s09: [35.8, 44.2], s10: [43.4, 50.4], s11: [49.6, 55.0], s12: [54.2, 60.6],
-  s13: [59.8, 64.2], s14: [63.4, 70.6], s15: [69.8, 81.2], s16: [80.4, 93.0],
-  s17: [92.2, 107.0], s18: [106.2, 111.6], s19: [110.8, 120.0], s20: [119.2, 140.2],
-  s21: [139.4, 151.0],
+  s13: [59.8, 64.2], s14: [63.4, 70.6], s15: [69.8, 82.9], s16: [82.1, 93.0],
+  s17: [92.2, 107.0], s18: [106.2, 111.6], s19: [110.8, 122.4], s20: [121.6, 142.2],
+  s21: [141.4, 152.0],
 };
 
 export const FONTS = `
@@ -60,6 +60,19 @@ function typeText(el, text, t, d) {
   tl.fromTo(o, { n: 0 }, { n: text.length, duration: d, ease: "none", onUpdate: () => { el.textContent = text.slice(0, Math.round(o.n)); } }, at(t));
 }
 function blink(sel, t0, t1, every = 0.5) { for (let t = t0, on = true; t < t1; t += every, on = !on) tl.set(sel, { opacity: on ? 1 : 0 }, at(t)); tl.set(sel, { opacity: 0 }, at(t1)); }
+// Seams. A push moves the whole scene one frame-length in dir, in lockstep with the next scene, which
+// pushes in from the opposite side with the same curve, so the two never sit on top of each other.
+// The motion blur is a directional SVG blur that peaks at the push's top speed.
+const VEC = { left: [-1920, 0], right: [1920, 0], up: [0, -1080], down: [0, 1080] };
+const MBF = document.getElementById(ID + "-mbg");
+function MB(sel, dir, t0, d) {
+  const v = dir === "left" || dir === "right" ? "34 0" : "0 26";
+  tl.set(sel, { filter: "url(#" + ID + "-mbf)" }, t0);
+  tl.fromTo(MBF, { attr: { stdDeviation: "0 0" } }, { keyframes: [ { attr: { stdDeviation: v }, duration: d * 0.5, ease: "power2.in" }, { attr: { stdDeviation: "0 0" }, duration: d * 0.5, ease: "power2.out" } ] }, t0);
+  tl.set(sel, { filter: "none" }, t0 + d);
+}
+function pushOut(sel, dir, t0 = +(D - 0.8).toFixed(3), d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: 0, y: 0 }, { x, y, duration: d, ease: e, immediateRender: false }, t0); MB(sel, dir, t0, d); }
+function pushIn(sel, dir, t0 = 0, d = 0.8, e = "power3.inOut") { const [x, y] = VEC[dir]; tl.fromTo(sel, { x: -x, y: -y }, { x: 0, y: 0, duration: d, ease: e }, t0); MB(sel, dir, t0, d); }
 const fmtInt = (n) => String(Math.round(n)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ",");`;
 
 export function scene({ id, css = "", html = "", js = "" }) {
@@ -79,13 +92,14 @@ export function scene({ id, css = "", html = "", js = "" }) {
 ${scopedCss}
       </style>
       <div id="root" data-composition-id="${id}" data-width="1920" data-height="1080">
+        <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="${id}-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="${id}-mbg" stdDeviation="0 0"/></filter></svg>
         <div class="mv" id="${id}-mv"><div class="cam" id="${id}-cam">
 ${html}
         </div></div>
       </div>
       <script>
         (function () {
-          const S = ${S0}, D = ${D};
+          const S = ${S0}, D = ${D}, ID = "${id}";
 ${HELPERS}
 ${js}
           window.__timelines["${id}"] = tl;
