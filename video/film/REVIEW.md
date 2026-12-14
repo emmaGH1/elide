@@ -253,6 +253,14 @@ Checks, all measured:
   - the largest frame-to-frame jumps are all designed seams: 3.5 (pull-back), 12.2 (note rise), 17.1 (turn), 40.07 (disc into field) and 47.6 (wipe).
 - Master rebuilt for the new cues with `master.py bed-f 0`: −15.0 LUFS, −1.6 dBTP. The hero cues are strike 2.5, mark-lock 23.1, press 27.42 and zero 42.84.
 
+Renders, from commit c68e0e6:
+
+- `video/renders/elide-film-review-r2-1080.mp4`: 152.0 s, 1920×1080, 107 MB. It took 8m10s with software GL.
+- `video/renders/elide-film-review-r2-720.mp4`: 18 MB.
+- `video/renders/elide-film-review-r2-sheet-0-52.jpg`: the 0–52 s contact sheet, 1 fps, 8×7.
+
+The flash scan on the final 1080p render found 0 flash events and at most 2 flips per second in 0–52 s and across the whole 152 s.
+
 Not done, or deviating from the brief:
 
 - **The token figure.** The brief says "421,973 → 423K tokens". No source for 421,973 exists in the repo. The live run log and s11+ use 423,050, so the odometer lands 423,050 on "thousand". The voice says "four hundred and twenty-three thousand".
