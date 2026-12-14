@@ -411,3 +411,11 @@ The old intro paper cues and the two intro seam whooshes were removed. The maste
   - Big luminance flips (a mean-luma jump over 40/255): 7 in the whole film. They are at 6.37, 13.63, 17.60, 19.90, 20.47, 82.23 and 82.27 s. There are at most **2 in any 1 s window** (limit 3).
   - The dark↔crimson staccato cuts stay under the flip threshold.
   - A→B→A events: 1, at 70.0 s. That is the untouched s14 → s15 push (frame change 7.6 that settles back). r3b gives the identical detection at the same frame, so it was already there and is not a light flash.
+
+## r5 (2026-12-14, after the human approved the r5 storyboards: intro A, pronunciation B)
+
+- Voice: one pronunciation of "Elide" (EE-lide) in p1, p2, p6, p8 by swapping only the word (`video/tools/respell.mjs`, `video/tools/splice.py`); every other word keeps its time to 0.0 ms; p8 starts 0.064 s earlier. STT reads "Elide" in all four lines (before: "allied", "In the lead").
+- Lane 1 (0–22 s): Ctrl+F intro A1–A7 and the r2 paper split on sky, no cobalt cover. Lane 2 (22 s–end + subtitles): plain lower subtitles hidden in 11 ranges, no stopwatch by Ask Savant, air swell at 81.75 (no flood slam, no 84.06 lock hit), one-accent style pass over 22 inventory rows.
+- Parent review of the merged render found 3 framing faults, fixed in d17caa1: page text under the subtitle at 12.4 s; the browser's bottom edge on the subtitle line (0–17.5 s); the cost beat top-heavy (92–106 s).
+- Final render `video/renders/elide-film-review-r5-1080.mp4` (+720p): 152.0 s, −15.0 LUFS, −1.7 dBFS peak. Flash scan: big luma flips only at the intended cuts (6.37, 82.23, 82.27; ≤2 per second); one A-B-A event at 12.37 s is the blank gap in the blurred 9/9 scroll (mean luma 240→245/255), not a flash.
+- Proof: `video/storyboard/r5/proof/final/` (changed-beats.jpg, contact-1fps.jpg, at-*.jpg from the render, three clips).
