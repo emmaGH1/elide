@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- J4 saved-run backup built and committed. It was tested locally at 390x844: BA with Savant mocked as unavailable shows the labelled saved run and 3 cards; AAPL fails closed; with no local key NVDA shows its saved run. Waiting for the human's `allow: deploy elide saved-run backup to production`, then `node scripts/status.mjs` (J1 to J4). Live SubQ still worked at 2026-12-14 03:21Z.
+- Committed, not deployed: the J4 saved-run backup plus the brand refresh (logo.svg, og.png share image, apple-touch-icon, OG/Twitter metadata, llms.txt). Waiting for the human's `allow: deploy elide saved-run backup and share metadata to production`, then `node scripts/status.mjs` J1 to J4. README is still a stub (freeze deliverable).
 
 ## later (parked: moves no journey step yet)
 

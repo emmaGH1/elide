@@ -19,11 +19,29 @@ const spectral = Spectral({
   display: "swap",
 });
 
+const DESCRIPTION =
+  "Enter any US ticker. Elide reads five complete, untrimmed 10-K filings in one SubQ Savant call, finds the risk warnings a company quietly deleted, and checks whether the money behind them is still in the footnotes.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://elide-sec.vercel.app"),
   title: "Elide: the risks a 10-K stopped mentioning",
-  description:
-    "Enter any US ticker. Elide reads five complete, untrimmed 10-K filings in one SubQ Savant call, finds the risk warnings a company quietly deleted, and checks whether the money behind them is still in the footnotes.",
-  icons: { icon: "/favicon.svg" },
+  description: DESCRIPTION,
+  applicationName: "Elide",
+  icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Elide",
+    title: "Elide: the risks a 10-K stopped mentioning",
+    description: DESCRIPTION,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Elide: find the risks a company's 10-K stopped mentioning." }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Elide: the risks a 10-K stopped mentioning",
+    description: DESCRIPTION,
+    images: ["/og.png"],
+  },
 };
 
 export const viewport: Viewport = {

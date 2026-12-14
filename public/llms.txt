@@ -1,14 +1,19 @@
-# Elide — Full-Filing SEC 10-K Omission Auditor
+# Elide: the risks a 10-K stopped mentioning
 
 > Live web app: https://elide-sec.vercel.app
 > Sponsor model: SubQ Savant 1.4 (`subq-savant-1.4`)
 
 ## What Elide does
-Elide downloads up to 5–7 complete, untrimmed SEC EDGAR 10-K filings (0% trimmed, Business + Risk Factors + Legal + MD&A + every Financial Footnote) for any US public stock ticker and sends the entire multi-year corpus in one `subq-savant-1.4` request with zero RAG or chunking.
+Enter any US stock ticker. Elide downloads the company's last 5 complete, untrimmed SEC EDGAR 10-K filings (0% trimmed: business, risk factors, MD&A and every financial footnote, about 330K to 680K tokens) and sends all of them to SubQ Savant in one request, with no retrieval and no chunking.
 
-## Why 4M-token context matters here
-Short-context RAG cannot retrieve a risk factor that disappeared from the latest 10-K. Only reading all years and all footnotes together in one request proves whether a warning was silently deleted, merely relocated, or dropped from Risk Factors while its financial exposure remains active in the footnotes.
+Savant finds risk warnings that were quietly deleted from Item 1A, separates them from warnings that were only moved or reworded, and checks whether the money behind each deleted warning still sits in the latest financial footnotes. Every finding links to the SEC filings it came from.
+
+## Why long context matters here
+A deleted sentence is not in the latest filing, so retrieval over the latest filing cannot find it. Only reading every year and every footnote together shows whether a warning was removed, moved, or removed while its exposure stayed in the numbers.
 
 ## Endpoints
-- `POST /api/audit`: Fetches live SEC EDGAR 10-Ks and streams a strict-JSON `subq-savant-1.4` audit (`text/event-stream`).
-- `POST /api/followup`: Continues uncompacted follow-up Q&A over the same loaded 10-K session via `previous_response_id`.
+- `POST /api/audit`: fetches live SEC EDGAR 10-Ks and streams one live `subq-savant-1.4` audit as `text/event-stream`. It fails closed: no result is shown when Savant errors.
+- `POST /api/followup`: answers a follow-up question over the same five filings, reusing Savant's cached prefix.
+
+## Saved runs
+If the live Savant key is out of credit, the five example tickers (BA, NVDA, TSLA, SMCI, META) show their real saved Savant run from 13 December 2026, clearly labelled with the date and run ID. Any other ticker shows an honest error.
