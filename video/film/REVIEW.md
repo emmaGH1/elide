@@ -178,6 +178,7 @@ Every fix was verified on frames, as the human asked. I ran `npx hyperframes sna
    - *Verified:* 110.6–122.4.
 10. **"Five companies".** The chips land as named. "3 deleted" appears on each, then on "fifteen" each chip folds into a station on the Elide mark's stroke, which draws through all five. "15" lands on "fifteen", "/15" on "every one", "0/15" on "none" and "$0.1609" on "sixteen cents".
     - *Verified:* 122.5–141.6. The numbers moved down 80 px after the first pass showed "15" landing on a chip still in place.
+    - *Seam fix from the draft render:* the draft showed about a second of empty paper (122.2–123.4) after the push in, with only the title popping at 122.55. Now the title and five dashed hairline slots ride in with the push, each card fills its slot on its name, and the slots fade as the cards fold into the mark (128.75). Snapshotted at 121.8–131.5.
 11. **The outro.**
     - *Sky:* it comes down in lockstep with the push.
     - *The stroke:* the hook's strike line races across a 5× close-up, then the camera follows the loop as it draws (×2.3 with a roll), then pulls back until the loop *is* the mark.
@@ -189,3 +190,14 @@ Every fix was verified on frames, as the human asked. I ran `npx hyperframes sna
     - *check:* `npx hyperframes check --json` is ok, with 0 errors in every section.
     - *Caption sync:* I spot-checked six words against `video/tools/timeline.json` plus the alignment files: dropped 2.50, Elide. 23.10, Eleven 83.07, never 112.56, fifteen 128.76 and Elide 143.00. All six match the caption word times exactly.
     - *Mix:* rebuilt with `master.py bed-f 0` after the retime (152.0 s).
+    - *Draft render (`video/renders/draft-r1.mp4`, `-q draft`, 152.000 s, 1080p30):*
+      - *Flash scan:* I decoded every one of its 4,560 frames at 160 × 90 grey and scanned for flash-shaped A→B→A changes (a jump over 6 that reverses within one or two frames). There were none anywhere in the film.
+      - *Largest frame-to-frame jumps:* 82.27 (the flood out of Ask Savant), 106.6 (the ink wipe into the receipt) and 122.0 (the push into "Five companies"). All three are designed seams.
+      - *Progress beat (43.4–50.4):* the largest frame-to-frame jump is 16, at 43.8 during the push in, and the mean is 1.6. The counter runs continuously 1.1 → 61.4 and the bar stays steady.
+      - *Contact sheets:* I looked at frames extracted with ffmpeg at 43.4–50.0, 54.5–62.4, 77–93, 110.9–140.8 and 141.6–151.9.
+      - *What it found:* the 122 blank, fixed above. Everything else held in motion.
+    - *Final review render* (`video/renders/elide-film-review-r1-1080.mp4`, `-q looks`, 152.000 s, 1080p30, h264 + aac, rendered in 9 m 35 s):
+      - *Flash scan:* the same scan found no flash events in 4,560 frames.
+      - *Flat frames:* one, at 111.2. It is the single edge-on frame (33 ms) of the receipt → error-screen card flip, which is intended.
+      - *Spot frames:* 44.5–151.9 checked again, including the fixed 122.2–123.6 seam.
+      - *720p copy:* `video/renders/elide-film-review-r1-720.mp4`, 22.9 MB.

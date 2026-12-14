@@ -30,6 +30,7 @@
 [data-composition-id="s20"] .s20-card .tk { font-size: 24px; color: #1E3CC8; margin: 0; }
 [data-composition-id="s20"] .s20-card .nm { font-size: 42px; font-weight: 500; letter-spacing: -0.02em; margin: 2px 0 0; }
 [data-composition-id="s20"] .s20-card .dl { font-size: 22px; color: #4A5468; margin: 6px 0 0; }
+[data-composition-id="s20"] .s20-slot { position: absolute; top: 196px; width: 296px; height: 150px; border-radius: 18px; border: 2px dashed #DCE1EC; box-sizing: border-box; }
 [data-composition-id="s20"] .s20-dot { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #fff; border: 7px solid #1E3CC8; }
 [data-composition-id="s20"] .s20-dl { position: absolute; font-size: 22px; color: #1E3CC8; white-space: nowrap; }
 [data-composition-id="s20"] #s20-big { left: 820px; top: 380px; font-size: 210px; }
@@ -46,6 +47,7 @@
 <svg class="abs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
   <g transform="translate(120 380) scale(20)"><path id="s20-mp" class="s20-mark" d="M2 14 H12 C17 14 21 11 21 6.5 C21 3 18 1.8 15.8 3.4 C13.4 5.2 14.6 10.4 19 12.4 C21.5 13.5 24 13.6 26.5 13" stroke="#1E3CC8" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>
+<div class="s20-slot" style="left:150px;"></div><div class="s20-slot" style="left:474px;"></div><div class="s20-slot" style="left:798px;"></div><div class="s20-slot" style="left:1122px;"></div><div class="s20-slot" style="left:1446px;"></div>
 <div class="s20-card" style="left:150px;"><div class="in"><p class="mono tk">BA</p><p class="nm">Boeing</p><p class="mono dl">3 deleted</p></div></div>
 <div class="s20-dot" id="s20-dot0"></div><p class="mono s20-dl" id="s20-dl0">BA</p>
 <div class="s20-card" style="left:474px;"><div class="in"><p class="mono tk">NVDA</p><p class="nm">Nvidia</p><p class="mono dl">3 deleted</p></div></div>
@@ -107,7 +109,8 @@ const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","
 
 pushIn("#s20-mv", "up");
 tl.fromTo("#s20-cam", { x: 16, scale: 1.015 }, { x: -16, scale: 1.0, duration: D - 1.6, ease: "none" }, 0.8);
-POP("#s20-title", 122.55);
+// title and empty slots ride in with the push, so the frame is composed from its first frame; each card fills its slot on its name
+tl.to(".s20-slot", { opacity: 0, duration: 0.3, ease: "power1.out" }, at(128.75));
 // stations on the mark's line, measured once at setup
 const mp = document.getElementById("s20-mp"), ML = mp.getTotalLength();
 const PTS = [0.04, 0.36, 0.56, 0.76, 0.985].map((f) => { const p = mp.getPointAtLength(f * ML); return [120 + p.x * 20, 380 + p.y * 20]; });

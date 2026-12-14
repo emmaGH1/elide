@@ -411,6 +411,7 @@ $ .s20-card .in { position: absolute; left: 26px; top: 20px; right: 20px; }
 $ .s20-card .tk { font-size: 24px; color: ${C.cobalt}; margin: 0; }
 $ .s20-card .nm { font-size: 42px; font-weight: 500; letter-spacing: -0.02em; margin: 2px 0 0; }
 $ .s20-card .dl { font-size: 22px; color: ${C.muted}; margin: 6px 0 0; }
+$ .s20-slot { position: absolute; top: 196px; width: 296px; height: 150px; border-radius: 18px; border: 2px dashed ${C.line}; box-sizing: border-box; }
 $ .s20-dot { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #fff; border: 7px solid ${C.cobalt}; }
 $ .s20-dl { position: absolute; font-size: 22px; color: ${C.cobalt}; white-space: nowrap; }
 $ #s20-big { left: 820px; top: 380px; font-size: 210px; }
@@ -423,6 +424,7 @@ $ .s20-l { font-size: 28px; color: ${C.muted}; width: 480px; line-height: 1.3; }
 <svg class="abs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
   <g transform="translate(120 380) scale(20)"><path id="s20-mp" class="s20-mark" d="${MARK_D}" stroke="${C.cobalt}" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>
+${[0, 1, 2, 3, 4].map((i) => `<div class="s20-slot" style="left:${150 + i * 324}px;"></div>`).join("")}
 ${[["BA", "Boeing"], ["NVDA", "Nvidia"], ["TSLA", "Tesla"], ["SMCI", "Supermicro"], ["META", "Meta"]].map(([t, n], i) => `<div class="s20-card" style="left:${150 + i * 324}px;"><div class="in"><p class="mono tk">${t}</p><p class="nm">${n}</p><p class="mono dl">3 deleted</p></div></div>
 <div class="s20-dot" id="s20-dot${i}"></div><p class="mono s20-dl" id="s20-dl${i}">${t}</p>`).join("\n")}
 <p class="abs h" id="s20-big"><span id="s20-15">15</span><span id="s20-of"><i>/</i>15</span></p>
@@ -434,7 +436,8 @@ ${[["BA", "Boeing"], ["NVDA", "Nvidia"], ["TSLA", "Tesla"], ["SMCI", "Supermicro
     js: `
 pushIn("#s20-mv", "up");
 tl.fromTo("#s20-cam", { x: 16, scale: 1.015 }, { x: -16, scale: 1.0, duration: D - 1.6, ease: "none" }, 0.8);
-POP("#s20-title", 122.55);
+// title and empty slots ride in with the push, so the frame is composed from its first frame; each card fills its slot on its name
+tl.to(".s20-slot", { opacity: 0, duration: 0.3, ease: "power1.out" }, at(128.75));
 // stations on the mark's line, measured once at setup
 const mp = document.getElementById("s20-mp"), ML = mp.getTotalLength();
 const PTS = [0.04, 0.36, 0.56, 0.76, 0.985].map((f) => { const p = mp.getPointAtLength(f * ML); return [120 + p.x * 20, 380 + p.y * 20]; });
