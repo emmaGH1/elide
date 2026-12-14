@@ -1,85 +1,119 @@
-# Elide launch film: plan v2
+# Elide launch film: plan v3 (about 2:25)
 
-> Replaces the scrapped 90 s, nine-beat board. Built with `motion-library` (motionlib.lol) from two breakdowns. Reference B is the main inspiration and gives the structure; reference A gives the pacing of one line per beat. Nothing is rendered until the human approves this plan at `GATE film`.
+> Built with `motion-library` (motionlib.lol) from two breakdowns. Reference B is the main inspiration and gives the look and the structure; reference A gives the pacing of one line per beat. This is the length the judges need: the contest rules set no limit, and our demo playbook aims for 90–180 s because judges decide in the first two minutes. Nothing is rendered until the human approves this plan at `GATE film`.
+
+## Why 2:25 and not 45 s
+
+Ref B is a 36 s ad for a product people already know. Our film has to do three jobs:
+
+1. Make someone want it. This is the Most Viral post.
+2. Prove it works live. This is the Grand Prize and Document Intelligence judging.
+3. Show it against a baseline.
+
+The first 20 s still work as a hook on their own for anyone who scrolls away. The rest is the proof the judges score.
 
 ## What the references taught us (measured)
 
 | | Ref B (main) | Ref A |
 |---|---|---|
-| Length | 36 s film (30 s breakdown clip) | 70.6 s |
+| Length | 36 s film | 70.6 s |
 | Structure | Problem 7 s → Use case 20 s → Benefits 4 s → Outro 5 s | Intro → features one by one → card → logo |
-| Grounds | Soft lime gradient with a faint dot grid, then a dark dotted ground for the product | White, black and orange, alternating |
-| UI | Pieces float on the ground with no frame, window chrome or border, cropped big (an input pill, an Approve chip, a result page) | Cards and chips float on the ground |
-| Type | One huge blurred word opens it; then one short sentence with an inline icon; the logo types itself in | One short line per beat, inline chips |
-| Cuts and sound | 6 of 7 cuts land on an audio hit (86% vs 34% chance): **cut to the music** | 108 BPM bed, 4 of 8 cuts on hits |
-| Accent | Lime only | Orange only |
+| Grounds | Soft gradient with a faint dot grid, then a dark dotted ground for the product | White, black and orange, alternating |
+| UI | Pieces float on the ground with no frame, window chrome or border, cropped big | Cards and chips float on the ground |
+| Type | A huge blurred word opens it; one short sentence with an inline icon; the logo types itself in | One short line per beat, inline chips |
+| Cuts and sound | 6 of 7 cuts land on an audio hit (86% vs 34% chance): **cut to the music** | 108 BPM bed |
+| Accent | One colour (lime) | One colour (orange) |
 
-**Rules we take from this:** no frames, borders or capsules around anything; one accent (Elide cobalt); one idea per beat; the sound is chosen first and every cut and hero action lands on the beat grid.
+**Rules we take from this:**
+- No frames, borders or capsules around anything.
+- One accent colour: Elide cobalt.
+- One idea per beat.
+- Sound is chosen first, and every cut and hero action lands on the beat grid.
+- Real app footage, cropped tight to the piece that matters, floating on the ground.
 
 ## Order of work (sound first)
 
-1. **Music first.** Pick the track, measure the tempo with `beat_grid.py`, and author every scene in whole bars.
-2. **Voice second.** ElevenLabs `eleven_v4` reads the script below. Line breaks sit on bar lines, so each sentence starts on a downbeat.
-3. **Subtitles from ElevenLabs.** Word timing comes from ElevenLabs' own timestamps, never from our guesses.
-4. **Picture last,** built to that grid. UI is rebuilt in HTML from the live app's own components and fonts (Mona Sans and Spectral), rendered with HyperFrames.
+1. **Music first.** Pick the track, measure its tempo with `beat_grid.py`, and author every scene in whole bars.
+2. **Voice.** ElevenLabs `eleven_v4`, generated one line at a time so each line starts on a downbeat.
+3. **Subtitles from ElevenLabs.** Word timing comes from ElevenLabs' timestamps.
+4. **Picture.**
+   - The real app at `elide-sec.vercel.app` is recorded with Playwright at 4K: a real BA run and the real fail-closed state.
+   - The pieces are cropped from that recording; motion graphics are built in HTML with the app's fonts.
+   - It is all assembled in HyperFrames.
+   - Any speed-up is labelled on screen, for example "40 s run, shown 4x".
 
-## Structure (about 43 s, 19 bars at about 105 BPM, final grid set by the chosen track)
+## Structure (about 2:25, at about 105 BPM; the final grid comes from the chosen track)
 
-| Part | Bars | Time | Ground |
+| Part | Time | Job | Ground |
 |---|---|---|---|
-| Problem | 1–4 | 0:00–0:09 | White, faint grain and dot grid |
-| Use case | 5–14 | 0:09–0:32 | Ink `#0A1020` with a dot grid; floods to cobalt at the payoff |
-| Benefits | 15–16 | 0:32–0:37 | White |
-| Outro | 17–19 | 0:37–0:43 | White, logo |
+| Problem | 0:00–0:20 | The hook, plus why search tools miss deletions | White, faint grain |
+| Use case | 0:20–1:35 | The live Boeing run, start to payoff | Ink with a dot grid; floods to cobalt at the payoff |
+| The turn | 1:35–1:50 | What happens when Savant can't finish | Ink |
+| Benefits | 1:50–2:12 | The baseline across five companies | White |
+| Outro | 2:12–2:25 | The link to try | White, logo |
 
 ## Beats
 
-| # | Bars | What you see (no frames, pieces float on the ground) | Voice | Sound on the hit |
-|---|---|---|---|---|
-| P1 | 1 | Hook: a Boeing risk-factor sentence fills the frame in Spectral. Elide's delete mark (the logo stroke) winds back, then strikes through it in one move, overshoots and settles. | (none: music and the strike) | Pen swish into a low thump on beat 1 of bar 2 |
-| P2 | 2 | The struck sentence shrinks into a line of type as an inline glyph: "Companies don't lie. They just **[mark]** stop saying it." | "Companies rarely lie in their annual reports. They just stop saying things." | Soft tick as the glyph docks |
-| P3 | 3–4 | "What if one AI read **every page** they filed?" Five real 10-K cover pages (FY2021–FY2025, from SEC EDGAR) orbit the sentence, then the delete stroke draws itself into the **Elide** wordmark. | "What if one AI read every page they ever filed?" | Swish per page, pop as the wordmark locks |
-| U1 | 5–6 | Cut to ink on the downbeat. The real ticker pill alone, big: "BA" types in, the cursor clicks the cobalt **Run the audit** button. | "Type a ticker." | Real key press per letter (music dips), click on the downbeat |
-| U2 | 7–8 | Five filing stacks (2.03 MB) pour into one point. The token count runs to **423,050**, then a **0% trimmed** chip lands beside it. | "Elide sends five complete 10-Ks to SubQ Savant. Four hundred thousand tokens. Nothing trimmed." | Whoosh in, thunk and pop as the count lands |
-| U3 | 9–10 | The real deleted-risk card, cropped big, no border: Boeing's customer-financing warning in Spectral, struck through. "Last printed FY2024. Gone in FY2025." | "Boeing dropped this warning in January." | Pen strike |
-| U4 | 11–12 | **Payoff.** 0.4 s of silence, then the ground floods cobalt and the footnote rises: "Still in the footnotes. Note 15: **$15,229M**." The number counts up. | "But the money is still in the footnotes. Fifteen billion dollars of it." | Silence, then a low hit (the biggest of the film) |
-| U5 | 13–14 | Two numbers side by side on cobalt: **$0.04** on Savant against **$1.10** on a dense model for the same tokens. A small "moved, not deleted" chip drifts past, to show Elide separates the two. | "The whole read cost four cents." | Tick on each number |
-| B1 | 15–16 | White. A loose wall of real results from five companies (BA, NVDA, TSLA, SMCI, META): headlines and struck quotes floating, no cards. Line: "15 of 15 deleted quotes verified against SEC filings." | "Fifteen of fifteen deleted warnings, checked against the SEC." | Soft pops staggered on the beat |
-| O1 | 17–19 | The delete stroke draws the Elide mark, then the wordmark, then **elide-sec.vercel.app** and "Built on SubQ Savant". Held for 2 bars. | "Elide. Read everything." | Swell on the stroke, thunk on the lock, music resolves |
+| # | Time | What you see (no frames; pieces float on the ground) | Voice |
+|---|---|---|---|
+| P1 | 0:00–0:04 | **Hook.** A Boeing risk-factor sentence fills the frame in Spectral. The delete mark (the Elide logo stroke) winds back, then strikes through it in one move. Pen swish into a low thump. | (music and the strike only) |
+| P2 | 0:04–0:10 | The struck sentence shrinks into a line of type as an inline glyph. | "Companies rarely lie in their annual reports. They just stop saying things." |
+| P3 | 0:10–0:15 | The struck sentence sinks down the page into a footnote table, where a dollar figure stays lit. This sets up the payoff. | "A warning vanishes from page one. The money behind it often doesn't." |
+| P4 | 0:15–0:20 | A search box over the latest 10-K, searching the deleted sentence: **0 results**. The delete stroke then writes **Elide**. | "Search the latest filing and you'll never find what was removed." |
+| U1 | 0:20–0:27 | Real app: the ticker pill alone, big. "BA" types in with real keys, and the cursor clicks **Run the audit** on the downbeat. | "So Elide reads all of them. Type any US ticker." |
+| U2 | 0:27–0:40 | Five real filings (FY2021–FY2025, SEC EDGAR) pour into one point. The count runs to **423,050 tokens**, then **0% trimmed** lands. | "Elide pulls the last five annual reports from the SEC, every page and every footnote, and gives them all to SubQ Savant in one call. Four hundred thousand tokens. Nothing trimmed. Nothing chunked." |
+| U3 | 0:40–0:48 | The real progress lines from the run drift up, with the real timer. Labelled "48 s run, shown faster". | "Savant reads it all at once, every year's risks against every footnote." |
+| U4 | 0:48–1:00 | Real result headline: "Boeing quietly dropped 3 risk warnings." Then the customer-financing card, cropped big: the quote in Spectral, struck through. "Last printed FY2024. Gone in FY2025." | "Boeing dropped three warnings. This one was printed every year through 2024, then gone in January." |
+| U5 | 1:00–1:14 | **Payoff.** 0.4 s of silence. The ground floods cobalt and the footnote rises from where P3 left it: Note 15, **$15,229M** in financing commitments, then **$11,904M** of it to customers below investment grade. | "But the exposure is still there, in the footnotes. Fifteen billion dollars in financing commitments, twelve billion of it to customers below investment grade." |
+| U6 | 1:14–1:24 | A warning that only moved gets the real **"Moved, not deleted"** label and slides aside. | "And when a warning only moved, Elide says so instead of crying wolf." |
+| U7 | 1:24–1:35 | The real receipt, two numbers: **$0.04** on Savant against **$1.10** on Claude Haiku 5.5 for the same tokens. Then a follow-up question answered from the same read. | "The whole read cost four cents. Follow-up questions reuse it, for almost nothing." |
+| T1 | 1:35–1:50 | **The turn.** The real fail-closed state: Savant blocked, "The audit stopped. Nothing was shown." Zero result cards. | "And if Savant can't finish, Elide shows you nothing rather than a guess." |
+| B1 | 1:50–2:02 | White. A loose wall of real results from BA, NVDA, TSLA, SMCI and META: headlines and struck quotes floating. The counts land: **15 of 15** deleted quotes found in earlier SEC filings; **0 of 15** findable in the latest filing alone. | "Across five companies: fifteen deleted warnings, every one confirmed in the SEC record. A search of the latest filing finds none of them." |
+| B2 | 2:02–2:12 | Two numbers: **25 filings, 2.3 million tokens, $0.16** on Savant, against **$4.82–$7.16** on dense models. | "All five audits together cost sixteen cents." |
+| O1 | 2:12–2:25 | The delete stroke draws the Elide mark, then the wordmark, then **elide-sec.vercel.app** and "Built on SubQ Savant". Held. | "Elide. Read everything. Try any ticker at elide-sec dot vercel dot app." |
 
-Every number above is from a real live run (`evidence/runs/BA-2026-12-13.json`) or the SEC baseline check (`evidence/baseline-verification.json`).
+Every number is from a real live run (`evidence/runs/*.json`) or the SEC check (`evidence/baseline-verification.json`).
 
-## Script (77 words, about 30 s of speech inside 43 s)
+## Script (about 230 words, about 1:40 of speech in 2:25, with room for music and silence)
 
 > Companies rarely lie in their annual reports. They just stop saying things.
-> What if one AI read every page they ever filed?
-> Type a ticker.
-> Elide sends five complete 10-Ks to SubQ Savant. Four hundred thousand tokens. Nothing trimmed.
-> Boeing dropped this warning in January.
-> But the money is still in the footnotes. Fifteen billion dollars of it.
-> The whole read cost four cents.
-> Fifteen of fifteen deleted warnings, checked against the SEC.
-> Elide. Read everything.
+> A warning vanishes from page one. The money behind it often doesn't.
+> Search the latest filing and you'll never find what was removed.
+> So Elide reads all of them. Type any US ticker.
+> Elide pulls the last five annual reports from the SEC, every page and every footnote, and gives them all to SubQ Savant in one call. Four hundred thousand tokens. Nothing trimmed. Nothing chunked.
+> Savant reads it all at once, every year's risks against every footnote.
+> Boeing dropped three warnings. This one was printed every year through 2024, then gone in January.
+> But the exposure is still there, in the footnotes. Fifteen billion dollars in financing commitments, twelve billion of it to customers below investment grade.
+> And when a warning only moved, Elide says so instead of crying wolf.
+> The whole read cost four cents. Follow-up questions reuse it, for almost nothing.
+> And if Savant can't finish, Elide shows you nothing rather than a guess.
+> Across five companies: fifteen deleted warnings, every one confirmed in the SEC record. A search of the latest filing finds none of them.
+> All five audits together cost sixteen cents.
+> Elide. Read everything. Try any ticker at elide-sec dot vercel dot app.
 
 ## Subtitles
 
-- **Timing:** from ElevenLabs. The voice is generated with `/with-timestamps`, or the final mix is run through ElevenLabs speech-to-text for word times and an SRT. That SRT is also uploaded to X as the caption track.
+- **Timing:** from ElevenLabs' word timestamps. The SRT is also uploaded to X as the caption track.
 - **Look: no box, pill or capsule.** Mona Sans 600, 44 px at 1080p, centred at 84% of frame height, 3–5 words per line, one line at a time.
 - **Active word:**
-  - On white: words not yet spoken are ink at 35%, spoken words are full ink, and the word being said turns cobalt.
-  - On ink or cobalt: the same, in white, with the active word fully white plus a 2 px cobalt-light underline.
-- Lines change on phrase breaks, never mid-phrase, and never overlap a moving element (safe zone checked per scene).
+  - On white: words not yet said are ink at 35%, said words are full ink, and the word being said turns cobalt.
+  - On ink or cobalt: the same in white, with the active word fully white plus a 2 px light-cobalt underline.
+- Lines change on phrase breaks and never overlap a moving element.
 
 ## Sound
 
-- **Music:** chosen first (see the decision below). Mixed to about −15 LUFS, peak −1.5 dBTP. Ducked about 45% under typing and under the voice.
-- **Effects:** a real recording for each visible cause. Key presses (varied takes), a mouse click, a pen strike, low thumps on three hero hits only (P1 strike, U4 payoff, O1 lock), and one real silence before U4.
+- **Music:** chosen first. About −15 LUFS, peak −1.5 dBTP, ducked about 45% under typing and the voice.
+- **Effects:** a real recording for each visible cause: key presses (varied takes), a click, the pen strike. Low thumps on three hero hits only (P1 strike, U5 payoff, O1 lock), with one real silence before U5.
+
+## X post
+
+The full 2:25 goes in the post; X Premium allows it. The first 20 s stand alone as the hook. The cold test (a fresh viewer, muted) runs on U4–U5 before the human sees the cut.
 
 ## Decisions needed from the human
 
 1. **Approve this structure and script** (gate below).
 2. **Music:**
-   - (a) Generate a 45 s track with ElevenLabs Music on your Creator plan: about 105 BPM, minimal, warm, light percussion, with a drop at bar 11. This uses plan credits, not money.
+   - (a) Generate a 2:30 track with ElevenLabs Music on your Creator plan (credits, not money).
    - (b) Send a track you like.
    - (c) I shortlist two or three royalty-free tracks for you to hear.
-3. **Voice:** your cloned voice ("My voice"), or a stock ElevenLabs narrator (I'll send 2–3 short samples).
+3. **Voice:** your cloned voice, or a stock ElevenLabs narrator (I'll send 2–3 short samples).
