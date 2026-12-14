@@ -1,5 +1,5 @@
 # state
-> 2026-12-14: film r3 in progress (a motion child). Asked for: a designed hook instead of a typeset page, the fix for the words falling out of the card at 0:12, a clean token odometer, no edge crops at 0:50, 1:05 and 1:32, crisp risk cards at 1:00, a composed "five companies" at 2:02. Output: `video/renders/elide-film-review-r3-{1080,720}.mp4`. Next: verify r3, send it to the human, then approval → YouTube → README → the `allow:` steps. Freeze is 2026-12-15T04:53Z.
+> 2026-12-14: review copy r3b is ready: `video/renders/elide-film-review-r3b-{1080,720}.mp4`. It has the designed FY2024/FY2025 hook, the Note 23 overlap fixed, a counter that only rises, framing fixes and "five companies" composed (commits fb4e639, fedefb3, e23640f, 3250108). Next: the human's notes on r3b or `approve`, then they upload to YouTube unlisted → README link → push, X post and form, each with `allow:`. Freeze is 2026-12-15T04:53Z.
 
 > progress is not written here. it's measured: `node scripts/status.mjs` (latest board in `evidence/status/latest.json`).
 
