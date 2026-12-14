@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- Committed, not deployed: the J4 saved-run backup plus the brand refresh (logo.svg, og.png share image, apple-touch-icon, OG/Twitter metadata, llms.txt). Waiting for the human's `allow: deploy elide saved-run backup and share metadata to production`, then `node scripts/status.mjs` J1 to J4. README is still a stub (freeze deliverable).
+- Live `a4802d6`, J1 to J4 all green at 04:42 WAT: saved-run backup, share image and metadata, and a stream fix so the J2 check no longer flakes. Next: the human checks the link preview and the saved-run label, then the freeze deliverables (README, film storyboard in docs/FILM.md for approval, JUDGES.md, launch post draft, organizer question sent by the human).
 
 ## later (parked: moves no journey step yet)
 
