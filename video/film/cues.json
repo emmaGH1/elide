@@ -10,12 +10,6 @@
  ],
  "hero": [
   {
-   "t": 2.47,
-   "name": "strike",
-   "beat": "s01",
-   "what": "the redaction bar slams across the risk sentence on 'dropped'"
-  },
-  {
    "t": 23.1,
    "name": "mark-lock",
    "beat": "s04",
@@ -50,23 +44,23 @@
   {
    "from": "s01",
    "to": "s02",
-   "start": 6.34,
-   "end": 6.34,
-   "move": "hard cut on the beat: paper to the dark airliner shot"
+   "start": 11.4,
+   "end": 11.45,
+   "move": "tab switch to FY2025 on 'Those' (identical browser frame)"
   },
   {
    "from": "s02",
    "to": "s03",
-   "start": 13.63,
-   "end": 13.63,
-   "move": "hard cut on the beat: crimson to paper, the letters of Note 23"
+   "start": 17.4,
+   "end": 17.45,
+   "move": "identical browser frame; the chrome then falls away (17.5)"
   },
   {
    "from": "s03",
    "to": "s04",
    "start": 22,
    "end": 22.8,
-   "move": "the torn-out paragraph's hole opens into clean cobalt; its line becomes the mark"
+   "move": "the split page's halves leave on 'so'; cobalt opens from the line, which becomes the mark"
   },
   {
    "from": "s04",
@@ -189,11 +183,6 @@
   }
  ],
  "whoosh": [
-  {
-   "t": 22,
-   "dur": 0.8,
-   "move": "the torn-out paragraph's hole opens into clean cobalt; its line becomes the mark"
-  },
   {
    "t": 24.8,
    "dur": 0.8,
@@ -347,196 +336,130 @@
  ],
  "fx": [
   {
-   "t": 0.04,
-   "name": "keys",
-   "gain": -16,
-   "what": "the card's tiny line types from frame 0"
-  },
-  {
-   "t": 1.14,
-   "name": "impact",
-   "gain": -7,
-   "what": "'January' slams onto the amber card"
-  },
-  {
-   "t": 1.883,
-   "name": "paper",
-   "gain": -14,
-   "what": "cut to paper"
-  },
-  {
-   "t": 2.53,
-   "name": "paper",
+   "t": 0,
+   "name": "key-run",
    "gain": -12,
-   "what": "the ink scribble chases the bar"
+   "what": "the find bar types 'Flight 1282' from frame 0"
   },
   {
-   "t": 3.02,
-   "name": "keys",
-   "gain": -15,
-   "what": "'Item 1A. Risk Factors' types"
+   "t": 2.16,
+   "name": "key-enter",
+   "gain": -20,
+   "what": "Ctrl+Tab to the FY2025 filing ('Boeing')"
   },
   {
-   "t": 3.68,
+   "t": 2.48,
+   "name": "key-enter",
+   "gain": -8,
+   "what": "enter: the find re-runs, 0/0 ('dropped')"
+  },
+  {
+   "t": 3.42,
    "name": "press",
-   "gain": -16,
-   "what": "selection brackets snap"
+   "gain": -24,
+   "what": "the FY2024 window rides in"
   },
   {
-   "t": 4,
-   "name": "paper",
-   "gain": -12,
-   "what": "red pen loop on 'factors'"
-  },
-  {
-   "t": 4.72,
-   "name": "keys",
-   "gain": -17,
-   "what": "the filing line types"
-  },
-  {
-   "t": 5.12,
-   "name": "paper",
-   "gain": -14,
-   "what": "'annual report' handwritten"
-  },
-  {
-   "t": 6.34,
-   "name": "whoosh-b",
-   "gain": -12,
-   "what": "hard cut to the dark airliner shot"
+   "t": 3.62,
+   "name": "press",
+   "gain": -26,
+   "what": "the FY2025 window settles"
   },
   {
    "t": 6.8,
-   "name": "keys",
+   "name": "paper-slap",
+   "gain": -9,
+   "what": "the airliner sticker slaps on ('lawsuits')"
+  },
+  {
+   "t": 11.36,
+   "name": "key-enter",
+   "gain": -20,
+   "what": "Ctrl+Tab back to FY2025 ('Those')"
+  },
+  {
+   "t": 11.46,
+   "name": "key-run",
+   "gain": -13,
+   "what": "the find bar types 'door plug'"
+  },
+  {
+   "t": 12.26,
+   "name": "tick",
+   "gain": -26,
+   "what": "find next: 2/9"
+  },
+  {
+   "t": 12.32,
+   "name": "tick",
+   "gain": -26,
+   "what": "find next: 3/9"
+  },
+  {
+   "t": 12.38,
+   "name": "tick",
+   "gain": -26,
+   "what": "find next: 4/9"
+  },
+  {
+   "t": 12.44,
+   "name": "tick",
+   "gain": -26,
+   "what": "find next: 5/9"
+  },
+  {
+   "t": 12.5,
+   "name": "tick",
+   "gain": -26,
+   "what": "find next: 6/9"
+  },
+  {
+   "t": 12.56,
+   "name": "tick",
+   "gain": -26,
+   "what": "find next: 7/9"
+  },
+  {
+   "t": 12.62,
+   "name": "tick",
+   "gain": -26,
+   "what": "find next: 8/9"
+  },
+  {
+   "t": 12.68,
+   "name": "tick",
+   "gain": -26,
+   "what": "find next: 9/9"
+  },
+  {
+   "t": 12.74,
+   "name": "tick",
    "gain": -16,
-   "what": "'lawsuits.' types"
-  },
-  {
-   "t": 8.08,
-   "name": "keys",
-   "gain": -18,
-   "what": "the flight line types"
-  },
-  {
-   "t": 9.6,
-   "name": "whoosh-a",
-   "gain": -6,
-   "what": "the cobalt flare sweeps in on the bed's drop"
-  },
-  {
-   "t": 10.24,
-   "name": "impact",
-   "gain": -12,
-   "what": "cut to the crimson card"
-  },
-  {
-   "t": 10.26,
-   "name": "keys",
-   "gain": -15,
-   "what": "the FY2024 sentence types"
-  },
-  {
-   "t": 11.378,
-   "name": "press",
-   "gain": -9,
-   "what": "staccato cut: Those."
-  },
-  {
-   "t": 11.657,
-   "name": "press",
-   "gain": -9,
-   "what": "staccato cut: lawsuits."
-  },
-  {
-   "t": 12.214,
-   "name": "press",
-   "gain": -9,
-   "what": "staccato cut: didn't"
-  },
-  {
-   "t": 12.49,
-   "name": "press",
-   "gain": -9,
-   "what": "staccato cut: go away."
-  },
-  {
-   "t": 12.76,
-   "name": "strike",
-   "gain": -10,
-   "what": "ink strike through 'go away.'"
-  },
-  {
-   "t": 13.63,
-   "name": "paper",
-   "gain": -12,
-   "what": "cut to paper; letters drift"
+   "what": "9/9 in Note 23 ('away')"
   },
   {
    "t": 14.9,
-   "name": "card-spin",
-   "gain": -12,
-   "what": "the letters assemble into Note 23"
+   "name": "marker",
+   "gain": -13,
+   "what": "the Note 23 sentence fills accent ('Note')"
   },
   {
-   "t": 15.14,
-   "name": "impact",
-   "gain": -10,
-   "what": "'23' lands"
+   "t": 14.6,
+   "name": "key-enter",
+   "gain": -22,
+   "what": "Esc: the find bar closes"
   },
   {
-   "t": 15.3,
-   "name": "keys",
-   "gain": -17,
-   "what": "the Note 23 sentence types"
-  },
-  {
-   "t": 16.08,
-   "name": "paper",
-   "gain": -11,
-   "what": "red pen loops Note 23"
-  },
-  {
-   "t": 17.04,
-   "name": "whoosh-b",
-   "gain": -8,
-   "what": "the brush stroke sweeps the frame"
-  },
-  {
-   "t": 17.6,
-   "name": "paper",
-   "gain": -14,
-   "what": "cut to the latest report"
-  },
-  {
-   "t": 17.84,
-   "name": "press",
-   "gain": -16,
-   "what": "brackets snap on the page"
-  },
-  {
-   "t": 18.5,
-   "name": "paper",
-   "gain": -14,
-   "what": "'latest' handwritten"
-  },
-  {
-   "t": 19.876,
-   "name": "press",
-   "gain": -10,
-   "what": "cut to 'never.'"
-  },
-  {
-   "t": 20.434,
-   "name": "press",
-   "gain": -12,
-   "what": "cut back to the page"
+   "t": 19.76,
+   "name": "tick",
+   "gain": -15,
+   "what": "the reading rule stops on the paragraph break ('never')"
   },
   {
    "t": 20.8,
-   "name": "paper",
-   "gain": -5,
-   "what": "the paragraph is torn out"
+   "name": "tear",
+   "gain": -14,
+   "what": "the page splits at the break ('taken out')"
   },
   {
    "t": 84.06,
@@ -571,16 +494,16 @@
  ],
  "stroke": [
   {
-   "t": 2.53,
-   "what": "ink scribble chases the redaction bar"
+   "t": 14.92,
+   "what": "the Note 23 sentence fills accent"
   },
   {
-   "t": 16.08,
-   "what": "red pen loops Note 23"
+   "t": 20.82,
+   "what": "the split's line runs the full frame"
   },
   {
    "t": 22.05,
-   "what": "the gap's line docks and draws the mark"
+   "what": "the split's line docks and draws the mark"
   },
   {
    "t": 26.15,
