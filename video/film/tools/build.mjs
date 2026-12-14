@@ -100,7 +100,7 @@ for (const s of ALL) out(`compositions/${s.id}.html`, scene(s));
 // dark grounds (white words) after the intro: the mark and input on cobalt (22–27), the count on cobalt (40–47.6),
 // the flood (82.3–84.3), the proof card and fail-closed on cobalt (106.6–121.6) and the cobalt outro (141.4 on).
 // Boundaries are when the new ground reaches the caption line (y ≈ 1000); a group that spans one switches colour there.
-const DARK = [[22.0, 27.9], [40.05, 47.9], [63.85, 70.0], [82.22, 84.6], [106.38, 121.8], [142.0, 152]];
+const DARK = [[22.0, 28.15], [40.05, 47.9], [63.85, 70.09], [82.22, 84.6], [106.38, 121.8], [142.0, 152]];
 const themeAt = (t) => (DARK.some(([x, y]) => t >= x && t < y) ? "d" : "l");
 // §5: where kinetic text on screen already says the same words, the caption hides (film seconds).
 const HIDE = [[8.0, 10.2], [22.0, 24.8], [36.9, 39.8], [39.9, 44.4], [44.5, 47.4], [89.5, 91.6], [102.5, 106.0], [120.0, 121.6], [123.2, 128.1], [128.2, 141.4], [143.0, 147.6]];
@@ -184,11 +184,11 @@ const captions = `<!doctype html>
       <style>${FONTS}
 #root { position: absolute; inset: 0; pointer-events: none; }
 [data-composition-id="captions"] .cg { position: absolute; left: 120px; right: 120px; top: ${CAP_TOP}px; height: 48px; margin: 0; text-align: center; white-space: nowrap; font-family: "Mona Sans", sans-serif; font-weight: 600; font-size: 40px; line-height: 48px; letter-spacing: -0.005em; opacity: 0; visibility: hidden; }
-[data-composition-id="captions"] .cg > span { opacity: 0; text-decoration-line: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; text-decoration-color: rgba(0,0,0,0); }
+[data-composition-id="captions"] .cg > span { opacity: 0; }
 [data-composition-id="captions"] .cg.l > span { color: ${C.navy}; text-shadow: 0 0 2px #fff, 0 1px 3px rgba(255,255,255,.9); }
 [data-composition-id="captions"] .cg.l > span.a { color: ${C.cobalt}; }
 [data-composition-id="captions"] .cg.d > span { color: #ffffff; text-shadow: 0 1px 2px rgba(10,26,92,.55); }
-[data-composition-id="captions"] .cg.d > span.a { text-decoration-color: ${C.accent}; }
+[data-composition-id="captions"] .cg.d > span.a { text-decoration-line: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; text-decoration-color: ${C.accent}; }
       </style>
       <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
 ${capHtml}      </div>

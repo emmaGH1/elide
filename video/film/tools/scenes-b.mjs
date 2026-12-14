@@ -436,7 +436,7 @@ $ .rc-b { margin-top: 24px; height: 66px; border-radius: 33px; background: ${C.c
 $ #s17-big { left: 116px; top: 196px; font-weight: 800; font-size: 225px; letter-spacing: -0.045em; line-height: 1; color: ${C.navy}; }
 $ #s17-sub { left: 124px; top: 452px; font-weight: 600; font-size: 39px; color: ${C.navy}; }
 $ #s17-cold { left: 124px; top: 548px; font-weight: 700; font-size: 45px; color: ${C.navy}; white-space: nowrap; }
-$ #s17-cold .e2 { display: inline-block; padding: 0 14px; border-radius: 10px; }`,
+$ #s17-cold .e2 { display: inline-block; padding: 0 12px; margin: 0 -3px; border-radius: 10px; }`,
     html: `
 <div id="s17-bg"></div>
 <div class="shot" id="s17-win"><div id="s17-paper">
