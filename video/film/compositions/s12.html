@@ -13,7 +13,7 @@
 @font-face { font-family: "Spectral"; src: url("assets/fonts/Spectral-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
 @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat-700-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
 
-#root { position: absolute; inset: 0; overflow: hidden; font-family: "Mona Sans", sans-serif; color: #0A1020; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Mona Sans", sans-serif; color: #0A1A5C; }
 [data-composition-id="s12"] .mv, [data-composition-id="s12"] .cam { position: absolute; inset: 0; }
 [data-composition-id="s12"] .abs { position: absolute; margin: 0; }
 [data-composition-id="s12"] .h { font-weight: 600; letter-spacing: -0.03em; line-height: 0.95; }
@@ -22,29 +22,24 @@
 [data-composition-id="s12"] .serif { font-family: "Spectral", serif; font-weight: 300; }
 [data-composition-id="s12"] .shot { position: absolute; overflow: hidden; }
 [data-composition-id="s12"] .shot img { position: absolute; display: block; left: 0; top: 0; }
-[data-composition-id="s12"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1020; }
+[data-composition-id="s12"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1A5C; }
 [data-composition-id="s12"] svg { overflow: visible; }
 
-[data-composition-id="s12"] #s12-mv { transform-origin: 140px 50px; }
-[data-composition-id="s12"] #s12-win { left: 140px; top: 50px; width: 1640px; height: 830px; border-radius: 18px; box-shadow: 0 30px 70px -40px rgba(10,16,32,.35); }
-[data-composition-id="s12"] #s12-img { width: 1640px; }
-[data-composition-id="s12"] .s12-u { position: absolute; height: 5px; background: #1E3CC8; transform-origin: 0 50%; }
+[data-composition-id="s12"] .rk { position: absolute; left: 0; top: 0; width: 1410px; height: 500px; background: #fff; border-radius: 24px; padding: 51px 60px 0; overflow: hidden; transform-origin: 0 0; box-shadow: 0 0 0 1.5px #C9D5FF, 0 40px 70px -40px rgba(10,26,92,.35); }
+[data-composition-id="s12"] .rk-ch { display: flex; gap: 15px; height: 46px; margin-bottom: 30px; overflow: hidden; }
+[data-composition-id="s12"] .chip { display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 999px; background: #1E3CC8; color: #fff; font-weight: 700; font-size: 23px; white-space: nowrap; transform-origin: 50% 50%; }
+[data-composition-id="s12"] .chip.acc { background: #FF6B1A; }
+[data-composition-id="s12"] .rk-t { margin: 0; font-weight: 700; font-size: 48px; line-height: 1.2; letter-spacing: -0.012em; color: #0A1A5C; }
+[data-composition-id="s12"] .rk-q { margin: 33px 0 0; border-left: 7px solid #FF6B1A; padding: 4px 0 4px 33px; font-family: "Spectral", serif; font-weight: 400; font-size: 33px; line-height: 1.5; color: #0A1A5C; }
+[data-composition-id="s12"] .strk { background-image: linear-gradient(#FF6B1A, #FF6B1A); background-repeat: no-repeat; background-position: 0 60%; background-size: 0% 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+[data-composition-id="s12"] #s12-mv { transform-origin: 255px 160px; }
+[data-composition-id="s12"] #s12-k { left: 255px; top: 160px; }
       </style>
       <div id="root" data-composition-id="s12" data-width="1920" data-height="1080">
         <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="s12-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="s12-mbg" stdDeviation="0 0"/></filter></svg>
         <div class="mv" id="s12-mv"><div class="cam" id="s12-cam">
 
-<div class="shot" id="s12-win">
-  <img id="s12-img" src="assets/ui/card-2.png" alt="Deleted risk card: concentration of the customer financing portfolio" />
-  <div class="s12-u" id="s12-u1" style="left:89.7px; top:128.1px; width:475.1px;"></div>
-  <div class="s12-u" id="s12-u2" style="left:576.6px; top:128.1px; width:432.4px;"></div>
-  <svg class="abs" style="left:0; top:0;" width="1640" height="830" viewBox="0 0 1640 830" fill="none">
-    <path class="s12-st" d="M139.3 491.1 H1421.6" stroke="#1E3CC8" stroke-width="6" stroke-linecap="round"/>
-    <path class="s12-st" d="M139.3 555.2 H1457.9" stroke="#1E3CC8" stroke-width="6" stroke-linecap="round"/>
-    <path class="s12-st" d="M139.3 619.3 H1396" stroke="#1E3CC8" stroke-width="6" stroke-linecap="round"/>
-    <path class="s12-st" d="M139.3 687.6 H298.4" stroke="#1E3CC8" stroke-width="6" stroke-linecap="round"/>
-  </svg>
-</div>
+<div class="rk" id="s12-k"><div class="rk-ch" id="s12-k-ch"><span class="chip" id="s12-k-c1">Last printed FY2024</span><span class="chip acc" id="s12-k-c2">Gone by FY2025</span></div><p class="rk-t">Concentration of the customer financing portfolio among certain customers and aircraft types</p><p class="rk-q" id="s12-k-q"><span class="strk">“A significant portion of our customer financing portfolio, which is comprised of financing receivables and operating lease equipment, is concentrated among certain customers and in distinct geographic regions.”</span></p></div>
         </div></div>
       </div>
       <script>
@@ -103,9 +98,10 @@ const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","
 pushIn("#s12-mv", "up");
 tl.fromTo("#s12-cam", { x: 0, y: 0, scale: 1 }, { x: -46, y: -36, scale: 1.04, duration: D - 2.4, ease: "sine.inOut" }, 0.8);
 tl.to("#s12-cam", { x: 0, y: 0, scale: 1, duration: 0.8, ease: "power2.inOut" }, D - 1.6);
-tl.fromTo("#s12-u1", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, at(55.8));
-tl.fromTo("#s12-u2", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, at(57.5));
-draw(".s12-st", 58.3, 0.3, "power2.inOut", 0.2);
+// "printed year after year": FY2024 pulses; "disappeared": gone by FY2025, and the quote is struck
+tl.to("#s12-k-c1", { keyframes: [ { scale: 1.1, duration: 0.12, ease: "power2.out" }, { scale: 1, duration: 0.35, ease: "power2.inOut" } ] }, at(55.8));
+tl.to("#s12-k-c2", { keyframes: [ { scale: 1.1, duration: 0.12, ease: "power2.out" }, { scale: 1, duration: 0.35, ease: "power2.inOut" } ] }, at(57.5));
+tl.to("#s12-k-q .strk", { backgroundSize: "100% 4px", duration: 0.9, ease: "power2.inOut" }, at(58.3));
 // at 59.8 beat 13 takes over with an identical copy of this card on top and pulls it back (FLIP)
 tl.set("#s12-mv", { opacity: 0 }, at(59.9));
           window.__timelines["s12"] = tl;

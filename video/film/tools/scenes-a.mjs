@@ -51,7 +51,7 @@ const fx = (x) => +(FR.x + x * FR.s).toFixed(1), fy = (y) => +(FR.y + y * FR.s).
 const BTN = { x: fx(660), y: fy(84), w: fs(296), h: fs(96) };
 const BTN_C = [+(BTN.x + BTN.w / 2).toFixed(1), +(BTN.y + BTN.h / 2).toFixed(1)];
 // 10-K covers: landing poses (s06), the stack (s06 end → s07 → s08)
-const CARD = { w: 270, h: 370 };
+const CARD = { w: 284, h: 370 };
 const land = (i) => ({ cx: 960 + (i - 2) * 300, cy: 552 + (i - 2) ** 2 * 8, rot: (i - 2) * 2.6 });
 const STACK_ROT = [-4, 3, -2, 1.5, 0];
 const stackPose = (i) => ({ cx: 960 - (4 - i) * 6, cy: 520 + (4 - i) * 6, rot: STACK_ROT[i] });
@@ -77,23 +77,19 @@ const LOCKUP = (p) => `
   </div>
 </div>`;
 
+// r5: a cover is FORM 10-K, the year and the accession number; the small "The Boeing Company / Annual report"
+// and the fiscal-year line are cut (nothing under 20 px, no grey).
 const COVER = (fy, acc, p, i) => `
 <div class="cover" id="${p}-c${i}" data-layout-allow-overlap>
-  <div class="cv-top mono"><span>FORM 10-K</span><span>SEC EDGAR</span></div>
-  <p class="cv-co">The Boeing Company</p>
-  <p class="cv-sub serif">Annual report</p>
+  <p class="cv-top">FORM 10-K</p>
   <p class="cv-fy">${fy}</p>
-  <p class="cv-end mono">Fiscal year ended Dec 31, ${fy.slice(2)}</p>
-  <p class="cv-acc mono" id="${p}-a${i}">${acc}</p>
+  <p class="cv-acc" id="${p}-a${i}">${acc}</p>
 </div>`;
 const COVER_CSS = `
-$ .cover { position: absolute; left: 0; top: 0; width: ${CARD.w}px; height: ${CARD.h}px; background: #fff; border-radius: 6px; box-shadow: 0 1px 0 rgba(10,16,32,.06), 0 18px 40px -24px rgba(10,16,32,.45); padding: 22px 24px; transform-origin: 50% 50%; }
-$ .cv-top { display: flex; justify-content: space-between; font-size: 13px; letter-spacing: .08em; color: ${C.muted}; padding-bottom: 10px; border-bottom: 1px solid ${C.line}; margin: 0; }
-$ .cv-co { margin: 22px 0 0; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; color: ${C.ink}; }
-$ .cv-sub { margin: 4px 0 0; font-style: italic; font-size: 22px; color: ${C.muted}; }
-$ .cv-fy { margin: 50px 0 0; font-weight: 600; font-size: 60px; letter-spacing: -0.04em; line-height: 1; color: ${C.cobalt}; }
-$ .cv-end { margin: 12px 0 0; font-size: 13px; color: ${C.muted}; }
-$ .cv-acc { position: absolute; left: 24px; bottom: 22px; margin: 0; font-size: 13px; color: ${C.ink}; padding-top: 10px; border-top: 1px solid ${C.line}; width: ${CARD.w - 48}px; min-height: 18px; }`;
+$ .cover { position: absolute; left: 0; top: 0; width: ${CARD.w}px; height: ${CARD.h}px; background: #fff; border-radius: 8px; box-shadow: 0 0 0 1px ${C.rule}, 0 18px 40px -24px rgba(10,26,92,.45); padding: 24px 18px; transform-origin: 50% 50%; }
+$ .cv-top { margin: 0; font-weight: 700; font-size: 22px; letter-spacing: .06em; color: ${C.navy}; padding-bottom: 14px; border-bottom: 2px solid ${C.rule}; }
+$ .cv-fy { margin: 84px 0 0; font-weight: 600; font-size: 72px; letter-spacing: -0.04em; line-height: 1; color: ${C.cobalt}; }
+$ .cv-acc { position: absolute; left: 18px; bottom: 22px; margin: 0; font-weight: 500; font-size: 20px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: ${C.navy}; padding-top: 12px; border-top: 2px solid ${C.rule}; width: ${CARD.w - 36}px; min-height: 26px; white-space: nowrap; }`;
 const coverSet = (p, i, pose) => `tl.set("#${p}-c${i}", { x: ${pose.cx - CARD.w / 2}, y: ${pose.cy - CARD.h / 2}, rotation: ${pose.rot}, scale: 1 }, 0);`;
 
 // 14 pages fanned behind the stack (s07): the items, then the notes
@@ -385,31 +381,33 @@ tl.to("#s04-g", { scale: ${LOCK_END.scale}, y: ${LOCK_END.y}, duration: 0.6, eas
 tl.set("#s04-g", { opacity: 0 }, at(25.42));`,
   },
 
-  // 05 · The real ticker input, cut whole from the 2× capture. "BA" types in with the capture's own glyphs,
+  // 05 · The ticker input (r5: re-set as HTML from the 2× capture's geometry, crisp at any zoom). The label is full white,
+  // the placeholder and the Topic row are cut, and the suggested tickers close up under the input. "BA" types in,
   // a white stroke sweeps the suggested tickers, the cursor presses Run the audit, and a disc grows from it.
   {
     id: "s05",
     css: `
-$ #s05-frag { position: absolute; left: ${FR.x}px; top: ${FR.y}px; width: ${fs(984)}px; height: ${fs(412)}px; }
-$ #s05-frag img, $ .s05-cut img { position: absolute; left: 0; top: 0; width: ${fs(984)}px; display: block; }
-$ .s05-cut { position: absolute; overflow: hidden; }
-$ #s05-white { left: ${fx(58)}px; top: ${fy(108)}px; width: ${fs(140)}px; height: ${fs(46)}px; background: #fff; }
-$ #s05-caret { left: 0; top: ${fy(113)}px; width: 3px; height: ${fs(38)}px; background: ${C.ink}; }
-$ #s05-bwhite { left: ${BTN.x}px; top: ${BTN.y}px; width: ${BTN.w}px; height: ${BTN.h}px; border-radius: ${BTN.h / 2}px; background: #fff; }
-$ #s05-btn { left: ${BTN.x}px; top: ${BTN.y}px; width: ${BTN.w}px; height: ${BTN.h}px; border-radius: ${BTN.h / 2}px; transform-origin: 50% 50%; }
+$ #s05-frag { position: absolute; left: ${FR.x}px; top: ${FR.y}px; width: ${fs(984)}px; height: ${fs(312)}px; }
+$ #s05-lab { left: ${fs(22)}px; top: ${fs(14)}px; font-weight: 500; font-size: 30px; color: #fff; }
+$ #s05-pill { left: ${fs(16)}px; top: ${fs(66)}px; width: ${fs(956)}px; height: ${fs(134)}px; border-radius: ${fs(67)}px; background: #fff; border: 7px solid ${C.rule}; }
+$ #s05-in { left: ${fs(58)}px; top: ${fs(106)}px; height: ${fs(52)}px; display: flex; align-items: center; font-weight: 500; font-size: 50px; letter-spacing: .02em; color: ${C.navy}; }
+$ #s05-in span { display: none; }
+$ #s05-caret { display: inline-block; width: 3px; height: ${fs(40)}px; margin-left: 4px; background: ${C.navy}; }
+$ #s05-btn { left: ${fs(660)}px; top: ${fs(84)}px; width: ${fs(296)}px; height: ${fs(96)}px; border-radius: ${fs(48)}px; background: ${C.cobalt}; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 34px; transform-origin: 50% 50%; }
+$ #s05-try { left: ${fs(22)}px; top: ${fs(250)}px; display: flex; align-items: baseline; gap: ${fs(24)}px; font-weight: 500; font-size: 34px; color: #fff; white-space: nowrap; }
+$ #s05-try b { font-weight: 600; padding-bottom: 4px; border-bottom: 2px solid #fff; }
 $ #s05-disc { left: ${BTN_C[0] - 1500}px; top: ${BTN_C[1] - 1500}px; width: 3000px; height: 3000px; border-radius: 50%; background: ${C.surface}; }`,
     html: `
 ${LOCKUP("s05")}
-<div id="s05-frag"><img src="assets/ui/frag-empty.png" alt="Elide's ticker input, focused, with the placeholder NVDA" /></div>
-<div class="abs" id="s05-white"></div>
-<div class="s05-cut" id="s05-b" style="left:${fx(60)}px; top:${fy(110)}px; width:${fs(30)}px; height:${fs(44)}px;"><img src="assets/ui/frag-ba.png" style="left:${-fs(60)}px; top:${-fs(110)}px;" alt="" /></div>
-<div class="s05-cut" id="s05-a" style="left:${fx(90)}px; top:${fy(110)}px; width:${fs(32)}px; height:${fs(44)}px;"><img src="assets/ui/frag-ba.png" style="left:${-fs(90)}px; top:${-fs(110)}px;" alt="" /></div>
-<div class="s05-cut" id="s05-u" style="left:${fx(100)}px; top:${fy(380)}px; width:${fs(56)}px; height:${fs(16)}px;"><img src="assets/ui/frag-ba.png" style="left:${-fs(100)}px; top:${-fs(380)}px;" alt="" /></div>
-<div class="abs" id="s05-caret"></div>
-<div class="abs" id="s05-bwhite"></div>
-<div class="s05-cut" id="s05-btn"><img src="assets/ui/frag-empty.png" style="left:${-fs(660)}px; top:${-fs(84)}px;" alt="" /></div>
+<div id="s05-frag">
+  <p class="abs" id="s05-lab">US stock ticker</p>
+  <div class="abs" id="s05-pill"></div>
+  <p class="abs" id="s05-in"><span id="s05-b">B</span><span id="s05-a">A</span><i id="s05-caret"></i></p>
+  <div class="abs" id="s05-btn">Run the audit</div>
+  <p class="abs" id="s05-try">Or try <b>BA</b> <b>NVDA</b> <b>TSLA</b> <b>SMCI</b> <b>META</b></p>
+</div>
 <svg class="abs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
-  <path id="s05-sweep" d="M${fx(104)} ${fy(401)} H${fx(552)}" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path id="s05-sweep" d="M${fx(104)} ${fy(301)} H${fx(552)}" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
 </svg>
 ${CURSOR("s05-cursor", BTN_C[0], BTN_C[1], 46)}
 <div class="abs" id="s05-disc"></div>`,
@@ -417,19 +415,14 @@ ${CURSOR("s05-cursor", BTN_C[0], BTN_C[1], 46)}
 // the lockup arrives from beat 04 in its header pose
 tl.set("#s05-lock", { transformOrigin: "960px 505px", scale: ${LOCK_END.scale}, y: ${LOCK_END.y}, opacity: 0 }, 0);
 tl.set("#s05-lock", { opacity: 1 }, at(25.42));
-// the fragment rises in whole, revealed from its top edge
+// the input rises in whole, revealed from its top edge
 tl.fromTo("#s05-frag", { y: 70, clipPath: "inset(0px 0px 100% 0px)" }, { y: 0, clipPath: "inset(0px 0px 0% 0px)", duration: 0.65, ease: "power3.out" }, at(24.95));
 tl.fromTo("#s05-cam", { scale: 1.0, transformOrigin: "960px 540px" }, { scale: 1.025, duration: at(27.4) - at(25.45), ease: "sine.inOut" }, at(25.45));
-// typing: B on "type", A after it, in the capture's own glyphs; the caret leads
-const caretX = [${fx(64)}, ${fx(89)}, ${fx(121)}];
-tl.set(["#s05-white", "#s05-b", "#s05-a", "#s05-u", "#s05-btn"], { opacity: 0 }, 0);
-tl.set("#s05-btn", { opacity: 1 }, at(27.3));
-tl.set("#s05-caret", { x: caretX[0], opacity: 0 }, 0);
-tl.set("#s05-caret", { opacity: 1 }, at(25.35));
-tl.set(["#s05-white", "#s05-b"], { opacity: 1 }, at(25.3));
-tl.set("#s05-caret", { x: caretX[1] }, at(25.3));
-tl.set(["#s05-a", "#s05-u"], { opacity: 1 }, at(25.5));
-tl.set("#s05-caret", { x: caretX[2] }, at(25.5));
+// typing: B on "type", A after it; the caret leads
+tl.set("#s05-caret", { opacity: 0 }, 0);
+tl.set("#s05-caret", { opacity: 1 }, at(25.3));
+tl.set("#s05-b", { display: "inline" }, at(25.3));
+tl.set("#s05-a", { display: "inline" }, at(25.5));
 blink("#s05-caret", 25.9, 27.4, 0.45);
 // "any US ticker": a white stroke runs under the suggested tickers and on out
 const sw = $("#s05-sweep"); prep(sw);
@@ -440,10 +433,8 @@ tl.to(sw, { strokeDashoffset: -1.001, duration: 0.4, ease: "power2.in" }, at(26.
 // the cursor finds Run the audit and presses it on "Elide"
 tl.fromTo("#s05-cursor", { x: 260, y: 330, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.85, ease: "power2.out" }, at(26.45));
 tl.to("#s05-cursor", { keyframes: [ { scale: 0.86, duration: 0.08, ease: "power2.in" }, { scale: 1, duration: 0.3, ease: "power2.out" } ], transformOrigin: "0 0" }, at(27.38));
-tl.set("#s05-bwhite", { opacity: 0 }, 0);
-tl.set("#s05-bwhite", { opacity: 1 }, at(27.38));
 tl.to("#s05-btn", { keyframes: [ { scaleX: 0.95, scaleY: 0.88, duration: 0.08, ease: "power2.in" }, { scaleX: 1, scaleY: 1, duration: 0.5, ease: "elastic.out(1,0.5)" } ] }, at(27.38));
-// a disc of the paper ground grows out of the button and becomes the next scene's floor
+// a disc of the sky ground grows out of the button and becomes the next scene's floor
 tl.fromTo("#s05-disc", { scale: 0.012 }, { scale: 1, duration: 0.8, ease: "power2.in" }, at(27.48));
 tl.set("#s05-disc", { opacity: 0 }, 0);
 tl.set("#s05-disc", { opacity: 1 }, at(27.48));`,
@@ -455,10 +446,11 @@ tl.set("#s05-disc", { opacity: 1 }, at(27.48));`,
     id: "s06",
     css: `
 ${COVER_CSS}
-$ #s06-src { left: 0; right: 0; top: 132px; text-align: center; font-size: 22px; letter-spacing: .08em; color: ${C.muted}; }
+$ #s06-src { left: 0; right: 0; top: 118px; text-align: center; margin: 0; }
+$ #s06-src span { display: inline-block; padding: 9px 22px; border-radius: 999px; background: ${C.cobalt}; color: #fff; font-weight: 600; font-size: 24px; letter-spacing: .05em; }
 $ #s06-node { left: 950px; top: 195px; width: 20px; height: 20px; border-radius: 50%; background: ${C.cobalt}; }`,
     html: `
-<p class="abs mono" id="s06-src">SEC EDGAR · THE BOEING CO. · CIK 12927</p>
+<p class="abs" id="s06-src"><span>SEC EDGAR · THE BOEING CO. · CIK 12927</span></p>
 <svg class="abs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
 ${CHRONO.map((_, i) => { const p = land(i); return `  <path class="s06-br" d="M960 205 C960 290 ${p.cx} 250 ${p.cx} ${p.cy - CARD.h / 2 + 8}" stroke="${C.cobalt}" stroke-opacity=".35" stroke-width="2"/>`; }).join("\n")}
 </svg>
@@ -476,7 +468,6 @@ tl.to("#s06-c${i}", { y: ${p.cy - CARD.h / 2}, duration: 0.6, ease: "power2.inOu
 tl.fromTo("#s06-cam", { scale: 1, transformOrigin: "960px 540px" }, { scale: 1.025, duration: at(33.1) - at(28.0), ease: "sine.inOut" }, at(28.0));
 // "straight from the SEC": the accession numbers stamp in
 ${CHRONO.map(([, acc], i) => `typeText($("#s06-a${i}"), "${acc}", ${(31.96 + i * 0.07).toFixed(2)}, 0.45);`).join("\n")}
-tl.to("#s06-src", { color: "${C.ink}", duration: 0.3 }, at(31.96));
 tl.to("#s06-node", { keyframes: [ { scale: 1.7, duration: 0.12, ease: "power2.out" }, { scale: 1, duration: 0.4, ease: "power2.out" } ] }, at(31.96));
 // "every": into one stack
 tl.to(["#s06-src", "#s06-node", ".s06-br"], { opacity: 0, duration: 0.3, ease: "power1.in" }, at(33.1));
@@ -491,10 +482,12 @@ tl.set(".cover", { opacity: 0 }, at(33.65));`,
     css: `
 ${COVER_CSS}
 $ .fp { position: absolute; left: ${960 - CARD.w / 2}px; top: ${520 - CARD.h / 2}px; width: ${CARD.w}px; height: ${CARD.h}px; background: #fff; border-radius: 6px; box-shadow: 0 1px 0 rgba(10,16,32,.06), 0 14px 30px -22px rgba(10,16,32,.5); transform-origin: 50% 100%; padding: 18px 22px; overflow: hidden; }
-$ .fp-tab { position: absolute; left: 10px; top: 14px; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-family: "IBM Plex Mono", monospace; font-size: 18px; letter-spacing: .04em; color: ${C.ink}; padding: 7px 3px; background-image: linear-gradient(${C.amber}, ${C.amber}); background-repeat: no-repeat; background-position: 50% 100%; background-size: 100% 0%; white-space: nowrap; }
-$ .fp-t { margin: 0 0 0 30px; font-family: "Spectral", serif; font-weight: 300; font-size: 8.5px; line-height: 12px; color: rgba(10,16,32,.42); text-align: justify; }`,
+$ .fp-tab { position: absolute; left: 10px; top: 14px; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 600; font-size: 22px; letter-spacing: .01em; color: ${C.navy}; padding: 8px 4px; background-image: linear-gradient(${C.amber}, ${C.amber}); background-repeat: no-repeat; background-position: 50% 100%; background-size: 100% 0%; white-space: nowrap; }
+$ .fp { box-shadow: 0 0 0 1px ${C.rule}, 0 14px 30px -22px rgba(10,26,92,.5); }
+$ .fp-t { margin: 8px 0 0 40px; }
+$ .fp-t i { display: block; height: 7px; margin: 0 0 13px; border-radius: 4px; background: ${C.rule}; }`,
     html: `
-${FAN.map((lab, k) => `<div class="fp" id="s07-p${k}" data-layout-allow-overlap><p class="fp-tab${k > 7 ? " s07-note" : ""}">${lab}</p><p class="fp-t">${(k > 7 ? NOTE : RISK).slice(k * 160, k * 160 + 1100)}</p></div>`).join("\n")}
+${FAN.map((lab, k) => `<div class="fp" id="s07-p${k}" data-layout-allow-overlap>${k > 7 ? `<p class="fp-tab s07-note">${lab}</p>` : ""}<div class="fp-t">${Array.from({ length: 16 }, (_, j) => `<i style="width:${j % 6 === 5 ? 54 + ((k * 7 + j) % 4) * 6 : 100}%"></i>`).join("")}</div></div>`).join("\n")}
 ${CHRONO.map(([fy, acc], i) => COVER(fy, acc, "s07", i)).join("")}`,
     js: `
 ${CHRONO.map((_, i) => coverSet("s07", i, stackPose(i))).join("\n")}
@@ -506,7 +499,6 @@ ${FAN.map((_, k) => `tl.to("#s07-p${k}", { rotation: ${fanAngle(k).toFixed(2)}, 
 tl.fromTo("#s07-cam", { scale: 1, transformOrigin: "960px 600px" }, { scale: 1.03, duration: at(35.85) - at(33.76), ease: "sine.inOut" }, at(33.76));
 // "footnote": the notes' tabs turn amber
 tl.to(".s07-note", { backgroundSize: "100% 100%", duration: 0.3, ease: "power2.out", stagger: 0.06 }, at(34.84));
-tl.to(".s07-note", { color: "${C.ink}", duration: 0.2 }, at(34.84));
 // "and hands": it closes
 ${FAN.map((_, k) => `tl.to("#s07-p${k}", { rotation: 0, duration: 0.42, ease: "power3.inOut" }, at(${(35.85 + (k < 7 ? k : 13 - k) * 0.012).toFixed(3)}));`).join("\n")}
 tl.to("#s07-cam", { scale: 1, duration: 0.42, ease: "power3.inOut" }, at(35.85));
@@ -523,12 +515,12 @@ $ #s08-disc { left: 720px; top: 240px; width: 480px; height: 480px; border-radiu
 $ #s08-in { position: absolute; left: 720px; top: 240px; width: 480px; height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
 $ #s08-nm { margin: 0; font-weight: 600; font-size: 60px; letter-spacing: -0.03em; color: #fff; overflow: hidden; }
 $ #s08-nm span, $ #s08-call span { display: inline-block; }
-$ #s08-model { margin: 0; font-size: 22px; letter-spacing: .04em; color: ${C.pale}; }
+$ #s08-model { margin: 0; font-weight: 500; font-size: 26px; letter-spacing: .02em; color: #fff; }
 $ #s08-call { left: 0; right: 0; top: 752px; text-align: center; font-weight: 600; font-size: 76px; letter-spacing: -0.03em; color: ${C.ink}; overflow: hidden; line-height: 1.1; }`,
     html: `
 <p class="abs h" id="s08-call"><span>1 call</span></p>
 <div class="abs" id="s08-disc"></div>
-<div id="s08-in"><p id="s08-nm"><span>SubQ Savant</span></p><p class="mono" id="s08-model">subq-savant-1.4</p></div>
+<div id="s08-in"><p id="s08-nm"><span>SubQ Savant</span></p><p id="s08-model">subq-savant-1.4</p></div>
 ${CHRONO.map(([fy, acc], i) => COVER(fy, acc, "s08", i)).join("")}`,
     js: `
 ${CHRONO.map((_, i) => coverSet("s08", i, stackPose(i))).join("\n")}
@@ -553,7 +545,7 @@ tl.to("#s08-disc", { scale: 5.2, duration: 0.85, ease: "power3.in" }, at(39.3));
     id: "s09",
     async: true,
     css: `
-$ #s09-lab { left: 0; right: 0; top: 318px; text-align: center; font-size: 24px; letter-spacing: .08em; color: ${C.pale}; }
+$ #s09-lab { left: 0; right: 0; top: 312px; text-align: center; font-weight: 600; font-size: 28px; letter-spacing: .06em; color: #fff; }
 $ #s09-tok { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 $ #s09-num { position: absolute; top: 320px; height: 400px; font-weight: 600; font-size: 240px; line-height: 400px; letter-spacing: 0; color: #fff; font-variant-numeric: tabular-nums; }
 $ .col { position: absolute; top: 0; height: 400px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 23%, #000 27%, #000 73%, transparent 77%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, transparent 23%, #000 27%, #000 73%, transparent 77%, transparent 100%); }
@@ -561,7 +553,7 @@ $ .strip { position: absolute; left: 0; top: 0; }
 $ .strip span { display: block; height: 400px; }
 $ #s09-comma { position: absolute; top: 0; }
 $ #s09-meas { position: absolute; left: 0; top: -400px; font-weight: 600; font-size: 240px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-$ #s09-unit { left: 0; right: 0; top: 664px; text-align: center; font-weight: 500; font-size: 58px; letter-spacing: -0.02em; color: #fff; overflow: hidden; line-height: 1.15; }
+$ #s09-unit { left: 0; right: 0; top: 650px; text-align: center; font-weight: 500; font-size: 72px; letter-spacing: -0.02em; color: #fff; overflow: hidden; line-height: 1.15; }
 $ #s09-unit span, $ .kw span { display: inline-block; }
 $ .kl { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 34px; font-weight: 600; font-size: 128px; letter-spacing: -0.035em; line-height: 1.1; color: #fff; white-space: nowrap; }
 $ #s09-l1 { top: 420px; }
@@ -571,7 +563,7 @@ $ #s09-trim, $ #s09-chunk, $ #s09-chunk span { display: inline-block; }
 $ .cm { left: 0; }
 $ .cm { position: absolute; top: 8px; width: 2px; height: 140px; background: rgba(255,255,255,.85); }`,
     html: `
-<p class="abs mono" id="s09-lab">BOEING · FY2021–FY2025 · 5 COMPLETE 10-Ks</p>
+<p class="abs" id="s09-lab">BOEING · FY2021–FY2025 · 5 COMPLETE 10-Ks</p>
 <div id="s09-tok" data-layout-allow-overlap>
   <div id="s09-num" data-layout-allow-overlap>
 ${[0, 1, 2, 3, 4, 5].map((c) => `    <div class="col" id="s09-c${c}"><div class="strip">${Array.from({ length: 30 }, (_, n) => `<span>${n % 10}</span>`).join("")}</div></div>`).join("\n")}
@@ -606,7 +598,7 @@ tl.fromTo("#s09-num", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.5, 
 // (seek-safe); "4" locks on "four" (41.08), "42" on "twenty-three" (41.96), 423,050 on "thousand" (42.84).
 const COLS = [[0, 41.08], [1, 41.96], [2, 42.36], [3, 42.84], [4, 42.84], [5, 42.84]];
 const cnt = { v: 0 };
-const show = () => { const d = String(Math.round(cnt.v)).padStart(6, "0"); let lead = true; for (let c = 0; c < 6; c++) { lead = lead && d[c] === "0" && c < 5; $("#s09-c" + c + " .strip").style.transform = "translateY(" + (-(+d[c]) * 400) + "px)"; $("#s09-c" + c).style.opacity = lead ? 0.28 : 1; } };
+const show = () => { const d = String(Math.round(cnt.v)).padStart(6, "0"); let lead = true; for (let c = 0; c < 6; c++) { lead = lead && d[c] === "0" && c < 5; $("#s09-c" + c + " .strip").style.transform = "translateY(" + (-(+d[c]) * 400) + "px)"; $("#s09-c" + c).style.opacity = lead ? 0 : 1; } };
 tl.set(cnt, { v: 0, onUpdate: show, onComplete: show }, 0);
 tl.to(cnt, { v: 400000, duration: at(41.08) - at(40.4), ease: "power2.in", onUpdate: show }, at(40.4));
 tl.to(cnt, { v: 420000, duration: at(41.96) - at(41.08), ease: "power1.inOut", onUpdate: show }, at(41.08));
@@ -619,7 +611,7 @@ tl.fromTo("#s09-cam", { scale: 1, transformOrigin: "960px 520px" }, { scale: 1.0
 // the count steps up and back to make room
 tl.to("#s09-lab", { opacity: 0, duration: 0.3 }, at(44.2));
 tl.to("#s09-cam", { scale: 1, duration: 0.5, ease: "power3.inOut" }, at(44.2));
-tl.to("#s09-tok", { scale: 0.36, y: -300, transformOrigin: "960px 560px", duration: 0.55, ease: "power3.inOut" }, at(44.2));
+tl.to("#s09-tok", { scale: 0.45, y: -300, transformOrigin: "960px 560px", duration: 0.55, ease: "power3.inOut" }, at(44.2));
 // "Nothing trimmed."
 tl.fromTo("#s09-n1", { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: "power3.out" }, at(44.62));
 const tw = Q("#s09-trim").offsetWidth;

@@ -13,7 +13,7 @@
 @font-face { font-family: "Spectral"; src: url("assets/fonts/Spectral-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
 @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat-700-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
 
-#root { position: absolute; inset: 0; overflow: hidden; font-family: "Mona Sans", sans-serif; color: #0A1020; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Mona Sans", sans-serif; color: #0A1A5C; }
 [data-composition-id="s18"] .mv, [data-composition-id="s18"] .cam { position: absolute; inset: 0; }
 [data-composition-id="s18"] .abs { position: absolute; margin: 0; }
 [data-composition-id="s18"] .h { font-weight: 600; letter-spacing: -0.03em; line-height: 0.95; }
@@ -22,21 +22,20 @@
 [data-composition-id="s18"] .serif { font-family: "Spectral", serif; font-weight: 300; }
 [data-composition-id="s18"] .shot { position: absolute; overflow: hidden; }
 [data-composition-id="s18"] .shot img { position: absolute; display: block; left: 0; top: 0; }
-[data-composition-id="s18"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1020; }
+[data-composition-id="s18"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1A5C; }
 [data-composition-id="s18"] svg { overflow: visible; }
 
 [data-composition-id="s18"] #s18-stage { position: absolute; inset: 0; perspective: 1800px; }
-[data-composition-id="s18"] #s18-card { position: absolute; left: 410px; top: 160px; width: 1100px; height: 619px; border-radius: 14px; overflow: hidden; box-shadow: 0 60px 120px -40px rgba(0,0,0,.75); }
-[data-composition-id="s18"] #s18-card img { display: block; width: 1100px; height: 619px; }
+[data-composition-id="s18"] #s18-card { position: absolute; left: 360px; top: 150px; width: 1200px; height: 675px; border-radius: 14px; overflow: hidden; box-shadow: 0 60px 120px -40px rgba(4,10,48,.75); }
+[data-composition-id="s18"] #s18-card img { display: block; width: 1200px; height: 675px; }
 [data-composition-id="s18"] #s18-glint { position: absolute; left: -600px; top: -100px; width: 300px; height: 900px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.22), rgba(255,255,255,0)); transform: rotate(18deg); }
-[data-composition-id="s18"] #s18-lab { left: 150px; top: 830px; font-size: 28px; color: #8FA3F5; }
+
       </style>
       <div id="root" data-composition-id="s18" data-width="1920" data-height="1080">
         <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="s18-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="s18-mbg" stdDeviation="0 0"/></filter></svg>
         <div class="mv" id="s18-mv"><div class="cam" id="s18-cam">
 
 <div id="s18-stage"><div id="s18-card"><img src="assets/ui/proof-card.png" alt="Elide proof card PNG from the live run" /><div id="s18-glint"></div></div></div>
-<p class="abs mono" id="s18-lab">Download proof card · 1200 × 675 PNG</p>
         </div></div>
       </div>
       <script>
@@ -97,8 +96,6 @@ tl.fromTo("#s18-card", { rotationX: 40, rotationY: -30, rotationZ: -4 }, { rotat
 tl.to("#s18-card", { rotationX: 4, rotationY: -8, rotationZ: 0, x: 40, duration: 2.6, ease: "sine.inOut" }, 1.2);
 tl.to("#s18-card", { rotationX: 0, rotationY: 0, rotationZ: 0, x: 0, duration: 0.75, ease: "power2.inOut" }, at(109.95));
 tl.fromTo("#s18-glint", { x: 0 }, { x: 1900, duration: 1.1, ease: "power2.inOut" }, at(108.2));
-POP("#s18-lab", 107.4);
-tl.to("#s18-lab", { opacity: 0, duration: 0.3 }, at(110.5));
 // flip: edge-on at 111.2, where beat 19's screen picks up the turn
 tl.to("#s18-card", { rotationY: 90, duration: 0.4, ease: "power2.in" }, at(110.8));
 tl.set("#s18-card", { opacity: 0 }, at(111.2));

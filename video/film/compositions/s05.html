@@ -13,7 +13,7 @@
 @font-face { font-family: "Spectral"; src: url("assets/fonts/Spectral-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
 @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat-700-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
 
-#root { position: absolute; inset: 0; overflow: hidden; font-family: "Mona Sans", sans-serif; color: #0A1020; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Mona Sans", sans-serif; color: #0A1A5C; }
 [data-composition-id="s05"] .mv, [data-composition-id="s05"] .cam { position: absolute; inset: 0; }
 [data-composition-id="s05"] .abs { position: absolute; margin: 0; }
 [data-composition-id="s05"] .h { font-weight: 600; letter-spacing: -0.03em; line-height: 0.95; }
@@ -22,17 +22,19 @@
 [data-composition-id="s05"] .serif { font-family: "Spectral", serif; font-weight: 300; }
 [data-composition-id="s05"] .shot { position: absolute; overflow: hidden; }
 [data-composition-id="s05"] .shot img { position: absolute; display: block; left: 0; top: 0; }
-[data-composition-id="s05"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1020; }
+[data-composition-id="s05"] .pill { position: absolute; display: flex; align-items: center; border-radius: 999px; background: #fff; color: #0A1A5C; }
 [data-composition-id="s05"] svg { overflow: visible; }
 
-[data-composition-id="s05"] #s05-frag { position: absolute; left: 360px; top: 300px; width: 1200px; height: 502.4px; }
-[data-composition-id="s05"] #s05-frag img, [data-composition-id="s05"] .s05-cut img { position: absolute; left: 0; top: 0; width: 1200px; display: block; }
-[data-composition-id="s05"] .s05-cut { position: absolute; overflow: hidden; }
-[data-composition-id="s05"] #s05-white { left: 430.7px; top: 431.7px; width: 170.7px; height: 56.1px; background: #fff; }
-[data-composition-id="s05"] #s05-caret { left: 0; top: 437.8px; width: 3px; height: 46.3px; background: #0A1020; }
-[data-composition-id="s05"] #s05-bwhite { left: 1164.9px; top: 402.4px; width: 361px; height: 117.1px; border-radius: 58.55px; background: #fff; }
-[data-composition-id="s05"] #s05-btn { left: 1164.9px; top: 402.4px; width: 361px; height: 117.1px; border-radius: 58.55px; transform-origin: 50% 50%; }
-[data-composition-id="s05"] #s05-disc { left: -154.5999999999999px; top: -1039.1px; width: 3000px; height: 3000px; border-radius: 50%; background: #ECEFF6; }
+[data-composition-id="s05"] #s05-frag { position: absolute; left: 360px; top: 300px; width: 1200px; height: 380.5px; }
+[data-composition-id="s05"] #s05-lab { left: 26.8px; top: 17.1px; font-weight: 500; font-size: 30px; color: #fff; }
+[data-composition-id="s05"] #s05-pill { left: 19.5px; top: 80.5px; width: 1165.9px; height: 163.4px; border-radius: 81.7px; background: #fff; border: 7px solid #C9D5FF; }
+[data-composition-id="s05"] #s05-in { left: 70.7px; top: 129.3px; height: 63.4px; display: flex; align-items: center; font-weight: 500; font-size: 50px; letter-spacing: .02em; color: #0A1A5C; }
+[data-composition-id="s05"] #s05-in span { display: none; }
+[data-composition-id="s05"] #s05-caret { display: inline-block; width: 3px; height: 48.8px; margin-left: 4px; background: #0A1A5C; }
+[data-composition-id="s05"] #s05-btn { left: 804.9px; top: 102.4px; width: 361px; height: 117.1px; border-radius: 58.5px; background: #1E3CC8; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 34px; transform-origin: 50% 50%; }
+[data-composition-id="s05"] #s05-try { left: 26.8px; top: 304.9px; display: flex; align-items: baseline; gap: 29.3px; font-weight: 500; font-size: 34px; color: #fff; white-space: nowrap; }
+[data-composition-id="s05"] #s05-try b { font-weight: 600; padding-bottom: 4px; border-bottom: 2px solid #fff; }
+[data-composition-id="s05"] #s05-disc { left: -154.5999999999999px; top: -1039.1px; width: 3000px; height: 3000px; border-radius: 50%; background: #EEF3FF; }
       </style>
       <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
         <svg width="0" height="0" style="position:absolute; left:0; top:0;" aria-hidden="true"><filter id="s05-mbf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="s05-mbg" stdDeviation="0 0"/></filter></svg>
@@ -47,18 +49,17 @@
     <p class="abs h" id="s05-word" style="left:0; top:14px; font-size:150px; color:#fff; letter-spacing:-0.035em; line-height:1;">Elide</p>
   </div>
 </div>
-<div id="s05-frag"><img src="assets/ui/frag-empty.png" alt="Elide's ticker input, focused, with the placeholder NVDA" /></div>
-<div class="abs" id="s05-white"></div>
-<div class="s05-cut" id="s05-b" style="left:433.2px; top:434.1px; width:36.6px; height:53.7px;"><img src="assets/ui/frag-ba.png" style="left:-73.2px; top:-134.1px;" alt="" /></div>
-<div class="s05-cut" id="s05-a" style="left:469.8px; top:434.1px; width:39px; height:53.7px;"><img src="assets/ui/frag-ba.png" style="left:-109.8px; top:-134.1px;" alt="" /></div>
-<div class="s05-cut" id="s05-u" style="left:482px; top:763.4px; width:68.3px; height:19.5px;"><img src="assets/ui/frag-ba.png" style="left:-122px; top:-463.4px;" alt="" /></div>
-<div class="abs" id="s05-caret"></div>
-<div class="abs" id="s05-bwhite"></div>
-<div class="s05-cut" id="s05-btn"><img src="assets/ui/frag-empty.png" style="left:-804.9px; top:-102.4px;" alt="" /></div>
+<div id="s05-frag">
+  <p class="abs" id="s05-lab">US stock ticker</p>
+  <div class="abs" id="s05-pill"></div>
+  <p class="abs" id="s05-in"><span id="s05-b">B</span><span id="s05-a">A</span><i id="s05-caret"></i></p>
+  <div class="abs" id="s05-btn">Run the audit</div>
+  <p class="abs" id="s05-try">Or try <b>BA</b> <b>NVDA</b> <b>TSLA</b> <b>SMCI</b> <b>META</b></p>
+</div>
 <svg class="abs" style="left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
-  <path id="s05-sweep" d="M486.8 789 H1033.2" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path id="s05-sweep" d="M486.8 667.1 H1033.2" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
 </svg>
-<svg class="abs" id="s05-cursor" style="left:1345.4px; top:460.9px;" width="46" height="63" viewBox="0 0 22 30"><path d="M1 1 L1 23 L7 17.5 L11 27 L15 25.3 L11 16 L19 16 Z" fill="#fff" stroke="#0A1020" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<svg class="abs" id="s05-cursor" style="left:1345.4px; top:460.9px;" width="46" height="63" viewBox="0 0 22 30"><path d="M1 1 L1 23 L7 17.5 L11 27 L15 25.3 L11 16 L19 16 Z" fill="#fff" stroke="#0A1A5C" stroke-width="1.5" stroke-linejoin="round"/></svg>
 <div class="abs" id="s05-disc"></div>
         </div></div>
       </div>
@@ -118,19 +119,14 @@ const fmtInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","
 // the lockup arrives from beat 04 in its header pose
 tl.set("#s05-lock", { transformOrigin: "960px 505px", scale: 0.36, y: -322, opacity: 0 }, 0);
 tl.set("#s05-lock", { opacity: 1 }, at(25.42));
-// the fragment rises in whole, revealed from its top edge
+// the input rises in whole, revealed from its top edge
 tl.fromTo("#s05-frag", { y: 70, clipPath: "inset(0px 0px 100% 0px)" }, { y: 0, clipPath: "inset(0px 0px 0% 0px)", duration: 0.65, ease: "power3.out" }, at(24.95));
 tl.fromTo("#s05-cam", { scale: 1.0, transformOrigin: "960px 540px" }, { scale: 1.025, duration: at(27.4) - at(25.45), ease: "sine.inOut" }, at(25.45));
-// typing: B on "type", A after it, in the capture's own glyphs; the caret leads
-const caretX = [438, 468.5, 507.6];
-tl.set(["#s05-white", "#s05-b", "#s05-a", "#s05-u", "#s05-btn"], { opacity: 0 }, 0);
-tl.set("#s05-btn", { opacity: 1 }, at(27.3));
-tl.set("#s05-caret", { x: caretX[0], opacity: 0 }, 0);
-tl.set("#s05-caret", { opacity: 1 }, at(25.35));
-tl.set(["#s05-white", "#s05-b"], { opacity: 1 }, at(25.3));
-tl.set("#s05-caret", { x: caretX[1] }, at(25.3));
-tl.set(["#s05-a", "#s05-u"], { opacity: 1 }, at(25.5));
-tl.set("#s05-caret", { x: caretX[2] }, at(25.5));
+// typing: B on "type", A after it; the caret leads
+tl.set("#s05-caret", { opacity: 0 }, 0);
+tl.set("#s05-caret", { opacity: 1 }, at(25.3));
+tl.set("#s05-b", { display: "inline" }, at(25.3));
+tl.set("#s05-a", { display: "inline" }, at(25.5));
 blink("#s05-caret", 25.9, 27.4, 0.45);
 // "any US ticker": a white stroke runs under the suggested tickers and on out
 const sw = $("#s05-sweep"); prep(sw);
@@ -141,10 +137,8 @@ tl.to(sw, { strokeDashoffset: -1.001, duration: 0.4, ease: "power2.in" }, at(26.
 // the cursor finds Run the audit and presses it on "Elide"
 tl.fromTo("#s05-cursor", { x: 260, y: 330, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.85, ease: "power2.out" }, at(26.45));
 tl.to("#s05-cursor", { keyframes: [ { scale: 0.86, duration: 0.08, ease: "power2.in" }, { scale: 1, duration: 0.3, ease: "power2.out" } ], transformOrigin: "0 0" }, at(27.38));
-tl.set("#s05-bwhite", { opacity: 0 }, 0);
-tl.set("#s05-bwhite", { opacity: 1 }, at(27.38));
 tl.to("#s05-btn", { keyframes: [ { scaleX: 0.95, scaleY: 0.88, duration: 0.08, ease: "power2.in" }, { scaleX: 1, scaleY: 1, duration: 0.5, ease: "elastic.out(1,0.5)" } ] }, at(27.38));
-// a disc of the paper ground grows out of the button and becomes the next scene's floor
+// a disc of the sky ground grows out of the button and becomes the next scene's floor
 tl.fromTo("#s05-disc", { scale: 0.012 }, { scale: 1, duration: 0.8, ease: "power2.in" }, at(27.48));
 tl.set("#s05-disc", { opacity: 0 }, 0);
 tl.set("#s05-disc", { opacity: 1 }, at(27.48));
