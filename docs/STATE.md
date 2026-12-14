@@ -1,4 +1,5 @@
 # state
+> 2026-12-14: the human's r1 notes say the opening (0–50 s) is the weakest part: zooms, crops and cuts, and it isn't selling. A motion child is rebuilding s01–s10 in the language of their reference video (`/data/home/.t3/userdata/attachments/d8c875d9-…mp4`). Output: `video/renders/elide-film-review-r2-{1080,720}.mp4`. Next: check r2's 0–52 s, then send it to the human.
 
 > progress is not written here. it's measured: `node scripts/status.mjs` (latest board in `evidence/status/latest.json`).
 
