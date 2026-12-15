@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-13T18:52:13.166Z",
+  "deploy": "deploy 7bb9e86",
+  "clock": "Clock 62% elapsed (event clock) · journey green",
+  "approval": "✓ plan approved at the rails' plan gate (2026-12-13T12:15)",
+  "approved": true,
+  "fingerprint": "f5a6234f1d64a07c",
+  "problems": [],
+  "steps": [
+    {
+      "id": "J1",
+      "step": "Open Elide on a phone",
+      "done": "The live ticker audit workspace opens at https://elide-sec.vercel.app (no login, no marketing wall) with ticker input, presets (BA, NVDA, TSLA), and Run Live Audit button visible at 390x844",
+      "sponsor": false,
+      "state": "pass",
+      "saw": "live Elide workspace opened cleanly at 390x844"
+    },
+    {
+      "id": "J2",
+      "step": "Run live untrimmed 10-K audit via Savant",
+      "done": "Submitting ticker BA with a fresh run nonce fetches full untrimmed SEC EDGAR 10-K filings (0% trimmed), runs one live subq-savant-1.4 call via /api/audit, and returns a real Savant responseId, verified input_tokens above threshold, and matching run nonce",
+      "sponsor": true,
+      "state": "pass",
+      "saw": "live Savant audit returned 423050 tokens (0% trimmed), 3 deleted risks, responseId chatcmpl-mxm798el_ck8p8x"
+    },
+    {
+      "id": "J3",
+      "step": "View deleted risks, footnote checks and No-Rationing Receipt",
+      "done": "At 390x844 phone width, Elide displays verbatim deleted risks with SEC filing dates, relocated-not-deleted separation, footnote cross-checks, and the No-Rationing Receipt card (tokens read, 0% trimmed, Savant cost vs dense-model tax) with no horizontal overflow",
+      "sponsor": false,
+      "state": "pass",
+      "saw": "rendered 3 deleted risk card(s), relocated section, and No-Rationing Receipt at 390x844"
+    },
+    {
+      "id": "J3!",
+      "step": "Fail closed when Savant is blocked",
+      "done": "With /api/audit aborted, Elide renders an honest error banner and displays zero audit result cards",
+      "sponsor": false,
+      "state": "pass",
+      "saw": "fail-closed error shown and zero result cards rendered when sponsor blocked"
+    }
+  ],
+  "passed": 4,
+  "total": 4,
+  "next": "Next: journey green. polish, proof and demo are now allowed."
+}

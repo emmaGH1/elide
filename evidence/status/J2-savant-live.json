@@ -1,0 +1,180 @@
+{
+  "mode": "live",
+  "provider": "subq",
+  "model": "subq-savant-1.4",
+  "responseId": "chatcmpl-mxo5rfac_9c6bay",
+  "runTag": "check-1797306279040",
+  "ticker": "BA",
+  "companyName": "BOEING CO",
+  "filingsLoaded": 5,
+  "trimmedPct": 0,
+  "dataBytes": 2032741,
+  "latencyMs": 41663,
+  "auditedAt": "2026-12-15T03:45:24.536Z",
+  "usage": {
+    "input_tokens": 423050,
+    "cached_tokens": 0,
+    "output_tokens": 2264,
+    "reasoning_tokens": 1428,
+    "total_tokens": 425314
+  },
+  "receipt": {
+    "inputTokens": 423050,
+    "cachedTokens": 0,
+    "outputTokens": 2264,
+    "reasoningTokens": 1428,
+    "totalTokens": 425314,
+    "trimmedPct": 0,
+    "dataBytes": 2032741,
+    "filingsLoaded": 5,
+    "latencyMs": 41663,
+    "savantCostUsd": 0.0434,
+    "comparisons": [
+      {
+        "model": "Claude Haiku 5.5 (5x tax >100K)",
+        "estimatedCostUsd": 1.0859,
+        "taxNote": "5x long-context surcharge triggered",
+        "fitsWindow": true
+      },
+      {
+        "model": "Gemini 3.1 / Hydrogen (2x >200K)",
+        "estimatedCostUsd": 1.2946,
+        "taxNote": "2x input + 1.5x output tax triggered",
+        "fitsWindow": true
+      },
+      {
+        "model": "Claude Sonnet 5.5",
+        "estimatedCostUsd": 0.8687,
+        "taxNote": "~20x higher per-token rate",
+        "fitsWindow": true
+      }
+    ]
+  },
+  "filings": [
+    {
+      "fiscalYear": "FY2025",
+      "filingDate": "2026-01-30",
+      "reportDate": "2025-12-31",
+      "accessionNumber": "0001628280-26-004357",
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+      "cleanChars": 419136,
+      "estTokens": 104784
+    },
+    {
+      "fiscalYear": "FY2024",
+      "filingDate": "2025-02-03",
+      "reportDate": "2024-12-31",
+      "accessionNumber": "0000012927-25-000015",
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm",
+      "cleanChars": 414514,
+      "estTokens": 103629
+    },
+    {
+      "fiscalYear": "FY2023",
+      "filingDate": "2024-01-31",
+      "reportDate": "2023-12-31",
+      "accessionNumber": "0000012927-24-000010",
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/12927/000001292724000010/ba-20231231.htm",
+      "cleanChars": 380308,
+      "estTokens": 95077
+    },
+    {
+      "fiscalYear": "FY2022",
+      "filingDate": "2023-01-27",
+      "reportDate": "2022-12-31",
+      "accessionNumber": "0000012927-23-000007",
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/12927/000001292723000007/ba-20221231.htm",
+      "cleanChars": 387004,
+      "estTokens": 96751
+    },
+    {
+      "fiscalYear": "FY2021",
+      "filingDate": "2022-01-31",
+      "reportDate": "2021-12-31",
+      "accessionNumber": "0000012927-22-000010",
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/12927/000001292722000010/ba-20211231.htm",
+      "cleanChars": 431226,
+      "estTokens": 107807
+    }
+  ],
+  "audit": {
+    "ticker": "BA",
+    "filings_analyzed": [
+      {
+        "fiscal_year": "FY2025",
+        "filing_date": "2026-01-30",
+        "accession_number": "0001628280-26-004357"
+      },
+      {
+        "fiscal_year": "FY2024",
+        "filing_date": "2025-02-03",
+        "accession_number": "0000012927-25-000015"
+      },
+      {
+        "fiscal_year": "FY2023",
+        "filing_date": "2024-01-31",
+        "accession_number": "0000012927-24-000010"
+      },
+      {
+        "fiscal_year": "FY2022",
+        "filing_date": "2023-01-27",
+        "accession_number": "0000012927-23-000007"
+      },
+      {
+        "fiscal_year": "FY2021",
+        "filing_date": "2022-01-31",
+        "accession_number": "0000012927-22-000010"
+      }
+    ],
+    "deleted_risks": [
+      {
+        "topic": "COVID-19 pandemic risks (dedicated Risk Factors section)",
+        "last_seen_filing_date": "2023-01-27",
+        "absent_in_filing_date": "2026-01-30",
+        "verbatim_quote_before": "We face significant risks related to the spread of the COVID-19 virus and developments surrounding the global pandemic have had, and will continue to have, significant effects on our business",
+        "footnote_status": "absent_everywhere",
+        "footnote_cross_check": "The FY2025 Item 7 discussion of the business environment refers to inflation, supply chain and labor instability but no longer cites COVID-19, and Note 1 no longer references pandemic disruption among the factors affecting cost estimates. No dollar figure for COVID-19 impacts appears in the FY2025 filing.",
+        "footnote_reference": "Item 7 / Note 1",
+        "severity": "medium",
+        "why_it_matters": "The pandemic demand shock was previously a standalone risk category, and its disappearance should reflect genuine normalization rather than silent omission."
+      },
+      {
+        "topic": "Pending Spirit AeroSystems acquisition risks",
+        "last_seen_filing_date": "2025-02-03",
+        "absent_in_filing_date": "2026-01-30",
+        "verbatim_quote_before": "On June 30, 2024, we entered into an Agreement and Plan of Merger (Merger Agreement) to acquire Spirit in an all-stock transaction that will include the assumption of Spirit's net debt at closing.",
+        "footnote_status": "resolved_or_recharacterized",
+        "footnote_cross_check": "Note 2 and Item 7 report the Spirit Acquisition closed December 8, 2025, with total consideration of $8,371 million and provisional goodwill of $9,997 million, plus $3,279 million of assumed long-term debt. The closing-contingency risk is now an integration risk under the mergers and acquisitions factor.",
+        "footnote_reference": "Note 2 / Item 7",
+        "severity": "medium",
+        "why_it_matters": "The deal-closing uncertainty was genuinely resolved by completion, but the assumed debt and integration exposure persist."
+      },
+      {
+        "topic": "Customer financing portfolio concentration risk",
+        "last_seen_filing_date": "2025-02-03",
+        "absent_in_filing_date": "2026-01-30",
+        "verbatim_quote_before": "A significant portion of our customer financing portfolio, which is comprised of financing receivables and operating lease equipment, is concentrated among certain customers and in distinct geographic regions.",
+        "footnote_status": "still_in_footnotes",
+        "footnote_cross_check": "Note 11 shows financing receivables and operating lease equipment, net of only $241 million at December 31, 2025 versus $521 million in 2024, consisting solely of operating leases, with 777 aircraft at $170 million and 737 aircraft at $45 million. Item 7 reports commercial aircraft financing commitments of $15,229 million still outstanding.",
+        "footnote_reference": "Note 11 / Item 7",
+        "severity": "medium",
+        "why_it_matters": "The on-balance-sheet concentration has shrunk sharply, but the $15.2 billion financing commitment book means the underlying exposure has not disappeared."
+      }
+    ],
+    "relocated_not_deleted": [
+      {
+        "topic": "Labor union work stoppage risk",
+        "previous_location": "Separate 'Risks Related to Labor' section in FY2022 Item 1A",
+        "current_location": "'Risks Related to Our Business and Operations' in FY2025 Item 1A",
+        "explanation": "The standalone labor risk section was folded into business and operations risks; the FY2025 text now cites the 53-day IAM District 751 strike in 2024 and the 101-day IAM District 837 strike in 2025."
+      },
+      {
+        "topic": "Cybersecurity and business disruption risk",
+        "previous_location": "'Risks Related to Cybersecurity and Business Disruptions' in FY2022 Item 1A",
+        "current_location": "'Risks Related to Technology, Security and Business Disruptions' in FY2025 Item 1A",
+        "explanation": "Retitled and expanded to add a specific risk about managing a complex, decentralized global IT infrastructure, alongside the retained cyber-threat and business-disruption paragraphs."
+      }
+    ],
+    "methodology_honesty_note": "Audited 5 complete untrimmed SEC 10-K filings (2,032,741 bytes, 0% trimmed) in one SubQ Savant 1.4 request. Only provided SEC text was inspected."
+  }
+}

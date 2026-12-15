@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-13T11:15:27.958Z",
+  "deploy": "commit 0037c57",
+  "clock": "Clock 57% elapsed (event clock) · 25% sponsor milestone RED · 50% full-journey milestone RED",
+  "approval": "⚠ plan not approved yet (rails phase: PLAN)",
+  "approved": false,
+  "fingerprint": "f5a6234f1d64a07c",
+  "problems": [],
+  "steps": [
+    {
+      "id": "J1",
+      "step": "Open Elide on a phone",
+      "done": "The live ticker audit workspace opens at https://elide-sec.vercel.app (no login, no marketing wall) with ticker input, presets (BA, NVDA, TSLA), and Run Live Audit button visible at 390x844",
+      "sponsor": false,
+      "state": "fail",
+      "saw": "HTTP 404 at https://elide-sec.vercel.app"
+    },
+    {
+      "id": "J2",
+      "step": "Run live untrimmed 10-K audit via Savant",
+      "done": "Submitting ticker BA with a fresh run nonce fetches full untrimmed SEC EDGAR 10-K filings (0% trimmed), runs one live subq-savant-1.4 call via /api/audit, and returns a real Savant responseId, verified input_tokens above threshold, and matching run nonce",
+      "sponsor": true,
+      "state": "unreached",
+      "saw": ""
+    },
+    {
+      "id": "J3",
+      "step": "View deleted risks, footnote checks and No-Rationing Receipt",
+      "done": "At 390x844 phone width, Elide displays verbatim deleted risks with SEC filing dates, relocated-not-deleted separation, footnote cross-checks, and the No-Rationing Receipt card (tokens read, 0% trimmed, Savant cost vs dense-model tax) with no horizontal overflow",
+      "sponsor": false,
+      "state": "unreached",
+      "saw": ""
+    },
+    {
+      "id": "J3!",
+      "step": "Fail closed when Savant is blocked",
+      "done": "With /api/audit aborted, Elide renders an honest error banner and displays zero audit result cards",
+      "sponsor": false,
+      "state": "unreached",
+      "saw": ""
+    }
+  ],
+  "passed": 0,
+  "total": 4,
+  "next": "Next: make J1 pass — The live ticker audit workspace opens at https://elide-sec.vercel.app (no login, no marketing wall) with ticker input, presets (BA, NVDA, TSLA), and Run Live Audit button visible at 390x844"
+}

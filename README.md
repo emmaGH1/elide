@@ -4,8 +4,13 @@
 
 <p align="center">
   <a href="https://elide-sec.vercel.app"><b>▶ Try Boeing (BA) live</b></a> ·
-  <a href="#judges-start-here">Judges start here</a> ·
-  <a href="#against-the-baseline">Baseline results</a>
+  <a href="https://youtu.be/00vRZUNL-I4"><b>▶ Watch the film (2:32)</b></a> ·
+  <a href="#judges-start-here">Judges start here</a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/00vRZUNL-I4"><img src="docs/img/film.jpg" alt="Play the Elide film: searching Boeing's latest annual report for Flight 1282 in the risk factors finds 0 of 0" width="820"></a>
+  <br><em>The film follows one real Boeing run: the warning that went missing, and the footnote that still lists the lawsuits.</em>
 </p>
 
 <p align="center">
@@ -13,7 +18,7 @@
   <br><em>Open the live app and press "Run the audit" on Boeing (BA) or Nvidia (NVDA) to see deleted warnings matched against Item 7 and Item 8 financial footnotes in one call.</em>
 </p>
 
-Across five public companies (25 complete annual 10-K filings, 2.31 million input tokens, 0% trimmed), Elide with SubQ Savant verified **15 of 15** dropped warnings in prior filings and traced **4 of 4** active dollar exposures back to the latest financial notes, whereas searching only the latest year's filing finds **0 of 15** absent sentences and reading trimmed Risk Factors alone misses **0 of 4** footnote balances ([full comparison below](#against-the-baseline)).
+Across five public companies (25 complete annual 10-K filings, 2.31 million input tokens, 0% trimmed), Elide with SubQ Savant verified **15 of 15** dropped warnings in prior filings and traced **4 of 4** still-active exposures back to the latest financial notes, whereas searching only the latest year's filing finds **0 of 15** absent sentences and reading the Risk Factors sections alone finds **0 of 4** of those footnotes ([full comparison below](#against-the-baseline)).
 
 When an investor or analyst submits a ticker, Elide fetches five complete SEC EDGAR annual filings without chunking, retrieval, or page selection and passes the full corpus to SubQ Savant 1.4 (`subq-savant-1.4`) in one streamed call. No sentence was hand-selected or truncated: Boeing's five 10-Ks (`2.03 MB`, `423,050` tokens) were read end-to-end for **$0.0438** cold (and **$0.0047** when cached), compared to **$0.86–$1.30** on dense models charging long-context premiums.
 
@@ -69,13 +74,13 @@ All baseline claims were locked before running comparison verification ([CLAIMS.
 
 | Setup | Deleted warnings recovered verbatim | Active footnote exposure caught (`still_in_footnotes`) | Total cost (5 firms) |
 |---|---|---|---|
-| **Elide + SubQ Savant 1.4 (`0% trimmed`, 5 full 10-Ks)** | **15 of 15** verified in loaded SEC filings (`13 of 15` on exact cited year) | **4 of 4** verified with exact Note & dollar figures in latest Item 7/8 | **$0.1609** |
+| **Elide + SubQ Savant 1.4 (`0% trimmed`, 5 full 10-Ks)** | **15 of 15** verified in loaded SEC filings (`13 of 15` on exact cited year) | **4 of 4** verified in the cited Note of the latest filing | **$0.1609** |
 | **Baseline A: Single-filing current-year RAG** | **0 of 15** (deleted text does not exist in latest filing) | Cannot flag a contradiction with a prior deletion | — |
 | **Baseline B: Trimmed Item-1A-only multi-year diff** | Can detect Item 1A differences when sections fit | **0 of 4** (Item 7 & Item 8 financial notes are trimmed out) | — |
 
 | Ticker | Filings | Input tokens (`0% trimmed`) | Latency | Savant cost | Haiku 5.5 (5× tax) / Gemini 3.1 (2× tax) / Sonnet | Highlight caught in footnotes |
 |---|---|---:|---:|---:|---|---|
-| **BA** | 5 (`2.03 MB`) | 423,050 | 13.0s *(cached)* | $0.0047 *($0.0438 cold)* | $1.07 / $1.28 / $0.86 | Customer financing (`Note 11` `$241M`, `$170M` 777s) & 737-9 Alaska 1282 (`Note 23` `$244M` fine, `$445M` fund) |
+| **BA** | 5 (`2.03 MB`) | 423,050 | 13.0s *(cached)* | $0.0047 *($0.0438 cold)* | $1.07 / $1.28 / $0.86 | Customer financing (`Note 11` `$241M`, `$170M` 777s) & Alaska Flight 1282 lawsuits (`Note 23`: still pending, no loss estimate given) |
 | **NVDA** | 5 (`1.65 MB`) | 328,277 | 27.2s | $0.0336 | $0.84 / $1.00 / $0.67 | Commercial paper risk cut while `Note 11` expands facility `$575M → $25.0B` (`$8,468M` notes) |
 | **SMCI** | 5 (`3.22 MB`) | 676,909 | 117.2s | $0.0711 | $1.78 / $2.11 / $1.42 | Convertible repurchase risk cut while `Note 9` carries `$4,725.0M` principal within `~$8.7B` debt |
 | **META** | 5 (`2.39 MB`) | 465,062 | 58.3s | $0.0076 *(cached)* | $1.24 / $1.48 / $0.99 | Pandemic growth/no-dividend warnings removed; `Note 12` records `$5.32B` dividends |
@@ -85,10 +90,10 @@ All baseline claims were locked before running comparison verification ([CLAIMS.
 
 | Claim | Evidence |
 |---|---|
-| `423,050` tokens (`0% trimmed`), `3` deleted risks, `51.4s` cold run on production `deploy a4802d6` | Live phone journey `J2` ([`evidence/status/J2-savant-live.json`](evidence/status/J2-savant-live.json), `chatcmpl-mxmq5njq_cz1udg`) |
+| `423,050` tokens (`0% trimmed`), `3` deleted risks, `41.7s` cold run on production `deploy a7bb173` (15 Dec) | Live phone journey `J2` ([`evidence/status/J2-savant-live.json`](evidence/status/J2-savant-live.json), `chatcmpl-mxo5rfac_9c6bay`) |
 | Prefix caching cuts follow-up latency & cost (`99.96%` cached input tokens) | Live `/api/followup` check (`422,912 / 423,079` cached tokens, `15.9s`) recorded in [`docs/STATE.md`](docs/STATE.md) |
 | All 15 deleted risk quotes across 5 firms come verbatim from SEC EDGAR and 4/4 active footnote exposures match Item 7/8 notes | [`evidence/baseline-verification.json`](evidence/baseline-verification.json) & [`evidence/runs/`](evidence/runs/) |
-| App fails closed on Savant errors and serves labelled saved runs on outage (`J3!`, `J4`) | [`evidence/status/latest.json`](evidence/status/latest.json) (`5/5` green on `a4802d6`) & [`node scripts/check-live.mjs`](scripts/check-live.mjs) |
+| App fails closed on Savant errors and serves labelled saved runs on outage (`J3!`, `J4`) | [`evidence/status/latest.json`](evidence/status/latest.json) (`5/5` green on `a7bb173`) & [`node scripts/check-live.mjs`](scripts/check-live.mjs) |
 
 <details>
 <summary><b>Run it yourself</b></summary>
@@ -128,6 +133,8 @@ Repo map:
 
 - **Latency & timeout envelope:** Reading 5 complete filings (`1.6M–3.2M` chars) takes `13s–58s` on most runs and up to `~117s` (`SMCI`, `676K` tokens) when cold; Vercel serverless `maxDuration` is `300s` and SubQ calls timeout cleanly at `180s`.
 - **Two 1-year date shifts caught in verification:** All 15 Savant-quoted warnings match verbatim in SEC EDGAR, and all 15 are absent in the latest 10-K; 2 of the 15 (`META` pandemic growth volatility and `TSLA` COVID-19 macro impact) emitted a `last_seen_filing_date` one fiscal year newer than the prior filing containing the exact sentence.
+- **A dollar figure to read carefully:** In the saved Boeing run, Savant mentions Note 23's `$244M` fine and `$445M` family fund beside the Flight 1282 lawsuits. Those amounts come from the Justice Department agreement over the 2018 and 2019 737 MAX accidents. For Flight 1282, Boeing says it cannot reasonably estimate a loss.
+- **The film:** It shows real Boeing runs from 14 December: the main one (`chatcmpl-mxmxs17x_pk2fmd`) took `61.4s` and cost `$0.0066` from cache, and the cold cost, `$0.0440`, comes from an earlier run that day (`chatcmpl-mxmwuz41_si3xpt`). Savant's picks can vary between runs, so the three warnings it names can differ from the saved run; the Flight 1282 finding that opens the film is in the saved 13 December run. The narration is an AI voice, the music and sound effects are generated, and the filing pages are redrawn from the SEC text.
 - **Coverage & disclaimer:** Works on US public companies filing Form `10-K` on SEC EDGAR (`20-F`/`40-F` foreign filers not indexed). Research audit tool only — not investment advice.
 
 Built for **The Contextmaxxing Competition** (Subquadratic / SubQ Savant) · Best Document Intelligence · Most Viral · Grand Prize · AI coding assistants used: Claude Code (`Claude Opus 5.5`) and Antigravity (`Gemini Pro`) · [MIT License](LICENSE)

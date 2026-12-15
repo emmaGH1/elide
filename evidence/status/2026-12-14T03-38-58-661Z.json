@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-14T03:38:58.661Z",
+  "deploy": "deploy 28abb18",
+  "clock": "Clock 67% elapsed (event clock) · 25% sponsor milestone RED · 50% full-journey milestone RED",
+  "approval": "✓ plan approved at the rails' plan gate (2026-12-14T03:23)",
+  "approved": true,
+  "fingerprint": "c077e4f64a65da31",
+  "problems": [],
+  "steps": [
+    {
+      "id": "J1",
+      "step": "Open Elide on a phone",
+      "done": "The live ticker audit workspace opens at https://elide-sec.vercel.app (no login, no marketing wall) with ticker input, presets (BA, NVDA, TSLA), and Run Live Audit button visible at 390x844",
+      "sponsor": false,
+      "state": "pass",
+      "saw": "live Elide workspace opened cleanly at 390x844"
+    },
+    {
+      "id": "J2",
+      "step": "Run live untrimmed 10-K audit via Savant",
+      "done": "Submitting ticker BA with a fresh run nonce fetches full untrimmed SEC EDGAR 10-K filings (0% trimmed), runs one live subq-savant-1.4 call via /api/audit, and returns a real Savant responseId, verified input_tokens above threshold, and matching run nonce",
+      "sponsor": true,
+      "state": "fail",
+      "saw": "response.text: Protocol error (Network.getResponseBody): No data found for resource with given identifier"
+    },
+    {
+      "id": "J3",
+      "step": "View deleted risks, footnote checks and No-Rationing Receipt",
+      "done": "At 390x844 phone width, Elide displays verbatim deleted risks with SEC filing dates, relocated-not-deleted separation, footnote cross-checks, and the No-Rationing Receipt card (tokens read, 0% trimmed, Savant cost vs dense-model tax) with no horizontal overflow",
+      "sponsor": false,
+      "state": "unreached",
+      "saw": ""
+    },
+    {
+      "id": "J3!",
+      "step": "Fail closed when Savant is blocked",
+      "done": "With /api/audit aborted, Elide renders an honest error banner and displays zero audit result cards",
+      "sponsor": false,
+      "state": "unreached",
+      "saw": ""
+    },
+    {
+      "id": "J4",
+      "step": "Saved-run backup when live Savant is out of credit",
+      "done": "When /api/audit reports the sponsor is unavailable (out of credit or refused), a preset ticker (BA) shows the full report from its saved live Savant run (13 Dec 2026), marked \"Saved from a live Savant run\" with the real run ID and date and never labelled live; a non-preset ticker (AAPL) shows the honest error and zero result cards",
+      "sponsor": true,
+      "state": "unreached",
+      "saw": ""
+    }
+  ],
+  "passed": 1,
+  "total": 5,
+  "next": "Next: make J2 pass — Submitting ticker BA with a fresh run nonce fetches full untrimmed SEC EDGAR 10-K filings (0% trimmed), runs one live subq-savant-1.4 call via /api/audit, and returns a real Savant responseId, verified input_tokens above threshold, and matching run nonce"
+}

@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-14T05:47:10.487Z",
+  "deploy": "deploy a4802d6",
+  "clock": "Clock 69% elapsed (event clock) · journey green",
+  "approval": "✓ plan approved at the rails' plan gate (2026-12-14T03:23)",
+  "approved": true,
+  "fingerprint": "c077e4f64a65da31",
+  "problems": [],
+  "steps": [
+    {
+      "id": "J1",
+      "step": "Open Elide on a phone",
+      "done": "The live ticker audit workspace opens at https://elide-sec.vercel.app (no login, no marketing wall) with ticker input, presets (BA, NVDA, TSLA), and Run Live Audit button visible at 390x844",
+      "sponsor": false,
+      "state": "pass",
+      "saw": "live Elide workspace opened cleanly at 390x844"
+    },
+    {
+      "id": "J2",
+      "step": "Run live untrimmed 10-K audit via Savant",
+      "done": "Submitting ticker BA with a fresh run nonce fetches full untrimmed SEC EDGAR 10-K filings (0% trimmed), runs one live subq-savant-1.4 call via /api/audit, and returns a real Savant responseId, verified input_tokens above threshold, and matching run nonce",
+      "sponsor": true,
+      "state": "pass",
+      "saw": "live Savant audit returned 423050 tokens (0% trimmed), 3 deleted risks, responseId chatcmpl-mxmum0jf_wcsle6"
+    },
+    {
+      "id": "J3",
+      "step": "View deleted risks, footnote checks and No-Rationing Receipt",
+      "done": "At 390x844 phone width, Elide displays verbatim deleted risks with SEC filing dates, relocated-not-deleted separation, footnote cross-checks, and the No-Rationing Receipt card (tokens read, 0% trimmed, Savant cost vs dense-model tax) with no horizontal overflow",
+      "sponsor": false,
+      "state": "pass",
+      "saw": "rendered 3 deleted risk card(s), relocated section, and No-Rationing Receipt at 390x844"
+    },
+    {
+      "id": "J3!",
+      "step": "Fail closed when Savant is blocked",
+      "done": "With /api/audit aborted, Elide renders an honest error banner and displays zero audit result cards",
+      "sponsor": false,
+      "state": "pass",
+      "saw": "fail-closed error shown and zero result cards rendered when sponsor blocked"
+    },
+    {
+      "id": "J4",
+      "step": "Saved-run backup when live Savant is out of credit",
+      "done": "When /api/audit reports the sponsor is unavailable (out of credit or refused), a preset ticker (BA) shows the full report from its saved live Savant run (13 Dec 2026), marked \"Saved from a live Savant run\" with the real run ID and date and never labelled live; a non-preset ticker (AAPL) shows the honest error and zero result cards",
+      "sponsor": true,
+      "state": "pass",
+      "saw": "saved BA run chatcmpl-mxmbnzd0_wykliv shown with label and 3 card(s); AAPL failed closed"
+    }
+  ],
+  "passed": 5,
+  "total": 5,
+  "next": "Next: journey green. polish, proof and demo are now allowed."
+}

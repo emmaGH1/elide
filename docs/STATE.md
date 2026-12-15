@@ -1,12 +1,12 @@
 # state
-> 2026-12-15 04:00Z: r5c is the film to approve: `video/renders/elide-film-review-r5c-1080.mp4` (720p beside it). The human confirmed the 27 s "and" is fixed. Waiting for "approve film" on the whole cut. Journey J1-J4 green 03:46Z. Freeze is 2026-12-15T04:53Z.
+> 2026-12-15 04:15Z: film approved and uploaded by the human (https://youtu.be/00vRZUNL-I4, unlisted, opens signed out). README, JUDGES and SUBMISSION.md updated. Freeze is 2026-12-15T04:53Z.
 > progress is not written here. it's measured: `node scripts/status.mjs` (latest board in `evidence/status/latest.json`).
 
 run: working
 
 ## next action
 
-- On the human's approval of r5c: they upload the 1080p to YouTube (unlisted), then film link in README, tick disqualifiers with evidence in `docs/BRIEF.md`, preflight; push / X post / form each need `allow:`. Audio-only fixes: `splice.py` -> `master.py bed-f 0` -> remux with `-c:v copy` (no re-render).
+- Waiting on the human: `allow:` for the public GitHub repo (emmaGH1/elide), whether docs/IDEAS.md + docs/SCORECARD.md go public, eligibility + 3-entry confirmation, approval of the X post in SUBMISSION.md. After the push: check the rendered README signed out (desktop + phone), tick the repo line, then X post and form, each with its own `allow:`.
 
 ## later (parked: moves no journey step yet)
 
