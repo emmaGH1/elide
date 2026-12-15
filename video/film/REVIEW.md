@@ -426,3 +426,9 @@ The old intro paper cues and the two intro seam whooshes were removed. The maste
 - Fix: `splice.py` now swaps whole phrases, only cuts in silence (it stops if a cut is above -55 dBFS), and never stretches. Later words checked by cross-correlation against the approved takes.
 - Also: `master.py` read a timeline copy that missed the outro's 64 ms shift; both copies now match.
 - Picture stream is byte-identical to r5; -15.0 LUFS, -1.6 dBFS. Speech-to-text hears "and" in r5 too, so it is not evidence here; a human ear is.
+
+## r5c (2026-12-15): full render
+
+- Company names 54 -> 46 px ("Supermicro" touched its card edge); filing text fades in during the 3.4 s pull-back.
+- Check: 0 errors. 152.0 s, 4560 frames, -15.0 LUFS, -1.7 dBFS. Audio matches r5b at 5 sampled points (0 ms, corr > 0.999). Flash scan: at most 2 big flips in any second; the 12.367 s event is the blurred scroll.
+- Frames: `video/storyboard/r5/proof/final/r5c-beats.jpg`.

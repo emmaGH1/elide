@@ -1,12 +1,12 @@
 # state
-> 2026-12-15 03:45Z: r5b = r5 picture (byte-identical video stream) with the voice joins fixed: `video/renders/elide-film-review-r5b-720.mp4` / `-1080.mp4`. The human heard "and" cut at ~27 s; all four EE-lide lines are respliced in real silence. Waiting for the human to approve r5b. Freeze is 2026-12-15T04:53Z.
+> 2026-12-15 04:00Z: r5c is the film to approve: `video/renders/elide-film-review-r5c-1080.mp4` (720p beside it). The human confirmed the 27 s "and" is fixed. Waiting for "approve film" on the whole cut. Journey J1-J4 green 03:46Z. Freeze is 2026-12-15T04:53Z.
 > progress is not written here. it's measured: `node scripts/status.mjs` (latest board in `evidence/status/latest.json`).
 
 run: working
 
 ## next action
 
-- On the human's approval of r5b: they upload the 1080p to YouTube (unlisted), then film link in README, tick disqualifiers with evidence in `docs/BRIEF.md`, preflight; push / X post / form each need `allow:`. Audio-only fixes: `splice.py` -> `master.py bed-f 0` -> remux with `-c:v copy` (no re-render).
+- On the human's approval of r5c: they upload the 1080p to YouTube (unlisted), then film link in README, tick disqualifiers with evidence in `docs/BRIEF.md`, preflight; push / X post / form each need `allow:`. Audio-only fixes: `splice.py` -> `master.py bed-f 0` -> remux with `-c:v copy` (no re-render).
 
 ## later (parked: moves no journey step yet)
 
