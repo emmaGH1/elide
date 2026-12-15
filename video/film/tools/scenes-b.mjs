@@ -547,7 +547,7 @@ $ #s20-title { left: ${G20.x0}px; top: ${G20.y - 118}px; font-size: 64px; }
 $ .s20-card { position: absolute; top: ${G20.y}px; width: ${G20.w}px; height: ${G20.h}px; border-radius: 20px; background: ${C.surface}; transform-origin: 50% 50%; }
 $ .s20-card .in { position: absolute; left: 30px; top: 28px; right: 24px; bottom: 26px; }
 $ .s20-card .tk { display: inline-block; margin: 0; padding: 4px 13px; border-radius: 999px; background: ${C.cobalt}; color: #fff; font-weight: 700; font-size: 24px; letter-spacing: .02em; }
-$ .s20-card .nm { font-size: 54px; font-weight: 500; letter-spacing: -0.025em; margin: 8px 0 0; line-height: 1.05; }
+$ .s20-card .nm { font-size: 46px; font-weight: 500; letter-spacing: -0.025em; margin: 8px 0 0; line-height: 1.05; }
 $ .s20-card .dl { position: absolute; left: 0; bottom: 0; margin: 0; padding-top: 16px; border-top: 1px solid ${C.line}; width: 100%; display: flex; align-items: baseline; gap: 14px; }
 $ .s20-card .dl b { font-weight: 600; font-size: 84px; line-height: .8; letter-spacing: -0.04em; color: ${C.cobalt}; }
 $ .s20-card .dl span { font-weight: 600; font-size: 24px; line-height: 1.2; color: ${C.navy}; }

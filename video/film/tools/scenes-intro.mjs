@@ -235,6 +235,8 @@ const r = ${JSON.stringify({ x: W3.r, y: W3.y, w: W3.w })}, k = ${K3}, fbw = ${F
 const cx = r.x + r.w - 16 - fbw / 2, cy = r.y + ${BAR + 8} + fbh / 2, Z3 = PZ / k;
 tl.fromTo("#s01-a3c", { x: ${PUNCH_AT[0]} - cx * Z3, y: ${PUNCH_AT[1]} - cy * Z3, scale: Z3 }, { x: 0, y: 0, scale: 1, duration: 0.5, ease: "power3.inOut" }, at(3.4));
 tl.fromTo("#s01-wl", { x: -70 }, { x: 0, duration: 0.62, ease: "power3.out" }, at(3.42));
+// the punch holds on the bar alone, so the page, tab and URL text arrive during the pull-back, not all at once on the cut
+tl.fromTo(["#s01-R .doc p", "#s01-R .tab:not(.on)", "#s01-R .url > *"], { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, at(3.6));
 // "risk factors" (3.70): the Item 1A headings tick in
 tl.fromTo(["#s01-Lh", "#s01-Rh"], { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out", stagger: 0.08 }, at(3.7));
 tl.fromTo("#s01-tick", { scaleY: 0 }, { scaleY: 1, duration: 0.25, ease: "power3.out" }, at(4.02));
