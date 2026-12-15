@@ -1,16 +1,16 @@
 # state
-> 2026-12-15 04:15Z: film approved and uploaded by the human (https://youtu.be/00vRZUNL-I4, unlisted, opens signed out). README, JUDGES and SUBMISSION.md updated. Freeze is 2026-12-15T04:53Z.
+> 2026-12-15 04:20Z: film live (https://youtu.be/00vRZUNL-I4). Public repo: https://github.com/emmaGH1/elide. Freeze is 2026-12-15T04:53Z.
 > progress is not written here. it's measured: `node scripts/status.mjs` (latest board in `evidence/status/latest.json`).
 
 run: working
 
 ## next action
 
-- Waiting on the human: `allow:` for the public GitHub repo (emmaGH1/elide), whether docs/IDEAS.md + docs/SCORECARD.md go public, eligibility + 3-entry confirmation, approval of the X post in SUBMISSION.md. After the push: check the rendered README signed out (desktop + phone), tick the repo line, then X post and form, each with its own `allow:`.
+- The human posts the X post from `SUBMISSION.md` with the 1080p film attached, then sends the post link; then the entry form (the human submits, or gives `allow:`). Deadline 2026-12-16T07:59Z. Publish changes only with `bash .git/publish.sh` (never `git push` from this checkout), each push needs `allow:`.
 
 ## later (parked: moves no journey step yet)
 
-- Remaining for submission: demo film storyboard (`docs/FILM.md` + `GATE film`), disqualifiers check in `docs/BRIEF.md`, `SUBMISSION.md`, public GitHub push, and X launch post (`allow:` gated).
+- X post and entry form (`allow:` gated).
 
 ## strategy log
 
