@@ -10,7 +10,7 @@ Drafts for the human to approve. Nothing here is posted or submitted by an agent
 | Project name | Elide |
 | Short description (488 of 500 characters) | Elide finds risk warnings a company quietly dropped from its annual report. Enter any US ticker: it loads five complete 10-Ks from the SEC into one SubQ Savant call (423,050 tokens for Boeing, nothing trimmed), finds warnings that vanished, and checks whether the issue still sits in the footnotes. Across five companies it found 15 dropped warnings, all confirmed in earlier filings; searching only the latest filings finds none. Spotting what's missing needs every year in view at once. |
 | Public repo link | https://github.com/emmaGH1/elide |
-| Link to your X post | after posting |
+| Link to your X post | https://x.com/_HEISEMMA/status/2132690439694090631 |
 | Agree to the rules | the human ticks this |
 
 Live app: https://elide-sec.vercel.app · Film: https://youtu.be/00vRZUNL-I4 · Deadline: Wed 16 Dec 2026, 8:59 a.m. WAT

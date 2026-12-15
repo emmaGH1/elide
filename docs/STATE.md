@@ -6,7 +6,7 @@ run: working
 
 ## next action
 
-- The human posts the X post from `SUBMISSION.md` with the 1080p film attached, then sends the post link; then the entry form (the human submits, or gives `allow:`). Deadline 2026-12-16T07:59Z. Publish changes only with `bash .git/publish.sh` (never `git push` from this checkout), each push needs `allow:`.
+- X post is live and checked: https://x.com/_HEISEMMA/status/2132690439694090631 (do not delete). Left: the human submits the entry form with the text in `SUBMISSION.md`. Deadline 2026-12-16T07:59Z. Publish changes only with `bash .git/publish.sh` (never `git push` from this checkout), each push needs `allow:`.
 
 ## later (parked: moves no journey step yet)
 
