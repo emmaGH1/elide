@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://youtu.be/00vRZUNL-I4"><img src="docs/img/film.jpg" alt="Play the Elide film: searching Boeing's latest annual report for Flight 1282 in the risk factors finds 0 of 0" width="820"></a>
-  <br><em>The film follows one real Boeing run: the warning that went missing, and the footnote that still lists the lawsuits.</em>
+  <br><em>Real Boeing runs on film: the warning that went missing, and the footnote that still lists the lawsuits.</em>
 </p>
 
 <p align="center">
