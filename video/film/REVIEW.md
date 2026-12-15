@@ -419,3 +419,10 @@ The old intro paper cues and the two intro seam whooshes were removed. The maste
 - Parent review of the merged render found 3 framing faults, fixed in d17caa1: page text under the subtitle at 12.4 s; the browser's bottom edge on the subtitle line (0–17.5 s); the cost beat top-heavy (92–106 s).
 - Final render `video/renders/elide-film-review-r5-1080.mp4` (+720p): 152.0 s, −15.0 LUFS, −1.7 dBFS peak. Flash scan: big luma flips only at the intended cuts (6.37, 82.23, 82.27; ≤2 per second); one A-B-A event at 12.37 s is the blank gap in the blurred 9/9 scroll (mean luma 240→245/255), not a flash.
 - Proof: `video/storyboard/r5/proof/final/` (changed-beats.jpg, contact-1fps.jpg, at-*.jpg from the render, three clips).
+
+## r5b (2026-12-15): voice joins
+
+- Human note: at ~27 s "and Elide" sounded like "Elide". Cause: the r5 splice trusted the alignment file's times (up to 150 ms off) and cut inside "and", leaving ~60 ms of it. Same fault, smaller, in "built Elide" (23 s), "And Elide" (1:52) and "Elide is" (2:23).
+- Fix: `splice.py` now swaps whole phrases, only cuts in silence (it stops if a cut is above -55 dBFS), and never stretches. Later words checked by cross-correlation against the approved takes.
+- Also: `master.py` read a timeline copy that missed the outro's 64 ms shift; both copies now match.
+- Picture stream is byte-identical to r5; -15.0 LUFS, -1.6 dBFS. Speech-to-text hears "and" in r5 too, so it is not evidence here; a human ear is.

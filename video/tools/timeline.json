@@ -10,7 +10,7 @@
   {
    "id": "p2",
    "file": "assets/voice/p2.mp3",
-   "at": 25.0
+   "at": 25
   },
   {
    "id": "p3",
@@ -38,7 +38,7 @@
   {
    "id": "p6",
    "file": "assets/voice/p6.mp3",
-   "at": 111.6
+   "at": 111.53
   },
   {
    "id": "p7",
@@ -48,7 +48,7 @@
   {
    "id": "p8",
    "file": "assets/voice/p8.mp3",
-   "at": 143.0
+   "at": 142.936
   }
  ]
 }

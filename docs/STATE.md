@@ -1,12 +1,12 @@
 # state
-> 2026-12-14 22:10Z: r5 rendered and self-reviewed: `video/renders/elide-film-review-r5-720.mp4` (152 s, -15.0 LUFS), proof in `video/storyboard/r5/proof/final/`. Waiting for the human's review of r5. Freeze is 2026-12-15T04:53Z.
+> 2026-12-15 03:45Z: r5b = r5 picture (byte-identical video stream) with the voice joins fixed: `video/renders/elide-film-review-r5b-720.mp4` / `-1080.mp4`. The human heard "and" cut at ~27 s; all four EE-lide lines are respliced in real silence. Waiting for the human to approve r5b. Freeze is 2026-12-15T04:53Z.
 > progress is not written here. it's measured: `node scripts/status.mjs` (latest board in `evidence/status/latest.json`).
 
 run: working
 
 ## next action
 
-- When both lanes report: review their proof frames/clips, merge both branches into main (they touch disjoint scenes; resolve lib.mjs/build.mjs by hand), `node video/film/tools/build.mjs`, `python video/tools/master.py bed-f 0` (venv `/data/home/.tmp/aenv`), check, snapshot every changed beat, full render, flash scan, loudness, 720p copy, send proof to the human. After their approval: YouTube upload by the human, film link in README, preflight, push / X post / form each need `allow:`. Disk is tight (~2 GB): delete old renders first.
+- On the human's approval of r5b: they upload the 1080p to YouTube (unlisted), then film link in README, tick disqualifiers with evidence in `docs/BRIEF.md`, preflight; push / X post / form each need `allow:`. Audio-only fixes: `splice.py` -> `master.py bed-f 0` -> remux with `-c:v copy` (no re-render).
 
 ## later (parked: moves no journey step yet)
 
