@@ -17,18 +17,18 @@ Live app: https://elide-sec.vercel.app · Film: https://youtu.be/00vRZUNL-I4 · 
 
 ## X post (upload the 1080p film file straight to the post)
 
-In January, Boeing dropped a warning from its annual report: the one about the Alaska Airlines Flight 1282 lawsuits.
+in january, boeing dropped a warning from its annual report: the one about the alaska airlines flight 1282 lawsuits.
 
-The lawsuits didn't go away. They're still in Note 23.
+the lawsuits didn't go away. they're still in note 23.
 
-You can't search for a sentence that isn't there. So I built Elide.
+you can't search for a sentence that isn't there. so i built elide.
 
-Type any US ticker. It reads the company's last five 10-Ks in one @subquadratic Savant call. For Boeing that's 423,050 tokens, nothing trimmed.
+type any us ticker. it reads the company's last five 10-ks in one @subquadratic savant call. for boeing that's 423,050 tokens, nothing trimmed.
 
-5 companies, 15 deleted warnings found, all 15 confirmed in earlier SEC filings. All five audits cost 16 cents.
+5 companies, 15 deleted warnings found, all 15 confirmed in earlier sec filings. all five audits cost 16 cents.
 
-Try it: https://elide-sec.vercel.app
-Code: https://github.com/emmaGH1/elide
+try it: https://elide-sec.vercel.app
+code: https://github.com/emmaGH1/elide
 
 #BuiltWithSavant #contest
 
