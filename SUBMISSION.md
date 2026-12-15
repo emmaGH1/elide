@@ -17,18 +17,37 @@ Live app: https://elide-sec.vercel.app · Film: https://youtu.be/00vRZUNL-I4 · 
 
 ## X post (upload the 1080p film file straight to the post)
 
-in january, boeing dropped a warning from its annual report: the one about the alaska airlines flight 1282 lawsuits.
+in january, boeing dropped a warning from its annual report. it was about the lawsuits from alaska airlines flight 1282, the one where the door plug blew out.
 
-the lawsuits didn't go away. they're still in note 23.
+the lawsuits didn't go away. they're still in note 23, deep in the footnotes. but search that filing for "flight 1282" and you get 0 results, because the footnote only calls it the "737-9 door plug accident".
 
-you can't search for a sentence that isn't there. so i built elide.
+this is the kind of problem retrieval can't fix. you can't retrieve a sentence that isn't there. to notice something is missing, you need every year in view at once.
 
-type any us ticker. it reads the company's last five 10-ks in one @subquadratic savant call. for boeing that's 423,050 tokens, nothing trimmed.
+so i stopped rationing tokens and built elide.
 
-5 companies, 15 deleted warnings found, all 15 confirmed in earlier sec filings. all five audits cost 16 cents.
+type any us ticker. it pulls the company's last five 10-ks straight from the sec and puts every page into one @subquadratic savant call. no chunking, no rag, no picking the pages that look important.
 
-try it: https://elide-sec.vercel.app
+then it answers three things:
+→ which warnings disappeared
+→ which ones only moved or got reworded
+→ which ones are gone from the front but still sitting in the footnotes
+
+the receipts, across boeing, nvidia, tesla, supermicro and meta:
+• 25 complete 10-ks, 2.31 million tokens, 0% trimmed
+• 15 deleted warnings found, all 15 confirmed word for word in earlier sec filings
+• searching only the latest filings finds 0 of those 15
+• all five audits together: 16 cents
+
+the part that surprised me is what happens after the read. all five filings stay cached, so you can just keep asking. my follow-up on boeing came back in 10.8 seconds with 423,040 of 423,086 tokens from cache.
+
+a cold boeing read is about 4 cents, 25x less than the same tokens on claude haiku 5.5.
+
+where it's still rough: savant put 2 of the 15 one filing year later than the last one that had the exact sentence. it's in the readme. and if a read fails, elide shows you an error, never a guess.
+
+try it on a company you own, no login: https://elide-sec.vercel.app
 code: https://github.com/emmaGH1/elide
+
+built solo for the contextmaxxing competition.
 
 #BuiltWithSavant #contest
 
