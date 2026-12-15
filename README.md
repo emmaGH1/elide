@@ -137,4 +137,10 @@ Repo map:
 - **The film:** It shows real Boeing runs from 14 December: the main one (`chatcmpl-mxmxs17x_pk2fmd`) took `61.4s` and cost `$0.0066` from cache, and the cold cost, `$0.0440`, comes from an earlier run that day (`chatcmpl-mxmwuz41_si3xpt`). Savant's picks can vary between runs, so the three warnings it names can differ from the saved run; the Flight 1282 finding that opens the film is in the saved 13 December run. The narration is an AI voice, the music and sound effects are generated, and the filing pages are redrawn from the SEC text.
 - **Coverage & disclaimer:** Works on US public companies filing Form `10-K` on SEC EDGAR (`20-F`/`40-F` foreign filers not indexed). Research audit tool only — not investment advice.
 
+## Credits
+
+- **App:** [Next.js](https://nextjs.org), [React](https://react.dev) and [Tailwind CSS](https://tailwindcss.com) (MIT), [Playwright](https://playwright.dev) for the checks (Apache 2.0), and the Mona Sans and Spectral typefaces (SIL Open Font License).
+- **Film:** made with HyperFrames and [GSAP](https://gsap.com); voice, music and sound effects generated with [ElevenLabs](https://elevenlabs.io).
+- **Data:** annual reports from [SEC EDGAR](https://www.sec.gov/edgar). Company names are used only to identify the filings. Elide is not affiliated with or endorsed by any of these companies or the SEC.
+
 Built for **The Contextmaxxing Competition** (Subquadratic / SubQ Savant) · Best Document Intelligence · Most Viral · Grand Prize · AI coding assistants used: Claude Code (`Claude Opus 5.5`) and Antigravity (`Gemini Pro`) · [MIT License](LICENSE)
